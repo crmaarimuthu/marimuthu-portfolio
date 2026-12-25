@@ -5,6 +5,7 @@ import type { InputState } from "@/engine/input/InputManager";
 import type { PlayerTransform } from "./playerMovement";
 import { selectBestInteractable } from "@/engine/interaction/InteractionSystem";
 import { useOfficeStore } from "@/state/useOfficeStore";
+import { useVehicleStore } from "@/state/useVehicleStore";
 import { useNpcStore } from "@/state/useNpcStore";
 import { useOfficeInteractables } from "@/world/office/useOfficeRuntime";
 import { useNpcInteractables } from "@/characters/npc/useNpcInteractables";
@@ -42,7 +43,7 @@ export function InteractionController({
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
 
   useFrame(() => {
-    if (dialogueActive) return;
+    if (dialogueActive || useVehicleStore.getState().drivingVehicleId !== null) return;
 
     const player = getPlayerTransform();
     const candidates = [...officeCandidates, ...npcCandidates];
