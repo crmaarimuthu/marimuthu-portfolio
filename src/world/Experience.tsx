@@ -19,6 +19,7 @@ import { useOfficeStore } from "@/state/useOfficeStore";
 import { useNpcStore } from "@/state/useNpcStore";
 import { useVehicleStore } from "@/state/useVehicleStore";
 import { OfficeNpcPopulation } from "./office/npc/OfficeNpcPopulation";
+import { ResidentialDistrict, residentialWalls } from "./city/ResidentialDistrict";
 import { CityEnvironment } from "./city/CityEnvironment";
 import { CityPedestrians } from "./city/CityPedestrians";
 import { TrafficVehicles } from "./city/TrafficVehicles";
@@ -47,7 +48,7 @@ export function Experience({
   const materials = useOfficeMaterials();
   const officeWalls = useOfficeCollisionWalls();
   const collisionWalls = useMemo(
-    () => [...officeWalls, ...buildCityCollisionWalls()],
+    () => [...officeWalls, ...buildCityCollisionWalls(), ...residentialWalls()],
     [officeWalls],
   );
   const setZone = useOfficeStore((s) => s.setZone);
@@ -77,6 +78,7 @@ export function Experience({
   return (
     <>
       <CityEnvironment />
+      <ResidentialDistrict getPlayerTransform={getPlayerTransform} />
       <OfficeExterior materials={materials} />
       <OfficeStructure materials={materials} />
       <OfficeInterior materials={materials} quality={quality} />
