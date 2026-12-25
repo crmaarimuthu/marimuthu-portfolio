@@ -21,7 +21,8 @@ import { useVehicleStore } from "@/state/useVehicleStore";
 import { OfficeNpcPopulation } from "./office/npc/OfficeNpcPopulation";
 import { CityEnvironment } from "./city/CityEnvironment";
 import { WalkableDistrict } from "./city/WalkableDistrict";
-import { WALKABLE_WALLS } from "./city/walkableLayout";
+import { WALKABLE_PROPERTIES, WALKABLE_WALLS, WALKABLE_VEHICLE_BLOCKERS, isInsideProperty } from "./city/walkableLayout";
+import { useCityTravelStore } from "@/state/useCityTravelStore";
 import { CityPedestrians } from "./city/CityPedestrians";
 import { TrafficVehicles, TRAFFIC_COLLISION_WALLS } from "./city/TrafficVehicles";
 import { StreetLife, STREET_PROP_WALLS } from "./city/StreetLife";
@@ -44,6 +45,7 @@ export function Experience({
   const transformRef = useRef<PlayerTransform>({ x: 0, z: 0, heading: 0 });
   const inputStateRef = useRef<InputState>(emptyInputState());
   const lastZoneRef = useRef<string | null>(null);
+  const lastPropertyRef = useRef<string | null>(null);
   const cameraYawRef = useRef(0);
   const teleportRef = useRef<PlayerTransform | null>(null);
 
@@ -53,6 +55,7 @@ export function Experience({
     () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS, ...TRAFFIC_COLLISION_WALLS, ...STREET_PROP_WALLS, ...PARKED_VEHICLE_WALLS],
     [officeWalls],
   );
+  const vehicleCollisionWalls = useMemo(() => [...collisionWalls, ...WALKABLE_VEHICLE_BLOCKERS], [collisionWalls]);
   const setZone = useOfficeStore((s) => s.setZone);
   const workstationActive = useOfficeStore((s) => s.workstation.mode === "ACTIVE");
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
@@ -68,6 +71,11 @@ export function Experience({
     if (zone !== lastZoneRef.current) {
       lastZoneRef.current = zone;
       setZone(zone);
+    }
+    const property = WALKABLE_PROPERTIES.find((p) => isInsideProperty(p.id, transformRef.current.x, transformRef.current.z))?.id ?? null;
+    if (property !== lastPropertyRef.current) {
+      lastPropertyRef.current = property;
+      useCityTravelStore.getState().setCurrentProperty(property);
     }
   });
 
@@ -97,7 +105,8 @@ export function Experience({
           getCameraYaw={() => cameraYawRef.current}
           collisionWalls={collisionWalls}
           consumeTeleport={() => {
-            const t = teleportRef.current;
+            const travel = useCityTravelStore.getState().consumeTravel();
+            const t = travel ?? teleportRef.current;
             teleportRef.current = null;
             return t;
           }}
@@ -109,7 +118,7 @@ export function Experience({
       <CityVehicles
         getInputState={getInputState}
         getPlayerTransform={getPlayerTransform}
-        collisionWalls={collisionWalls}
+        collisionWalls={vehicleCollisionWalls}
         onDrivingTransform={(t) => {
           transformRef.current = t;
         }}
