@@ -21,6 +21,24 @@ variety — **every parked vehicle is drivable**).
 | `src/vehicles/CityVehicles.tsx` | Runtime: nearest-vehicle prompt, enter/exit, drive loop, circle-vs-AABB collision against the same walls as the player, exit-spot search. |
 | `src/state/useVehicleStore.ts` | Zustand flags only (`drivingVehicleId`, nearby prompt); per-frame transforms stay in refs. |
 
+## December 2026 city expansion
+
+This update adds 24 more building placements (an 8-building midtown row and
+16 outer-neighbourhood buildings), outer-district trees and lamp posts, and
+six visually marked crosswalks. It keeps geometry deterministic so the
+existing road and building-clearance tests can check the layout.
+
+Pedestrian walk loops now remain on one sidewalk rather than cutting across
+active traffic lanes at the turnaround points. The path-loop function
+also guards zero-perimeter or non-finite travel inputs to prevent NaN
+position/heading values from breaking WebGL transforms.
+
+**Realism boundary:** City models remain stylised Kenney assets, not
+photogrammetry or a physically validated city. Traffic remains a fixed
+visual path system; crosswalk paint does not imply traffic yields or
+pedestrian crossing intelligence. Build, device and browser checks must
+be verified by CI/browser testing before declaring this production-ready.
+
 ## Driving flow
 
 1. Walk within 3.2 m of a parked vehicle → HUD shows `E — Drive …`
@@ -68,6 +86,6 @@ used.
   deliberately unlike GTA).
 - The single free Renderpeople walk/idle clips constrain pedestrian
   variety, exactly as documented for office NPCs.
-- No visual/screenshot verification is possible in this sandbox; the
-  layout is verified by unit tests and the quality gate, not by
-  rendered frames.
+- No verified rendered-frame/browser screenshots have been produced for
+  this feature branch yet. Unit tests cover layout and path invariants
+  but cannot validate every camera, shadow, GPU or user interaction issue.

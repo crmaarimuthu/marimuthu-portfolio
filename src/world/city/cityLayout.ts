@@ -130,6 +130,8 @@ function buildRow(
 export const CITY_BUILDINGS: CityBuildingPlacement[] = [
   // North side of the main street (facing -z toward the office).
   ...buildRow("main-north", 8, -42, 12, 17, Math.PI, 0),
+  // Second skyline row between main and north streets, with separate footprints.
+  ...buildRow("midtown-north", 8, -42, 12, 34, Math.PI, 5),
   // Office block neighbours (facing +z toward the main street).
   ...buildRow("office-west", 2, -40, 12, -18, 0, 3),
   ...buildRow("office-east", 2, 28, 12, -18, 0, 5),
@@ -137,6 +139,11 @@ export const CITY_BUILDINGS: CityBuildingPlacement[] = [
   ...buildRow("south-row", 8, -42, 12, -41, 0, 2),
   // North street back row (facing -z).
   ...buildRow("north-row", 8, -42, 12, 65, Math.PI, 7),
+  // Outer neighbourhoods beyond the avenue road surfaces.
+  ...buildRow("east-district", 4, 69, 12, 17, Math.PI / 2, 3),
+  ...buildRow("west-district", 4, -105, 12, 17, -Math.PI / 2, 6),
+  ...buildRow("east-south", 4, 69, 12, -31, Math.PI / 2, 1),
+  ...buildRow("west-south", 4, -105, 12, -31, -Math.PI / 2, 7),
 ];
 
 export interface CityTree {
@@ -155,6 +162,13 @@ export const CITY_TREES: CityTree[] = [
   { id: "tree-office-b", x: 18, z: -10, scale: 1.2 },
   { id: "tree-office-c", x: -18, z: -36, scale: 1.1 },
   { id: "tree-office-d", x: 18, z: -36, scale: 1.25 },
+  // Green corridors alongside the outer neighbourhoods.
+  ...[-30, -12, 6, 24, 42, 60].map((z, i) => ({
+    id: `tree-east-${i}`, x: 62, z, scale: 1 + (i % 3) * 0.12,
+  })),
+  ...[-30, -12, 6, 24, 42, 60].map((z, i) => ({
+    id: `tree-west-${i}`, x: -62, z, scale: 1 + (i % 3) * 0.12,
+  })),
 ];
 
 /** Street lamp posts along the main and north streets (procedural meshes). */
@@ -162,6 +176,25 @@ export const CITY_STREETLIGHTS: Array<{ id: string; x: number; z: number }> = [
   ...[-48, -24, 0, 24, 48].map((x, i) => ({ id: `lamp-main-${i}`, x, z: 10.4 })),
   ...[-48, -24, 0, 24, 48].map((x, i) => ({ id: `lamp-north-${i}`, x, z: 46.4 })),
   ...[-48, -24, 0, 24, 48].map((x, i) => ({ id: `lamp-south-${i}`, x, z: -46.4 })),
+  ...[-30, 0, 30].map((z, i) => ({ id: `lamp-east-${i}`, x: 59.8, z })),
+  ...[-30, 0, 30].map((z, i) => ({ id: `lamp-west-${i}`, x: -59.8, z })),
+];
+
+/** Pavement details and raised pedestrian visual cues (non-colliding). */
+export interface CityCrosswalk {
+  id: string;
+  x: number;
+  z: number;
+  axis: "x" | "z";
+}
+
+export const CITY_CROSSWALKS: CityCrosswalk[] = [
+  { id: "main-west-crossing", x: -44, z: 4, axis: "z" },
+  { id: "main-east-crossing", x: 44, z: 4, axis: "z" },
+  { id: "north-west-crossing", x: -44, z: 52, axis: "z" },
+  { id: "north-east-crossing", x: 44, z: 52, axis: "z" },
+  { id: "west-avenue-crossing", x: -52, z: 30, axis: "x" },
+  { id: "east-avenue-crossing", x: 52, z: 30, axis: "x" },
 ];
 
 /** One collision AABB per city building so vehicles/players can't walk through facades. */

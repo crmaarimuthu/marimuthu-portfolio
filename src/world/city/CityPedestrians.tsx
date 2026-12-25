@@ -17,19 +17,20 @@ import { advanceAlongLoop, type LoopPoint } from "./pathLoop";
  * variation".
  */
 
-// Sidewalk loops (from cityLayout.ts sidewalk strips).
+// Footpaths stay on one side of each roadway instead of cutting
+// through traffic lanes at the corner. Keep clear of parked vehicle bays.
 const MAIN_SIDEWALK_LOOP: LoopPoint[] = [
-  { x: -54, z: -1.5 },
-  { x: 54, z: -1.5 },
-  { x: 54, z: 9.5 },
-  { x: -54, z: 9.5 },
+  { x: -35, z: 9.0 },
+  { x: 35, z: 9.0 },
+  { x: 35, z: 10.8 },
+  { x: -35, z: 10.8 },
 ];
 
 const NORTH_SIDEWALK_LOOP: LoopPoint[] = [
-  { x: -54, z: 46.5 },
-  { x: 54, z: 46.5 },
-  { x: 54, z: 57.5 },
-  { x: -54, z: 57.5 },
+  { x: -42, z: 56.7 },
+  { x: -12, z: 56.7 },
+  { x: -12, z: 58.3 },
+  { x: -42, z: 58.3 },
 ];
 
 const WALK_SPEED = 1.5; // m/s, matches a casual walk

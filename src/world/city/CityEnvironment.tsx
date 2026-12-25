@@ -5,6 +5,7 @@ import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import {
   CITY_BUILDINGS,
+  CITY_CROSSWALKS,
   CITY_GROUND_SIZE,
   CITY_ROADS,
   CITY_SIDEWALKS,
@@ -35,6 +36,10 @@ export function CityEnvironment() {
 
       {CITY_ROADS.map((road) => (
         <Road key={road.id} bounds={road.bounds} axis={road.axis} />
+      ))}
+
+      {CITY_CROSSWALKS.map((crosswalk) => (
+        <Crosswalk key={crosswalk.id} x={crosswalk.x} z={crosswalk.z} axis={crosswalk.axis} />
       ))}
 
       {CITY_SIDEWALKS.map((sw, i) => (
@@ -102,6 +107,27 @@ function Road({
           <meshStandardMaterial color="#d8d4c2" roughness={0.8} />
         </mesh>
       ))}
+    </group>
+  );
+}
+
+/** Zebra markings are visual guidance only; vehicle AI still follows fixed lanes. */
+function Crosswalk({ x, z, axis }: { x: number; z: number; axis: "x" | "z" }) {
+  return (
+    <group position={[x, 0.035, z]}>
+      {Array.from({ length: 6 }, (_, i) => {
+        const offset = (i - 2.5) * 0.75;
+        return (
+          <mesh
+            key={i}
+            position={axis === "z" ? [offset, 0, 0] : [0, 0, offset]}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
+            <planeGeometry args={axis === "z" ? [0.48, 5.5] : [5.5, 0.48]} />
+            <meshStandardMaterial color="#dce5e7" roughness={0.86} />
+          </mesh>
+        );
+      })}
     </group>
   );
 }
