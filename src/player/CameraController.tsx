@@ -113,7 +113,9 @@ export function CameraController({
     if (!Number.isFinite(target.x + target.y + target.z)) return;
     const safe = safeCameraFraction(target, desiredPos, collisionWalls);
     if (safe < 1) desiredPos.lerpVectors(target, desiredPos, safe);
-    if (reducedMotion || !Number.isFinite(camera.position.x) ||
+    // Teleports and vehicle entry/exit must snap rather than streaking
+    // the camera through hundreds of metres of skyline.
+    if (smoothedTargetRef.current.distanceTo(target) > 12 || reducedMotion || !Number.isFinite(camera.position.x) ||
         !Number.isFinite(camera.position.y) || !Number.isFinite(camera.position.z)) {
       camera.position.copy(desiredPos);
       smoothedTargetRef.current.copy(target);
