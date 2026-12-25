@@ -117,7 +117,10 @@ try {
     "return 'menu opened';",
     "})()",
   ].join(""));
-  await pause(350);
+  for (let retry = 0; retry < 25; retry++) {
+    if (await evaluate("document.querySelectorAll(\u0027.city-destination\u0027).length > 0")) break;
+    await pause(400);
+  }
   const travelSelection = await evaluate([
     "(() => {",
     "const buttons=[...document.querySelectorAll('.city-destination')];",
