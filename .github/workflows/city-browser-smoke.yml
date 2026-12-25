@@ -1,0 +1,51 @@
+name: City Browser Smoke
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "public/models/**"
+      - "tools/city-browser-smoke.mjs"
+      - ".github/workflows/city-browser-smoke.yml"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  city-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start production site
+        run: |
+          (npm run start -- -p 3000 > /tmp/city-next.log 2>&1 &)
+          for attempt in $(seq 1 45); do
+            if curl --silent --fail http://127.0.0.1:3000/city >/dev/null; then
+              echo "Production city route online"
+              break
+            fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:3000/city >/dev/null
+      - name: Browser/WebGL screenshot and 120-frame smoke
+        run: node tools/city-browser-smoke.mjs
+      - name: Publish screenshots and frame metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-browser-smoke
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Show Next.js server logs on failure
+        if: failure()
+        run: cat /tmp/city-next.log || true
