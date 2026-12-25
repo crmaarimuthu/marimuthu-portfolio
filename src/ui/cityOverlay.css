@@ -35,3 +35,8 @@
  .city-location strong{font-size:14px}
  .city-fast-travel{top:63px}
 }
+
+.city-quality{display:flex;align-items:center;gap:7px;pointer-events:auto}
+.city-graphics-select{cursor:pointer;border:0;border-radius:4px;padding:4px 7px;background:#173f4c;color:#f2ffff;font:800 10px system-ui,sans-serif;letter-spacing:.06em}
+.city-graphics-select:focus-visible{outline:2px solid #7fffee;outline-offset:2px}
+@media(max-width:720px){.city-quality{gap:3px}.city-graphics-select{padding:3px;font-size:9px}}
