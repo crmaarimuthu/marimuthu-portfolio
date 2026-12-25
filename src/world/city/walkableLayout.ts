@@ -57,3 +57,9 @@ export function isInsideProperty(id: string, x: number, z: number): boolean {
   const p = byId.get(id);
   return Boolean(p && Math.abs(x - p.x) < 5.7 && Math.abs(z - p.z) < 4.8);
 }
+
+
+/** Vehicle bodies cannot fit through civilian entrances, even when doors open. */
+export const WALKABLE_VEHICLE_BLOCKERS: CollisionWall[] = WALKABLE_PROPERTIES.map((p) =>
+  wall("vehicle-only-entrance", 0, -5, 3.6, .3, p)
+);
