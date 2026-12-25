@@ -78,16 +78,19 @@ export function CityPedestrians({ walkerCount = WALKERS.length }: { walkerCount?
 function Walker({ definition }: { definition: WalkerDefinition }) {
   const groupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
+  const initialized = useRef(false);
 
   useFrame((_, dt) => {
-    elapsedRef.current += dt;
+    elapsedRef.current += Math.min(dt, 0.05);
     const pose = advanceAlongLoop(
       definition.loop,
       definition.startOffset + elapsedRef.current * WALK_SPEED,
     );
     if (groupRef.current) {
       groupRef.current.position.set(pose.x, 0, pose.z);
-      groupRef.current.rotation.y = pose.heading;
+      if (!initialized.current) { groupRef.current.rotation.y = pose.heading; initialized.current = true; }
+      const delta = Math.atan2(Math.sin(pose.heading - groupRef.current.rotation.y), Math.cos(pose.heading - groupRef.current.rotation.y));
+      groupRef.current.rotation.y += delta * (1 - Math.exp(-10 * Math.min(dt, 0.05)));
     }
   });
 
