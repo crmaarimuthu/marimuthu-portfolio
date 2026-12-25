@@ -74,6 +74,7 @@ export function PlayerCapsule({
     }
 
     if (locomotionState === "NORMAL" && dialogueActive) {
+      locomotionSpeedRef.current = 0;
       // Dialogue (Milestone 5) suspends movement even while standing
       // (not seated) — input is not consumed, and since the animation
       // state machine has no TALK state yet, the documented fallback is
