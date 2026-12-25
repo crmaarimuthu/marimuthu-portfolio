@@ -13,6 +13,19 @@ function run(state: VehicleState, throttle: number, steer: number, seconds: numb
 }
 
 describe("stepVehicle", () => {
+  it("does not propagate invalid frame durations or inputs", () => {
+    expect(stepVehicle(AT_REST, { throttle: 1, steer: 1 }, CAR_SPEC, NaN)).toEqual(AT_REST);
+    expect(stepVehicle(AT_REST, { throttle: Infinity, steer: 0 }, CAR_SPEC, .016)).toEqual(AT_REST);
+    expect(stepVehicle(AT_REST, { throttle: 1, steer: 0 }, CAR_SPEC, 0)).toEqual(AT_REST);
+  });
+
+  it("substeps long frames and normalizes yaw", () => {
+    const s = stepVehicle({ ...AT_REST, heading: 17 }, { throttle: 1, steer: 1 }, CAR_SPEC, .1);
+    expect(Number.isFinite(s.heading)).toBe(true);
+    expect(Math.abs(s.heading)).toBeLessThanOrEqual(Math.PI);
+    expect(s.speed).toBeGreaterThan(0);
+  });
+
   it("accelerates forward along +z at heading 0", () => {
     const s = run(AT_REST, 1, 0, 1);
     expect(s.speed).toBeGreaterThan(0);

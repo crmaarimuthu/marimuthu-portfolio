@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { advanceAlongLoop, loopPerimeter, type LoopPoint } from "./pathLoop";
+import { roundLoopCorners } from "./pathLoop";
 
 const SQUARE: LoopPoint[] = [
   { x: 0, z: 0 },
@@ -66,5 +67,20 @@ describe("advanceAlongLoop", () => {
   it("degenerate inputs do not crash", () => {
     expect(advanceAlongLoop([], 10)).toEqual({ x: 0, z: 0, heading: 0 });
     expect(advanceAlongLoop([{ x: 3, z: 4 }], 10)).toEqual({ x: 3, z: 4, heading: 0 });
+  });
+});
+
+
+describe("rounded world paths", () => {
+  it("softens right angle corners without changing route bounds", () => {
+    const square=[{x:-4,z:-4},{x:4,z:-4},{x:4,z:4},{x:-4,z:4}];
+    const rounded=roundLoopCorners(square,2,8);
+    expect(rounded.length).toBe(36);
+    expect(rounded.some(p=>p.x>3 && p.z< -3)).toBe(true);
+    expect(rounded.every(p=>Math.abs(p.x)<=4 && Math.abs(p.z)<=4)).toBe(true);
+  });
+  it("returns original degenerate geometry", () => {
+    const line=[{x:0,z:0},{x:1,z:0}];
+    expect(roundLoopCorners(line,2)).toEqual(line);
   });
 });

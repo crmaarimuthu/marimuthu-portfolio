@@ -100,10 +100,10 @@ export function Hud({
       )}
 
       {!isTouchDevice && driving && <div style={desktopPromptStyle}>E &mdash; Exit Vehicle</div>}
-      {!isTouchDevice && !driving && interactionPrompt && (
+      {!isTouchDevice && !driving && !nearbyVehicleLabel && interactionPrompt && (
         <div style={desktopPromptStyle}>E &mdash; {interactionPrompt.label}</div>
       )}
-      {!isTouchDevice && !driving && !interactionPrompt && nearbyVehicleLabel && (
+      {!isTouchDevice && !driving && nearbyVehicleLabel && (
         <div style={desktopPromptStyle}>E &mdash; {nearbyVehicleLabel}</div>
       )}
       {!isTouchDevice && seated && (
@@ -172,12 +172,12 @@ export function Hud({
                 EXIT
               </button>
             )}
-            {!driving && interactionPrompt && (
+            {!driving && !nearbyVehicleLabel && interactionPrompt && (
               <button type="button" onPointerDown={(e) => { e.preventDefault(); inputManager.triggerInteract(); }} style={contextButtonStyle}>
                 {INTENT_MOBILE_LABEL[interactionPrompt.intent] ?? "USE"}
               </button>
             )}
-            {!driving && !interactionPrompt && nearbyVehicleLabel && (
+            {!driving && nearbyVehicleLabel && (
               <button type="button" onPointerDown={(e) => { e.preventDefault(); inputManager.triggerInteract(); }} style={contextButtonStyle}>
                 DRIVE
               </button>

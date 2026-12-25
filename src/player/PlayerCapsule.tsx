@@ -44,6 +44,7 @@ export function PlayerCapsule({
   const transitionStartRef = useRef<PlayerTransform>({ x: 0, z: 0, heading: 0 });
   const transitionElapsedRef = useRef(0);
   const isMovingRef = useRef(false);
+  const locomotionSpeedRef = useRef(0);
   const jumpHeightRef = useRef(0);
   const jumpVelocityRef = useRef(0);
 
@@ -73,6 +74,7 @@ export function PlayerCapsule({
     }
 
     if (locomotionState === "NORMAL" && dialogueActive) {
+      locomotionSpeedRef.current = 0;
       // Dialogue (Milestone 5) suspends movement even while standing
       // (not seated) — input is not consumed, and since the animation
       // state machine has no TALK state yet, the documented fallback is
@@ -91,7 +93,9 @@ export function PlayerCapsule({
       const resolved = resolveWallCollisions(next, PLAYER_RADIUS, collisionWalls);
       transformRef.current = { x: resolved.x, z: resolved.z, heading: next.heading };
 
-      const hasMoveInput = Math.hypot(resolved.x - previous.x, resolved.z - previous.z) > 0.001;
+      const displacement = Math.hypot(resolved.x - previous.x, resolved.z - previous.z);
+      locomotionSpeedRef.current = dt > 0 ? Math.min(displacement / dt, 8) : 0;
+      const hasMoveInput = displacement > 0.001;
       const nextAnim = nextAnimationState(animStateRef.current, hasMoveInput, input.running);
       if (nextAnim !== animStateRef.current) {
         animStateRef.current = nextAnim;
@@ -110,6 +114,7 @@ export function PlayerCapsule({
         jumpVelocityRef.current = 0;
       }
     } else {
+      locomotionSpeedRef.current = 0;
       // Landed mid-jump if a chair/dialogue interaction interrupts it.
       jumpHeightRef.current = 0;
       jumpVelocityRef.current = 0;
@@ -161,7 +166,7 @@ export function PlayerCapsule({
 
   return (
     <group ref={groupRef}>
-      <PersonAvatar variant="nathan" getIsMoving={() => isMovingRef.current} getIsRunning={() => animStateRef.current === "RUN"} />
+      <PersonAvatar variant="nathan" getIsMoving={() => isMovingRef.current} getIsRunning={() => animStateRef.current === "RUN"} getLocomotionSpeed={() => locomotionSpeedRef.current} getJumpHeight={() => jumpHeightRef.current} />
     </group>
   );
 }

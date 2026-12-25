@@ -36,10 +36,16 @@ export function MouseLookController({
 
     function requestLock() {
       if (document.pointerLockElement !== canvas) {
-        canvas.requestPointerLock().catch(() => {
-          // Some browsers reject rapid re-requests right after an
-          // exitPointerLock(); a subsequent click will simply retry.
-        });
+        // Legacy Safari implementations return void, while Chromium
+        // returns a Promise; never call .catch on an undefined result.
+        try {
+          const pending = canvas.requestPointerLock();
+          pending?.catch?.(() => {
+            // Another click can retry after a rejected lock request.
+          });
+        } catch {
+          // Unsupported or transiently disallowed: keep keyboard/touch usable.
+        }
       }
     }
 

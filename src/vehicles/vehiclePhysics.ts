@@ -30,6 +30,7 @@ export interface VehicleSpec {
   rollingFriction: number; // m/s^2
   /** Yaw rate at full steering input and full speed. */
   turnRate: number; // rad/s
+  wheelbaseMeters?: number; // approximate axle separation for kinematic bicycle steering
 }
 
 export const CAR_SPEC: VehicleSpec = {
@@ -39,6 +40,7 @@ export const CAR_SPEC: VehicleSpec = {
   brakeDeceleration: 18,
   rollingFriction: 4,
   turnRate: 1.7,
+  wheelbaseMeters: 2.7,
 };
 
 export const SPORTS_CAR_SPEC: VehicleSpec = {
@@ -48,6 +50,7 @@ export const SPORTS_CAR_SPEC: VehicleSpec = {
   brakeDeceleration: 22,
   rollingFriction: 4,
   turnRate: 2.0,
+  wheelbaseMeters: 2.5,
 };
 
 export const TRUCK_SPEC: VehicleSpec = {
@@ -57,6 +60,7 @@ export const TRUCK_SPEC: VehicleSpec = {
   brakeDeceleration: 14,
   rollingFriction: 4,
   turnRate: 1.2,
+  wheelbaseMeters: 3.6,
 };
 
 export const MOTORCYCLE_SPEC: VehicleSpec = {
@@ -66,6 +70,7 @@ export const MOTORCYCLE_SPEC: VehicleSpec = {
   brakeDeceleration: 20,
   rollingFriction: 4,
   turnRate: 2.4,
+  wheelbaseMeters: 1.45,
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -78,42 +83,53 @@ export function stepVehicle(
   spec: VehicleSpec,
   dt: number,
 ): VehicleState {
+  if (!Number.isFinite(dt) || dt <= 0 || !Number.isFinite(control.throttle) || !Number.isFinite(control.steer) || !Object.values(state).every(Number.isFinite)) return state;
   const throttle = clamp(control.throttle, -1, 1);
   const steer = clamp(control.steer, -1, 1);
 
   let speed = state.speed;
+  let x = state.x;
+  let z = state.z;
+  let heading = state.heading;
+  // Fixed-sized substeps make braking and turning stable through frame drops.
+  const steps = Math.ceil(Math.min(dt, 0.1) / (1 / 60));
+  const h = Math.min(dt, 0.1) / steps;
+  for (let i = 0; i < steps; i++) {
 
   if (throttle > 0) {
     if (speed < 0) {
       // Braking out of reverse.
-      speed = Math.min(0, speed + spec.brakeDeceleration * throttle * dt);
+      speed = Math.min(0, speed + spec.brakeDeceleration * throttle * h);
     } else {
-      speed += spec.acceleration * throttle * dt;
+      speed += spec.acceleration * throttle * h;
     }
   } else if (throttle < 0) {
     if (speed > 0) {
       // Braking from forward motion.
-      speed = Math.max(0, speed + spec.brakeDeceleration * throttle * dt);
+      speed = Math.max(0, speed + spec.brakeDeceleration * throttle * h);
     } else {
-      speed += spec.acceleration * throttle * dt;
+      speed += spec.acceleration * throttle * h;
     }
   } else {
     // Coast: rolling friction decays speed toward zero without crossing it.
-    const decay = spec.rollingFriction * dt;
+    const decay = spec.rollingFriction * h;
     if (speed > 0) speed = Math.max(0, speed - decay);
     else if (speed < 0) speed = Math.min(0, speed + decay);
   }
 
   speed = clamp(speed, -spec.maxReverseSpeed, spec.maxForwardSpeed);
 
-  // Steering authority scales with speed (no turning on the spot) and
-  // flips while reversing, like a real steered axle.
-  const speedFactor = clamp(Math.abs(speed) / spec.maxForwardSpeed, 0, 1);
-  const direction = speed >= 0 ? 1 : -1;
-  const heading = state.heading + steer * spec.turnRate * speedFactor * direction * dt;
-
-  const x = state.x + Math.sin(heading) * speed * dt;
-  const z = state.z + Math.cos(heading) * speed * dt;
-
+  // Kinematic bicycle approximation. Reducing steering lock at speed
+  // prevents unrealistic instant 90-degree rotations on highways.
+  const speedRatio = clamp(Math.abs(speed) / spec.maxForwardSpeed, 0, 1);
+  const steeringAngle = steer * 0.52 * (1 - 0.72 * speedRatio);
+  const yawRate = clamp(speed * Math.tan(steeringAngle) / (spec.wheelbaseMeters ?? 2.7), -spec.turnRate, spec.turnRate);
+  const nextHeading = heading + yawRate * h;
+  const midpoint = heading + yawRate * h * 0.5;
+  x += Math.sin(midpoint) * speed * h;
+  z += Math.cos(midpoint) * speed * h;
+  heading = nextHeading;
+  }
+  heading = Math.atan2(Math.sin(heading), Math.cos(heading));
   return { x, z, heading, speed };
 }

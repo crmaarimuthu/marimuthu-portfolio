@@ -63,3 +63,42 @@ export function advanceAlongLoop(points: LoopPoint[], distance: number): LoopPos
 
   return { x: points[0].x, z: points[0].z, heading: 0 };
 }
+
+
+/**
+ * Replaces hard 90-degree corners with sampled quadratic turns.
+ * The resulting polygon is still consumed by the existing, tested loop
+ * movement code. Turn radius is capped to prevent path self-intersections
+ * on narrow pedestrian pavement.
+ */
+export function roundLoopCorners(
+  points: readonly LoopPoint[],
+  radius: number,
+  subdivisions = 8,
+): LoopPoint[] {
+  if (points.length < 3 || !Number.isFinite(radius) || radius <= 0) return [...points];
+  const steps = Math.max(2, Math.min(24, Math.floor(subdivisions)));
+  const rounded: LoopPoint[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const prev = points[(i + points.length - 1) % points.length];
+    const current = points[i];
+    const next = points[(i + 1) % points.length];
+    const inLength = Math.hypot(current.x - prev.x, current.z - prev.z);
+    const outLength = Math.hypot(next.x - current.x, next.z - current.z);
+    if (inLength <= 1e-6 || outLength <= 1e-6) {
+      rounded.push(current);
+      continue;
+    }
+    const cornerSize = Math.min(radius, inLength * 0.35, outLength * 0.35);
+    const start = { x: current.x - (current.x - prev.x) / inLength * cornerSize,
+      z: current.z - (current.z - prev.z) / inLength * cornerSize };
+    const end = { x: current.x + (next.x - current.x) / outLength * cornerSize,
+      z: current.z + (next.z - current.z) / outLength * cornerSize };
+    for (let step = 0; step <= steps; step++) {
+      const t = step / steps, a = (1-t)*(1-t), b = 2*(1-t)*t, c = t*t;
+      rounded.push({ x: a*start.x + b*current.x + c*end.x,
+        z: a*start.z + b*current.z + c*end.z });
+    }
+  }
+  return rounded;
+}

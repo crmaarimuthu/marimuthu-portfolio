@@ -20,10 +20,14 @@ import { useNpcStore } from "@/state/useNpcStore";
 import { useVehicleStore } from "@/state/useVehicleStore";
 import { OfficeNpcPopulation } from "./office/npc/OfficeNpcPopulation";
 import { CityEnvironment } from "./city/CityEnvironment";
+import { WalkableDistrict } from "./city/WalkableDistrict";
+import { WALKABLE_PROPERTIES, WALKABLE_WALLS, WALKABLE_VEHICLE_BLOCKERS, isInsideProperty } from "./city/walkableLayout";
+import { useCityTravelStore } from "@/state/useCityTravelStore";
 import { CityPedestrians } from "./city/CityPedestrians";
-import { TrafficVehicles } from "./city/TrafficVehicles";
+import { TrafficVehicles, TRAFFIC_COLLISION_WALLS } from "./city/TrafficVehicles";
+import { StreetLife, STREET_PROP_WALLS } from "./city/StreetLife";
 import { buildCityCollisionWalls } from "./city/cityLayout";
-import { CityVehicles } from "@/vehicles/CityVehicles";
+import { CityVehicles, PARKED_VEHICLE_WALLS } from "@/vehicles/CityVehicles";
 import type { QualityProfile } from "@/config/quality";
 
 const EMPTY_INPUT: InputState = emptyInputState();
@@ -41,15 +45,17 @@ export function Experience({
   const transformRef = useRef<PlayerTransform>({ x: 0, z: 0, heading: 0 });
   const inputStateRef = useRef<InputState>(emptyInputState());
   const lastZoneRef = useRef<string | null>(null);
+  const lastPropertyRef = useRef<string | null>(null);
   const cameraYawRef = useRef(0);
   const teleportRef = useRef<PlayerTransform | null>(null);
 
   const materials = useOfficeMaterials();
   const officeWalls = useOfficeCollisionWalls();
   const collisionWalls = useMemo(
-    () => [...officeWalls, ...buildCityCollisionWalls()],
+    () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS, ...TRAFFIC_COLLISION_WALLS, ...STREET_PROP_WALLS, ...PARKED_VEHICLE_WALLS],
     [officeWalls],
   );
+  const vehicleCollisionWalls = useMemo(() => [...collisionWalls, ...WALKABLE_VEHICLE_BLOCKERS], [collisionWalls]);
   const setZone = useOfficeStore((s) => s.setZone);
   const workstationActive = useOfficeStore((s) => s.workstation.mode === "ACTIVE");
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
@@ -66,6 +72,11 @@ export function Experience({
       lastZoneRef.current = zone;
       setZone(zone);
     }
+    const property = WALKABLE_PROPERTIES.find((p) => isInsideProperty(p.id, transformRef.current.x, transformRef.current.z))?.id ?? null;
+    if (property !== lastPropertyRef.current) {
+      lastPropertyRef.current = property;
+      useCityTravelStore.getState().setCurrentProperty(property);
+    }
   });
 
   const getInputState = () => inputStateRef.current;
@@ -77,6 +88,8 @@ export function Experience({
   return (
     <>
       <CityEnvironment />
+      <WalkableDistrict getPlayerTransform={getPlayerTransform} />
+      <StreetLife />
       <OfficeExterior materials={materials} />
       <OfficeStructure materials={materials} />
       <OfficeInterior materials={materials} quality={quality} />
@@ -92,7 +105,8 @@ export function Experience({
           getCameraYaw={() => cameraYawRef.current}
           collisionWalls={collisionWalls}
           consumeTeleport={() => {
-            const t = teleportRef.current;
+            const travel = useCityTravelStore.getState().consumeTravel();
+            const t = travel ?? teleportRef.current;
             teleportRef.current = null;
             return t;
           }}
@@ -104,7 +118,7 @@ export function Experience({
       <CityVehicles
         getInputState={getInputState}
         getPlayerTransform={getPlayerTransform}
-        collisionWalls={collisionWalls}
+        collisionWalls={vehicleCollisionWalls}
         onDrivingTransform={(t) => {
           transformRef.current = t;
         }}
@@ -127,6 +141,7 @@ export function Experience({
           cameraYawRef.current = yaw;
         }}
         reducedMotion={reducedMotion}
+        collisionWalls={collisionWalls}
       />
       <MouseLookController inputManager={inputManager} enabled={!workstationActive && !dialogueActive} />
     </>
