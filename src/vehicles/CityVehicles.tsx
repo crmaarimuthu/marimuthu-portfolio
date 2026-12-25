@@ -15,11 +15,20 @@ import { safeCameraFraction } from "@/player/cameraCollision";
 import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS } from "./vehicleConfig";
 import { stepVehicle, type VehicleState } from "./vehiclePhysics";
 import { VehicleModel } from "./VehicleModel";
+import { VehicleSignals } from "./VehicleSignals";
 
 /** Collision radius approximating a car body for the circle-vs-AABB resolver. */
 const VEHICLE_COLLISION_RADIUS = 1.3;
 /** Where the player is placed relative to the vehicle when exiting (driver's side). */
 const EXIT_SIDE_OFFSET = 2.2;
+
+/** Shared moving AABBs: pedestrians and drivers cannot pass through parked cars. */
+export const PARKED_VEHICLE_WALLS: CollisionWall[] = PARKED_VEHICLES.map((p) => ({
+  id: "parked-" + p.instanceId,
+  active: true,
+  bounds: { minX: p.x - 1.4, maxX: p.x + 1.4,
+    minZ: p.z - 1.4, maxZ: p.z + 1.4 },
+}));
 
 /**
  * Renders every enterable vehicle and runs the drive loop. Per-frame
@@ -58,6 +67,20 @@ export function CityVehicles({
     const store = useVehicleStore.getState();
     const input = getInputState();
     const drivingId = store.drivingVehicleId;
+
+    // Update before physics and disable the driven car AABB (self-collision).
+    for (let i = 0; i < PARKED_VEHICLES.length; i++) {
+      const placement = PARKED_VEHICLES[i];
+      const wall = PARKED_VEHICLE_WALLS[i];
+      const state = statesRef.current.get(placement.instanceId);
+      if (!state) continue;
+      const half = placement.model === "motorcycle" ? 0.65 : 1.45;
+      wall.active = placement.instanceId !== drivingId;
+      wall.bounds.minX = state.x - half;
+      wall.bounds.maxX = state.x + half;
+      wall.bounds.minZ = state.z - half;
+      wall.bounds.maxZ = state.z + half;
+    }
 
     if (drivingId) {
       const placement = PARKED_VEHICLES.find((p) => p.instanceId === drivingId);
@@ -149,6 +172,9 @@ export function CityVehicles({
           rotation={[0, placement.heading, 0]}
         >
           <VehicleModel model={placement.model} />
+          <VehicleSignals instanceId={placement.instanceId} model={placement.model}
+            getInputState={getInputState}
+            getMotion={() => statesRef.current.get(placement.instanceId)} />
         </group>
       ))}
     </group>
