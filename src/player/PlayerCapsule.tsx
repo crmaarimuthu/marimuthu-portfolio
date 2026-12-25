@@ -161,7 +161,7 @@ export function PlayerCapsule({
 
   return (
     <group ref={groupRef}>
-      <PersonAvatar variant="nathan" getIsMoving={() => isMovingRef.current} />
+      <PersonAvatar variant="nathan" getIsMoving={() => isMovingRef.current} getIsRunning={() => animStateRef.current === "RUN"} />
     </group>
   );
 }
