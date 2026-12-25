@@ -26,7 +26,7 @@ export function CityEnvironment() {
   return (
     <group>
       <color attach="background" args={["#9dc4da"]} />
-      <fog attach="fog" args={["#a4bed0", 110, 320]} />
+      <fog attach="fog" args={["#9aadb8", 145, 330]} />
       <hemisphereLight args={["#dff2ff", "#425342", 1.1]} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[40, 80, 28]} intensity={2} castShadow
@@ -40,6 +40,8 @@ export function CityEnvironment() {
         <planeGeometry args={[CITY_GROUND_SIZE, CITY_GROUND_SIZE]} />
         <meshStandardMaterial color="#506e50" roughness={1} />
       </mesh>
+
+      <CityLandmarks />
 
       {CITY_ROADS.map((road) => (
         <Road key={road.id} bounds={road.bounds} axis={road.axis} />
@@ -71,6 +73,47 @@ export function CityEnvironment() {
 
       {CITY_STREETLIGHTS.map((lamp) => (
         <StreetLamp key={lamp.id} x={lamp.x} z={lamp.z} />
+      ))}
+    </group>
+  );
+}
+
+/** Lightweight original landmarks give the existing city a stronger visual
+ * identity without importing unlicensed commercial game assets. */
+function CityLandmarks() {
+  return (
+    <group>
+      <group position={[0, 0, 90]}>
+        <mesh position={[0, 0.4, 0]} receiveShadow>
+          <cylinderGeometry args={[8, 10, 0.8, 32]} />
+          <meshStandardMaterial color="#9babb3" roughness={0.84} />
+        </mesh>
+        <mesh position={[0, 5.5, 0]} castShadow>
+          <cylinderGeometry args={[0.65, 1.1, 10, 12]} />
+          <meshStandardMaterial color="#c8d8db" metalness={0.58} roughness={0.32} />
+        </mesh>
+        <mesh position={[0, 11.1, 0]} castShadow>
+          <icosahedronGeometry args={[2.3, 1]} />
+          <meshStandardMaterial color="#68efe1" roughness={0.16} metalness={0.38}
+            emissive="#1e9695" emissiveIntensity={0.45} />
+        </mesh>
+        <pointLight position={[0, 10.5, 0]} color="#73f6e5" intensity={12} distance={22} decay={2} />
+      </group>
+      {[-32, -12, 12, 32].map((x) => (
+        <group key={x} position={[x, 0, 84]}>
+          <mesh position={[0, 0.22, 0]} receiveShadow>
+            <boxGeometry args={[7, 0.44, 3.5]} />
+            <meshStandardMaterial color="#b5c1c6" roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 1.0, 0]} castShadow>
+            <boxGeometry args={[5.9, 1.25, 1.45]} />
+            <meshStandardMaterial color="#254858" roughness={0.48} metalness={0.34} />
+          </mesh>
+          <mesh position={[0, 1.3, -0.76]}>
+            <planeGeometry args={[4.6, 0.32]} />
+            <meshBasicMaterial color="#6de0d5" />
+          </mesh>
+        </group>
       ))}
     </group>
   );
