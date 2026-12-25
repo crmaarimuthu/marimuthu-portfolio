@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties, type PointerEvent } from "react";
 import type { InputManager } from "@/engine/input/InputManager";
 import type { DeviceClass } from "@/state/useAppStore";
 import { useOfficeStore } from "@/state/useOfficeStore";
@@ -42,6 +42,21 @@ export function Hud({
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
   const driving = useVehicleStore((s) => s.drivingVehicleId !== null);
   const nearbyVehicleLabel = useVehicleStore((s) => s.nearbyVehicleLabel);
+
+  // Touch handlers must never leave "RUN" held when an overlay opens.
+  useEffect(() => {
+    return () => {
+      inputManager.setMobileRunning(false);
+      inputManager.setJoystick(0, 0);
+    };
+  }, [inputManager]);
+
+  function stopRun(e: PointerEvent<HTMLButtonElement>) {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    inputManager.setMobileRunning(false);
+  }
 
   if (workstationActive || dialogueActive) return null;
 
@@ -99,9 +114,10 @@ export function Hud({
         <div
           style={{
             position: "absolute",
-            bottom: 24,
-            left: 24,
+            bottom: "max(64px, env(safe-area-inset-bottom))",
+            left: "max(20px, env(safe-area-inset-left))",
             pointerEvents: "auto",
+            zIndex: 3,
           }}
         >
           <VirtualJoystick onChange={(x, y) => inputManager.setJoystick(x, y)} />
@@ -112,48 +128,57 @@ export function Hud({
         <div
           style={{
             position: "absolute",
-            bottom: 24,
-            right: 24,
+            bottom: "max(70px, env(safe-area-inset-bottom))",
+            right: "max(20px, env(safe-area-inset-right))",
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-end",
-            gap: 12,
+            gap: 14,
             pointerEvents: "auto",
+            zIndex: 3,
           }}
         >
           <div style={{ display: "flex", gap: 12 }}>
             {!driving && (
               <>
                 <button
-                  onPointerDown={() => inputManager.setMobileRunning(true)}
-                  onPointerUp={() => inputManager.setMobileRunning(false)}
+                  type="button"
+                  aria-label="Hold to sprint"
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    inputManager.setMobileRunning(true);
+                  }}
+                  onPointerUp={stopRun}
+                  onPointerCancel={stopRun}
+                  onLostPointerCapture={() => inputManager.setMobileRunning(false)}
                   style={buttonStyle}
                 >
-                  Run
+                  SPRINT
                 </button>
-                <button onPointerDown={() => inputManager.triggerJump()} style={buttonStyle}>
-                  Jump
+                <button type="button" aria-label="Jump" onPointerDown={() => inputManager.triggerJump()} style={buttonStyle}>
+                  JUMP
                 </button>
               </>
             )}
             {driving && (
-              <button onPointerDown={() => inputManager.triggerInteract()} style={contextButtonStyle}>
+              <button type="button" onPointerDown={(e) => { e.preventDefault(); inputManager.triggerInteract(); }} style={contextButtonStyle}>
                 EXIT
               </button>
             )}
             {!driving && interactionPrompt && (
-              <button onPointerDown={() => inputManager.triggerInteract()} style={contextButtonStyle}>
+              <button type="button" onPointerDown={(e) => { e.preventDefault(); inputManager.triggerInteract(); }} style={contextButtonStyle}>
                 {INTENT_MOBILE_LABEL[interactionPrompt.intent] ?? "USE"}
               </button>
             )}
             {!driving && !interactionPrompt && nearbyVehicleLabel && (
-              <button onPointerDown={() => inputManager.triggerInteract()} style={contextButtonStyle}>
+              <button type="button" onPointerDown={(e) => { e.preventDefault(); inputManager.triggerInteract(); }} style={contextButtonStyle}>
                 DRIVE
               </button>
             )}
           </div>
           {seated && (
-            <button onPointerDown={() => inputManager.triggerSitToggle()} style={contextButtonStyle}>
+            <button type="button" onPointerDown={() => inputManager.triggerSitToggle()} style={contextButtonStyle}>
               STAND
             </button>
           )}
@@ -164,21 +189,28 @@ export function Hud({
 }
 
 const buttonStyle: CSSProperties = {
-  width: 64,
-  height: 64,
-  borderRadius: "50%",
-  background: "rgba(255,255,255,0.1)",
-  border: "1px solid rgba(255,255,255,0.25)",
-  color: "#e7ebef",
-  fontSize: 12,
+  width: 72,
+  height: 72,
+  borderRadius: "22px",
+  background: "linear-gradient(150deg,rgba(31,68,98,.95),rgba(9,24,48,.9))",
+  border: "1px solid rgba(106,228,239,.65)",
+  color: "#e8ffff",
+  boxShadow: "inset 0 1px 1px rgba(255,255,255,.18),0 8px 26px rgba(0,0,0,.35)",
+  fontSize: 11,
+  fontWeight: 800,
+  letterSpacing: 0.9,
   touchAction: "none",
+  userSelect: "none",
+  WebkitTapHighlightColor: "transparent",
+  backdropFilter: "blur(12px)",
 };
 
 const contextButtonStyle: CSSProperties = {
   ...buttonStyle,
-  background: "rgba(127,176,255,0.35)",
-  border: "1px solid rgba(127,176,255,0.8)",
-  fontWeight: 600,
+  background: "linear-gradient(145deg,rgba(36,181,168,.88),rgba(10,81,104,.94))",
+  border: "1px solid rgba(161,255,235,.86)",
+  boxShadow: "0 0 22px rgba(13,212,192,.24),inset 0 1px 2px rgba(255,255,255,.18)",
+  fontWeight: 800,
 };
 
 const desktopPromptStyle: CSSProperties = {

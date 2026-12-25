@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
+import * as THREE from "three";
 import { detectCapability, type CapabilityResult } from "@/engine/core/capability";
 import {
   QUALITY_PROFILES,
@@ -85,7 +86,13 @@ export function Scene() {
         <Canvas
           shadows={profile.shadows}
           dpr={[1, dprCap]}
-          gl={{ antialias: profile.antialias }}
+          gl={{ antialias: profile.antialias, powerPreference: "high-performance" }}
+          onCreated={({ gl }) => {
+            gl.outputColorSpace = THREE.SRGBColorSpace;
+            gl.toneMapping = THREE.ACESFilmicToneMapping;
+            gl.toneMappingExposure = 1.15;
+            gl.shadowMap.type = THREE.PCFSoftShadowMap;
+          }}
           camera={{ fov: 55, near: 0.1, far: profile.drawDistance }}
           frameloop={documentVisible ? "always" : "never"}
           resize={{ scroll: false }}

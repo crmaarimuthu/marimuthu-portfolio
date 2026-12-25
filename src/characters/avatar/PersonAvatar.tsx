@@ -49,6 +49,7 @@ export function PersonAvatar({
 
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
   const actionRef = useRef<THREE.AnimationAction | null>(null);
+  const blendRef = useRef(0);
 
   useEffect(() => {
     // Clone rather than mutate the (drei-cached, potentially shared)
@@ -77,6 +78,8 @@ export function PersonAvatar({
       const action = mixer.clipAction(clip, cloned);
       action.play();
       actionRef.current = action;
+      action.setEffectiveWeight(1);
+      blendRef.current = 0;
     }
 
     return () => {
@@ -89,9 +92,18 @@ export function PersonAvatar({
   useFrame((_, dt) => {
     const mixer = mixerRef.current;
     if (!mixer || !actionRef.current) return;
-    if (definition.nativeClipMotion === "idle" || getIsMoving()) {
-      mixer.update(dt);
+    if (definition.nativeClipMotion === "idle") {
+      mixer.update(Math.min(dt, 0.05));
+      return;
     }
+    const moving = getIsMoving();
+    const blend = 1 - Math.exp(-10 * Math.min(dt, 0.05));
+    blendRef.current += ((moving ? 1 : 0) - blendRef.current) * blend;
+    // Existing licensed model has one walk clip; blend playback speed down
+    // gently instead of freezing instantly in an arbitrary mid-stride pose.
+    // This is not a substitute for real dedicated idle/run/sit clips.
+    actionRef.current.setEffectiveTimeScale(Math.max(0.01, blendRef.current));
+    mixer.update(Math.min(dt, 0.05));
   });
 
   return <primitive object={cloned} scale={definition.scale} />;

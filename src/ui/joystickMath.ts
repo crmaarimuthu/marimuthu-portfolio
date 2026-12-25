@@ -19,18 +19,21 @@ export function normalizeJoystickDelta(
 ): JoystickVector {
   const distance = Math.hypot(dx, dy);
 
-  if (distance < maxRadius * DEAD_ZONE_RATIO) {
+  if (!Number.isFinite(distance) || !Number.isFinite(maxRadius) || maxRadius <= 0 ||
+      distance <= maxRadius * DEAD_ZONE_RATIO) {
     return { x: 0, y: 0 };
   }
 
+  // Rescale the active range after the deadzone for smooth fine motion.
   const clampedDistance = Math.min(distance, maxRadius);
-  const scale = clampedDistance / distance;
+  const activeMagnitude = (clampedDistance / maxRadius - DEAD_ZONE_RATIO) / (1 - DEAD_ZONE_RATIO);
+  const scale = activeMagnitude / distance;
   const clampedX = dx * scale;
   const clampedY = dy * scale;
 
   return {
-    x: clampedX / maxRadius,
+    x: clampedX,
     // screen Y grows downward; joystick "up" (forward) should be positive
-    y: -clampedY / maxRadius,
+    y: -clampedY,
   };
 }

@@ -2,6 +2,31 @@ import { describe, expect, it } from "vitest";
 import { InputManager } from "./InputManager";
 
 describe("InputManager", () => {
+  it("normalizes diagonal motion instead of boosting player speed", () => {
+    const input = new InputManager();
+    input.handleKeyDown("KeyW");
+    input.handleKeyDown("KeyD");
+    const { moveX, moveY } = input.consumeFrameState();
+    expect(Math.hypot(moveX, moveY)).toBeCloseTo(1);
+  });
+
+  it("retains sprint while either Shift key remains held", () => {
+    const input = new InputManager();
+    input.handleKeyDown("ShiftLeft");
+    input.handleKeyDown("ShiftRight");
+    input.handleKeyUp("ShiftLeft");
+    expect(input.consumeFrameState().running).toBe(true);
+    input.handleKeyUp("ShiftRight");
+    expect(input.consumeFrameState().running).toBe(false);
+  });
+
+  it("rejects invalid joystick input without NaN motion", () => {
+    const input = new InputManager();
+    input.setJoystick(NaN, Infinity);
+    expect(input.consumeFrameState().moveX).toBe(0);
+    expect(input.consumeFrameState().moveY).toBe(0);
+  });
+
   it("derives forward movement from KeyW", () => {
     const im = new InputManager();
     im.handleKeyDown("KeyW");
@@ -57,12 +82,13 @@ describe("InputManager", () => {
     expect(state.moveY).toBe(-0.5);
   });
 
-  it("clamps joystick input beyond [-1, 1]", () => {
+  it("clamps joystick input beyond [-1, 1] and normalizes diagonal magnitude", () => {
     const im = new InputManager();
     im.setJoystick(2, -2);
     const state = im.consumeFrameState();
-    expect(state.moveX).toBe(1);
-    expect(state.moveY).toBe(-1);
+    expect(state.moveX).toBeCloseTo(Math.SQRT1_2);
+    expect(state.moveY).toBeCloseTo(-Math.SQRT1_2);
+    expect(Math.hypot(state.moveX, state.moveY)).toBeCloseTo(1);
   });
 
   it("jumpPressed is a one-shot flag cleared after consumption", () => {

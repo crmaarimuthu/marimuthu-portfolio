@@ -67,12 +67,14 @@ export class InputManager {
 
   handleKeyUp(code: string): void {
     this.keysDown.delete(code);
-    if (code === "ShiftLeft" || code === "ShiftRight") this.running = false;
+    if (code === "ShiftLeft" || code === "ShiftRight") {
+      this.running = this.keysDown.has("ShiftLeft") || this.keysDown.has("ShiftRight");
+    }
   }
 
   setJoystick(x: number, y: number): void {
-    this.joystick.x = clamp(x, -1, 1);
-    this.joystick.y = clamp(y, -1, 1);
+    this.joystick.x = Number.isFinite(x) ? clamp(x, -1, 1) : 0;
+    this.joystick.y = Number.isFinite(y) ? clamp(y, -1, 1) : 0;
   }
 
   setMobileRunning(running: boolean): void {
@@ -113,8 +115,9 @@ export class InputManager {
     }
 
     const state: InputState = {
-      moveX: clamp(moveX, -1, 1),
-      moveY: clamp(moveY, -1, 1),
+      // Normalize diagonals to avoid 41% faster keyboard movement.
+      moveX: moveX / Math.max(1, Math.hypot(moveX, moveY)),
+      moveY: moveY / Math.max(1, Math.hypot(moveX, moveY)),
       running: this.running,
       interactPressed: this.interactPressed,
       sitTogglePressed: this.sitTogglePressed,
