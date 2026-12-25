@@ -63,7 +63,8 @@ export function PlayerCapsule({
     }
   }, [pendingTransition]);
 
-  useFrame((_, dt) => {
+  useFrame((_, frameDt) => {
+    const dt = Math.min(Math.max(frameDt, 0), 0.05);
     const teleport = consumeTeleport?.();
     if (teleport) {
       transformRef.current = { ...teleport };
@@ -85,11 +86,12 @@ export function PlayerCapsule({
     } else if (locomotionState === "NORMAL") {
       const input = getInputState();
       const cameraYaw = getCameraYaw?.() ?? 0;
-      const next = computeNextPlayerTransform(transformRef.current, input, dt, cameraYaw);
+      const previous = transformRef.current;
+      const next = computeNextPlayerTransform(previous, input, dt, cameraYaw);
       const resolved = resolveWallCollisions(next, PLAYER_RADIUS, collisionWalls);
       transformRef.current = { x: resolved.x, z: resolved.z, heading: next.heading };
 
-      const hasMoveInput = input.moveX !== 0 || input.moveY !== 0;
+      const hasMoveInput = Math.hypot(resolved.x - previous.x, resolved.z - previous.z) > 0.001;
       const nextAnim = nextAnimationState(animStateRef.current, hasMoveInput, input.running);
       if (nextAnim !== animStateRef.current) {
         animStateRef.current = nextAnim;
@@ -115,7 +117,8 @@ export function PlayerCapsule({
 
     if (locomotionState === "TRANSITIONING" && pendingTransition) {
       transitionElapsedRef.current += dt;
-      const t = Math.min(1, transitionElapsedRef.current / SEAT_TRANSITION_DURATION_SEC);
+      const progress = Math.min(1, transitionElapsedRef.current / SEAT_TRANSITION_DURATION_SEC);
+      const t = progress * progress * (3 - 2 * progress);
       const start = transitionStartRef.current;
       const target = pendingTransition.target;
       transformRef.current = {
