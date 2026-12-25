@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useEffect } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import {
@@ -126,6 +126,14 @@ function Road({
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number };
   axis: "x" | "z";
 }) {
+  const asphalt = useMemo(() => {
+    const n = 128; const pixels = new Uint8Array(n*n*4);
+    let seed = 731;
+    for(let i=0;i<n*n;i++){ seed = (Math.imul(seed,1664525)+1013904223)>>>0; const v=95+(seed>>>26); pixels.set([v,v,v,255],i*4); }
+    const texture = new THREE.DataTexture(pixels,n,n); texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+    texture.repeat.set((bounds.maxX-bounds.minX)/3,(bounds.maxZ-bounds.minZ)/3); texture.magFilter=THREE.LinearFilter; texture.minFilter=THREE.LinearMipmapLinearFilter; texture.generateMipmaps=true; texture.needsUpdate=true; return texture;
+  }, [bounds]);
+  useEffect(()=>()=>asphalt.dispose(),[asphalt]);
   const width = bounds.maxX - bounds.minX;
   const depth = bounds.maxZ - bounds.minZ;
   const cx = (bounds.minX + bounds.maxX) / 2;
@@ -145,7 +153,7 @@ function Road({
     <group position={[cx, 0, cz]}>
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[width, depth]} />
-        <meshStandardMaterial color="#303944" roughness={0.96} />
+        <meshStandardMaterial color="#59616a" map={asphalt} bumpMap={asphalt} bumpScale={0.018} roughness={0.96} />
       </mesh>
       {dashes.map((d, i) => (
         <mesh
