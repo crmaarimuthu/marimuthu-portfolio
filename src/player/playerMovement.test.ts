@@ -64,3 +64,15 @@ describe("computeNextPlayerTransform — camera-relative movement", () => {
     expect(next.heading).toBeCloseTo(Math.PI / 2, 1);
   });
 });
+
+ describe("responsive directional movement", () => {
+  it.each([[1,0,1,0],[-1,0,-1,0],[0,1,0,1],[0,-1,0,-1]])("moves directly on the first frame (%s,%s)", (moveX,moveY,x,z) => {
+    const p = computeNextPlayerTransform({x:0,z:0,heading:0}, {...emptyInputState(),moveX,moveY}, 1/60);
+    expect(p.x).toBeCloseTo(x*WALK_SPEED/60, 7);
+    expect(p.z).toBeCloseTo(z*WALK_SPEED/60, 7);
+  });
+  it("rejects invalid frame time", () => {
+    const p = {x:0,z:0,heading:0};
+    expect(computeNextPlayerTransform(p,{...emptyInputState(),moveY:1},NaN)).toEqual(p);
+  });
+});
