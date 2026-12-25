@@ -16,3 +16,12 @@
 .city-bottom-text{font-size:10px;letter-spacing:.13em;font-weight:700}
 @media(max-width:720px){.city-topbar{min-height:54px;padding:8px 12px;gap:5px}.city-exit{font-size:10px;padding:9px}.city-brand{font-size:9px;letter-spacing:.07em}.city-quality{font-size:9px;letter-spacing:0}.city-location{top:65px;left:12px;padding:9px 12px;max-width:65%;}.city-location strong{font-size:16px}.city-loc-desc{font-size:8px}.city-bottom-note{display:none}}
 @media(prefers-reduced-motion:reduce){.city-exit{transition:none}}
+
+.city-fast-travel{position:absolute;top:76px;right:clamp(12px,3vw,36px);display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:auto;max-width:min(255px,50vw)}
+.city-fast-travel-toggle{font:800 10px system-ui,sans-serif;letter-spacing:.12em;color:#cffff4;padding:12px 14px;border:1px solid rgba(119,239,225,.57);border-radius:7px;background:rgba(7,30,45,.86);cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+.city-fast-travel-toggle:disabled{opacity:.35;cursor:not-allowed}
+.city-fast-travel-toggle:hover:not(:disabled),.city-fast-travel-toggle:focus-visible{background:rgba(18,98,108,.94)}
+.city-destination-list{width:100%;display:flex;flex-direction:column;gap:3px;padding:6px;background:rgba(4,17,28,.95);border:1px solid rgba(123,223,225,.35);border-radius:8px;box-shadow:0 15px 36px rgba(0,0,0,.52);backdrop-filter:blur(14px)}
+.city-destination{width:100%;text-align:left;background:rgba(16,53,66,.54);border:0;border-radius:5px;color:#ecffff;padding:12px 13px;font:600 11px system-ui,sans-serif;cursor:pointer}
+.city-destination:hover,.city-destination:focus-visible{background:rgba(25,135,137,.74);outline-offset:2px}
+@media(max-width:720px){.city-fast-travel{top:63px;right:10px;max-width:43vw}.city-fast-travel-toggle{padding:9px;font-size:9px;letter-spacing:.02em}.city-destination{font-size:10px;padding:10px 8px}}
