@@ -25,10 +25,10 @@ const OUTER_LOOP: LoopPoint[] = [
 
 // Opposite-direction inner loop on the facing lanes.
 const INNER_LOOP: LoopPoint[] = [
-  { x: -46, z: 6 },
-  { x: -46, z: 50 },
-  { x: 46, z: 50 },
-  { x: 46, z: 6 },
+  { x: -54, z: 6 },
+  { x: -54, z: 50 },
+  { x: 54, z: 50 },
+  { x: 54, z: 6 },
 ];
 
 interface TrafficCar {
@@ -54,13 +54,14 @@ export function TrafficVehicles({ count = TRAFFIC_CARS.length }: { count?: numbe
   const groupsRef = useRef<Map<string, THREE.Group>>(new Map());
 
   useFrame((_, dt) => {
-    elapsedRef.current += dt;
+    elapsedRef.current += Math.min(dt, 0.05);
     for (const car of cars) {
       const group = groupsRef.current.get(car.id);
       if (!group) continue;
       const pose = advanceAlongLoop(car.loop, car.startOffset + elapsedRef.current * car.speed);
       group.position.set(pose.x, 0, pose.z);
-      group.rotation.y = pose.heading;
+      const delta = Math.atan2(Math.sin(pose.heading - group.rotation.y), Math.cos(pose.heading - group.rotation.y));
+      group.rotation.y += delta * (1 - Math.exp(-12 * Math.min(dt, 0.05)));
     }
   });
 
