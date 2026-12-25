@@ -31,6 +31,8 @@ export function PersonAvatar({
   variant,
   getIsMoving,
   getIsRunning,
+  getLocomotionSpeed,
+  getJumpHeight,
   tintColor = "#ffffff",
 }: {
   variant: AvatarVariant;
@@ -42,6 +44,10 @@ export function PersonAvatar({
    */
   getIsMoving: () => boolean;
   getIsRunning?: () => boolean;
+  /** Actual collision-resolved horizontal speed, metres per second. */
+  getLocomotionSpeed?: () => number;
+  /** Player jump height; drives only a subtle airborne visual pose. */
+  getJumpHeight?: () => number;
   tintColor?: string;
 }) {
   const definition = AVATAR_DEFINITIONS[variant];
@@ -51,7 +57,12 @@ export function PersonAvatar({
 
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
   const actionRef = useRef<THREE.AnimationAction | null>(null);
+  const neutralRef = useRef<THREE.AnimationAction | null>(null);
+  const visualRoot = useRef<THREE.Group>(null);
   const blendRef = useRef(0);
+  const cadenceRef = useRef(1);
+  const previousAirborneRef = useRef(false);
+  const landingRef = useRef(0);
 
   useEffect(() => {
     // Clone rather than mutate the (drei-cached, potentially shared)
@@ -80,8 +91,23 @@ export function PersonAvatar({
       const action = mixer.clipAction(clip, cloned);
       action.play();
       actionRef.current = action;
-      action.setEffectiveWeight(1);
-      blendRef.current = 0;
+      if (definition.nativeClipMotion === "walk") {
+        // Keep a second, paused action sampled from an actual neutral-ish
+        // frame of the licensed source clip. With only one source clip this
+        // avoids snapping to the skeleton's unanimated T-pose at rest.
+        const neutralClip = clip.clone();
+        neutralClip.name = clip.name + "-rest-sample";
+        const neutral = mixer.clipAction(neutralClip, cloned);
+        neutral.play();
+        neutral.time = Math.max(0, clip.duration * 0.12);
+        neutral.paused = true;
+        neutral.setEffectiveWeight(1);
+        neutralRef.current = neutral;
+        action.setEffectiveWeight(0);
+        blendRef.current = 0;
+      } else {
+        action.setEffectiveWeight(1);
+      }
     }
 
     return () => {
@@ -93,28 +119,49 @@ export function PersonAvatar({
       colorTexture.dispose();
       mixerRef.current = null;
       actionRef.current = null;
+      neutralRef.current = null;
     };
   }, [cloned, fbx, texture, tintColor]);
 
   useFrame((_, dt) => {
+    const h = Math.min(Math.max(dt, 0), 0.05);
     const mixer = mixerRef.current;
-    if (!mixer || !actionRef.current) return;
-    if (definition.nativeClipMotion === "idle") {
-      mixer.update(Math.min(dt, 0.05));
-      return;
+    const action = actionRef.current;
+    if (!mixer || !action) return;
+    if (definition.nativeClipMotion === "walk") {
+      const moving = getIsMoving();
+      const alpha = 1 - Math.exp(-11 * h);
+      blendRef.current += ((moving ? 1 : 0) - blendRef.current) * alpha;
+      const speed = getLocomotionSpeed?.() ?? (getIsRunning?.() ? 5.5 : 2.2);
+      const cadence = THREE.MathUtils.clamp(speed / 2.2, 0.65, 2.25);
+      cadenceRef.current += (cadence - cadenceRef.current) * alpha;
+      action.setEffectiveTimeScale(cadenceRef.current);
+      action.setEffectiveWeight(blendRef.current);
+      neutralRef.current?.setEffectiveWeight(1 - blendRef.current);
     }
-    const moving = getIsMoving();
-    const blend = 1 - Math.exp(-10 * Math.min(dt, 0.05));
-    blendRef.current += ((moving ? 1 : 0) - blendRef.current) * blend;
-    // Existing licensed model has one walk clip; blend playback speed down
-    // gently instead of freezing instantly in an arbitrary mid-stride pose.
-    // This is not a substitute for real dedicated idle/run/sit clips.
-    actionRef.current.setEffectiveTimeScale(getIsRunning?.() ? 1.65 : 1);
-    actionRef.current.setEffectiveWeight(blendRef.current);
-    mixer.update(Math.min(dt, 0.05));
+    mixer.update(h);
+
+    const height = Math.max(0, getJumpHeight?.() ?? 0);
+    const airborne = height > 0.015;
+    if (previousAirborneRef.current && !airborne) landingRef.current = 0.11;
+    previousAirborneRef.current = airborne;
+    landingRef.current *= Math.exp(-14 * h);
+
+    // Lightweight secondary movement on the parent, without modifying
+    // the shared licensed skeleton or pretending to have a jump mocap clip.
+    const root = visualRoot.current;
+    if (root) {
+      const moving = getIsMoving();
+      const running = moving && Boolean(getIsRunning?.());
+      const lean = airborne ? -0.08 : running ? 0.075 : moving ? 0.025 : 0;
+      root.rotation.x += (lean - root.rotation.x) * (1 - Math.exp(-9 * h));
+      root.scale.y = 1 - landingRef.current - (airborne ? 0.018 : 0);
+      root.scale.x = 1 + landingRef.current * 0.3;
+      root.scale.z = 1 + landingRef.current * 0.3;
+    }
   });
 
-  return <primitive object={cloned} scale={definition.scale} />;
+  return <group ref={visualRoot}><primitive object={cloned} scale={definition.scale} /></group>;
 }
 
 export function preloadPersonAvatars(): void {
