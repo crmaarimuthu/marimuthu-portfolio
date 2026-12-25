@@ -121,7 +121,7 @@ export function PersonAvatar({
       actionRef.current = null;
       neutralRef.current = null;
     };
-  }, [cloned, fbx, texture, tintColor]);
+  }, [cloned, fbx, texture, tintColor, definition.nativeClipMotion]);
 
   useFrame((_, dt) => {
     const h = Math.min(Math.max(dt, 0), 0.05);
