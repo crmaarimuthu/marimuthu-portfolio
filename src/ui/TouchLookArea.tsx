@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 
 /**
  * Right-side drag-to-look region for touch devices — the mobile
@@ -20,9 +20,21 @@ export function TouchLookArea({ onLookDelta }: { onLookDelta: (dx: number, dy: n
   const pointerId = useRef<number | null>(null);
   const lastPos = useRef({ x: 0, y: 0 });
 
+  useEffect(() => {
+    const reset = () => { pointerId.current = null; };
+    const visibility = () => { if (document.hidden) reset(); };
+    window.addEventListener("blur", reset);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      window.removeEventListener("blur", reset);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
+
   function handlePointerDown(e: ReactPointerEvent<HTMLDivElement>) {
     if (pointerId.current !== null) return;
     pointerId.current = e.pointerId;
+    e.preventDefault();
     lastPos.current = { x: e.clientX, y: e.clientY };
     e.currentTarget.setPointerCapture(e.pointerId);
   }
@@ -32,7 +44,7 @@ export function TouchLookArea({ onLookDelta }: { onLookDelta: (dx: number, dy: n
     const dx = e.clientX - lastPos.current.x;
     const dy = e.clientY - lastPos.current.y;
     lastPos.current = { x: e.clientX, y: e.clientY };
-    onLookDelta(dx, dy);
+    onLookDelta(Math.max(-80, Math.min(80, dx)), Math.max(-80, Math.min(80, dy)));
   }
 
   function handlePointerUp(e: ReactPointerEvent<HTMLDivElement>) {
@@ -46,16 +58,17 @@ export function TouchLookArea({ onLookDelta }: { onLookDelta: (dx: number, dy: n
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
+      onLostPointerCapture={handlePointerUp}
       style={{
         position: "absolute",
         top: 0,
         right: 0,
         bottom: 0,
-        left: "40%",
+        left: "48%",
         touchAction: "none",
         pointerEvents: "auto",
       }}
-      aria-label="Camera look (drag to orbit)"
+      aria-label="Drag right side to rotate camera"
     />
   );
 }
