@@ -37,6 +37,7 @@ jobs:
           done
           curl --fail http://127.0.0.1:3000/city >/dev/null
       - name: Browser/WebGL screenshot and 120-frame smoke
+        timeout-minutes: 5
         run: node tools/city-browser-smoke.mjs
       - name: Publish screenshots and frame metrics
         if: always()
