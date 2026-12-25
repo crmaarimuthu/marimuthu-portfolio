@@ -25,13 +25,20 @@ import {
 export function CityEnvironment() {
   return (
     <group>
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[40, 60, 20]} intensity={1.2} castShadow />
+      <color attach="background" args={["#9dc4da"]} />
+      <fog attach="fog" args={["#a4bed0", 110, 320]} />
+      <hemisphereLight args={["#dff2ff", "#425342", 1.1]} />
+      <ambientLight intensity={0.35} />
+      <directionalLight position={[40, 80, 28]} intensity={2} castShadow
+        shadow-mapSize-width={2048} shadow-mapSize-height={2048}
+        shadow-camera-left={-95} shadow-camera-right={95}
+        shadow-camera-top={95} shadow-camera-bottom={-95}
+        shadow-bias={-0.0003} />
 
       {/* Ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[CITY_GROUND_SIZE, CITY_GROUND_SIZE]} />
-        <meshStandardMaterial color="#4a5548" roughness={1} />
+        <meshStandardMaterial color="#506e50" roughness={1} />
       </mesh>
 
       {CITY_ROADS.map((road) => (
@@ -50,7 +57,7 @@ export function CityEnvironment() {
           receiveShadow
         >
           <planeGeometry args={[sw.maxX - sw.minX, sw.maxZ - sw.minZ]} />
-          <meshStandardMaterial color="#8b8f93" roughness={0.95} />
+          <meshStandardMaterial color="#b0b5b6" roughness={0.92} />
         </mesh>
       ))}
 
@@ -95,7 +102,7 @@ function Road({
     <group position={[cx, 0, cz]}>
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[width, depth]} />
-        <meshStandardMaterial color="#2e3134" roughness={0.9} />
+        <meshStandardMaterial color="#303944" roughness={0.96} />
       </mesh>
       {dashes.map((d, i) => (
         <mesh
@@ -104,7 +111,7 @@ function Road({
           rotation={[-Math.PI / 2, 0, 0]}
         >
           <planeGeometry args={axis === "x" ? [3, 0.25] : [0.25, 3]} />
-          <meshStandardMaterial color="#d8d4c2" roughness={0.8} />
+          <meshStandardMaterial color="#f5efce" roughness={0.8} />
         </mesh>
       ))}
     </group>
@@ -196,7 +203,7 @@ function StreetLamp({ x, z }: { x: number; z: number }) {
       </mesh>
       <mesh position={[0, 4.45, 0]}>
         <sphereGeometry args={[0.22, 12, 12]} />
-        <meshStandardMaterial color="#ffe9b0" emissive="#ffd980" emissiveIntensity={0.9} />
+        <meshStandardMaterial color="#ffe9b0" emissive="#ffd980" emissiveIntensity={1.4} toneMapped={false} />
       </mesh>
     </group>
   );
