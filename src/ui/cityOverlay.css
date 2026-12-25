@@ -25,3 +25,13 @@
 .city-destination{width:100%;text-align:left;background:rgba(16,53,66,.54);border:0;border-radius:5px;color:#ecffff;padding:12px 13px;font:600 11px system-ui,sans-serif;cursor:pointer}
 .city-destination:hover,.city-destination:focus-visible{background:rgba(25,135,137,.74);outline-offset:2px}
 @media(max-width:720px){.city-fast-travel{top:63px;right:10px;max-width:43vw}.city-fast-travel-toggle{padding:9px;font-size:9px;letter-spacing:.02em}.city-destination{font-size:10px;padding:10px 8px}}
+
+/* Ensure HUD instructions and location occupy distinct vertical bands. */
+.city-location{top:clamp(206px,22vh,250px);max-width:285px;background:linear-gradient(90deg,rgba(4,14,24,.89),rgba(4,14,24,.14));}
+.city-location strong{font-size:clamp(16px,1.6vw,22px)}
+.city-fast-travel{top:80px}
+@media(max-width:720px){
+ .city-location{top:113px;left:12px;padding:8px 11px;max-width:48vw}
+ .city-location strong{font-size:14px}
+ .city-fast-travel{top:63px}
+}
