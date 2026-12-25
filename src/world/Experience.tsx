@@ -127,6 +127,7 @@ export function Experience({
           cameraYawRef.current = yaw;
         }}
         reducedMotion={reducedMotion}
+        collisionWalls={collisionWalls}
       />
       <MouseLookController inputManager={inputManager} enabled={!workstationActive && !dialogueActive} />
     </>
