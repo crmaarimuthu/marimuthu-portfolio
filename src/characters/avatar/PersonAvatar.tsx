@@ -30,6 +30,7 @@ import { AVATAR_DEFINITIONS, type AvatarVariant } from "./avatarConfig";
 export function PersonAvatar({
   variant,
   getIsMoving,
+  getIsRunning,
   tintColor = "#ffffff",
 }: {
   variant: AvatarVariant;
@@ -40,6 +41,7 @@ export function PersonAvatar({
    * only ever reflect the value from PersonAvatar's initial render.
    */
   getIsMoving: () => boolean;
+  getIsRunning?: () => boolean;
   tintColor?: string;
 }) {
   const definition = AVATAR_DEFINITIONS[variant];
@@ -84,6 +86,11 @@ export function PersonAvatar({
 
     return () => {
       mixer.stopAllAction();
+      mixer.uncacheRoot(cloned);
+      cloned.traverse((child) => {
+        if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) child.material.dispose();
+      });
+      colorTexture.dispose();
       mixerRef.current = null;
       actionRef.current = null;
     };
@@ -102,7 +109,8 @@ export function PersonAvatar({
     // Existing licensed model has one walk clip; blend playback speed down
     // gently instead of freezing instantly in an arbitrary mid-stride pose.
     // This is not a substitute for real dedicated idle/run/sit clips.
-    actionRef.current.setEffectiveTimeScale(Math.max(0.01, blendRef.current));
+    actionRef.current.setEffectiveTimeScale(getIsRunning?.() ? 1.65 : 1);
+    actionRef.current.setEffectiveWeight(blendRef.current);
     mixer.update(Math.min(dt, 0.05));
   });
 
