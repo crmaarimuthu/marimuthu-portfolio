@@ -36,12 +36,20 @@ export function advanceAlongLoop(points: LoopPoint[], distance: number): LoopPos
   }
 
   const perimeter = loopPerimeter(points);
+  // All points may coincide. Without this guard modulo zero produces NaN,
+  // which can propagate into Three.js transforms and break the render loop.
+  if (!Number.isFinite(perimeter) || perimeter <= 1e-8 || !Number.isFinite(distance)) {
+    return { x: points[0].x, z: points[0].z, heading: 0 };
+  }
   let remaining = ((distance % perimeter) + perimeter) % perimeter;
 
   for (let i = 0; i < points.length; i++) {
     const a = points[i];
     const b = points[(i + 1) % points.length];
     const segment = Math.hypot(b.x - a.x, b.z - a.z);
+    // Skip zero-length segments so coincident waypoints don't create
+    // unstable headings at segment boundaries.
+    if (segment <= 1e-8) continue;
     if (remaining <= segment || i === points.length - 1) {
       const t = segment === 0 ? 0 : remaining / segment;
       return {
