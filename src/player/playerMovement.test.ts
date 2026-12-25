@@ -58,15 +58,15 @@ describe("computeNextPlayerTransform — camera-relative movement", () => {
   it("turns the character to face whichever direction is being pushed, relative to the camera", () => {
     const current = { x: 0, z: 0, heading: 0 };
     const cameraYaw = 0;
-    // Strafing right (moveX=1) should turn the character toward +90 degrees.
+    // Strafing right (moveX=1) should turn the character toward -90 degrees.
     const input = { ...emptyInputState(), moveX: 1 };
     const next = computeNextPlayerTransform(current, input, 5, cameraYaw);
-    expect(next.heading).toBeCloseTo(Math.PI / 2, 1);
+    expect(next.heading).toBeCloseTo(-Math.PI / 2, 1);
   });
 });
 
  describe("responsive directional movement", () => {
-  it.each([[1,0,1,0],[-1,0,-1,0],[0,1,0,1],[0,-1,0,-1]])("moves directly on the first frame (%s,%s)", (moveX,moveY,x,z) => {
+  it.each([[1,0,-1,0],[-1,0,1,0],[0,1,0,1],[0,-1,0,-1]])("moves directly on the first frame (%s,%s)", (moveX,moveY,x,z) => {
     const p = computeNextPlayerTransform({x:0,z:0,heading:0}, {...emptyInputState(),moveX,moveY}, 1/60);
     expect(p.x).toBeCloseTo(x*WALK_SPEED/60, 7);
     expect(p.z).toBeCloseTo(z*WALK_SPEED/60, 7);
@@ -74,5 +74,15 @@ describe("computeNextPlayerTransform — camera-relative movement", () => {
   it("rejects invalid frame time", () => {
     const p = {x:0,z:0,heading:0};
     expect(computeNextPlayerTransform(p,{...emptyInputState(),moveY:1},NaN)).toEqual(p);
+  });
+});
+
+ describe("screen-space direction regression", () => {
+  it.each([0, Math.PI/2, Math.PI, -Math.PI/2, .73])("right and left project correctly at camera yaw %s", yaw => {
+    for (const sign of [-1,1]) {
+      const p=computeNextPlayerTransform({x:0,z:0,heading:0},{...emptyInputState(),moveX:sign},1/60,yaw);
+      expect((p.x * -Math.cos(yaw) + p.z * Math.sin(yaw))*sign).toBeGreaterThan(0);
+      expect(p.x*Math.sin(yaw)+p.z*Math.cos(yaw)).toBeCloseTo(0,7);
+    }
   });
 });
