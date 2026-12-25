@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+import { useEffect, useMemo } from "react";
+import { Sky, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import {
   CITY_BUILDINGS,
@@ -25,6 +25,7 @@ import {
 export function CityEnvironment() {
   return (
     <group>
+      <Sky distance={450000} sunPosition={[40, 80, 28]} turbidity={7} rayleigh={1.65} mieCoefficient={0.005} mieDirectionalG={0.8} />
       <color attach="background" args={["#9dc4da"]} />
       <fog attach="fog" args={["#9aadb8", 145, 330]} />
       <hemisphereLight args={["#dff2ff", "#425342", 1.1]} />
@@ -128,6 +129,32 @@ function Road({
 }) {
   const width = bounds.maxX - bounds.minX;
   const depth = bounds.maxZ - bounds.minZ;
+  // Self-contained deterministic asphalt detail: no paid assets or CDN
+  // dependencies; UV frequency follows the real-world road dimensions.
+  const asphalt = useMemo(() => {
+    const n = 128;
+    const pixels = new Uint8Array(n * n * 4);
+    let seed = 7331;
+    for (let i = 0; i < n * n; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const v = 120 + (seed >>> 27);
+      const offset = i * 4;
+      pixels[offset] = v;
+      pixels[offset + 1] = v;
+      pixels[offset + 2] = v + 3;
+      pixels[offset + 3] = 255;
+    }
+    const t = new THREE.DataTexture(pixels, n, n, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(Math.max(1, width / 5), Math.max(1, depth / 5));
+    t.magFilter = THREE.LinearFilter;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.generateMipmaps = true;
+    t.anisotropy = 4;
+    t.needsUpdate = true;
+    return t;
+  }, [width, depth]);
+  useEffect(() => () => asphalt.dispose(), [asphalt]);
   const cx = (bounds.minX + bounds.maxX) / 2;
   const cz = (bounds.minZ + bounds.maxZ) / 2;
 
@@ -145,7 +172,7 @@ function Road({
     <group position={[cx, 0, cz]}>
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[width, depth]} />
-        <meshStandardMaterial color="#303944" roughness={0.96} />
+        <meshStandardMaterial color="#75838b" map={asphalt} bumpMap={asphalt} bumpScale={0.014} roughness={0.97} />
       </mesh>
       {dashes.map((d, i) => (
         <mesh
