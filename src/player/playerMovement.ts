@@ -17,7 +17,7 @@ export const TURN_SMOOTHING = 10; // higher = snappier
  * camera's current facing, not toward a fixed world axis. `cameraYaw`
  * is the camera orbit's current yaw (see CameraController) — at
  * cameraYaw=0 the camera sits directly behind heading=0, so
- * `targetHeading = cameraYaw + atan2(moveX, moveY)` reduces to the
+ * `targetHeading = cameraYaw + atan2(-moveX, moveY)` reduces to the
  * original world-relative behaviour when cameraYaw is 0 (e.g. before
  * the camera has ever been orbited). The player turns to face
  * whichever direction is currently being pushed, relative to the
@@ -36,7 +36,7 @@ export function computeNextPlayerTransform(
     return current;
   }
 
-  const targetHeading = cameraYaw + Math.atan2(input.moveX, input.moveY);
+  const targetHeading = cameraYaw + Math.atan2(-input.moveX, input.moveY);
   const heading = dampAngle(current.heading, targetHeading, TURN_SMOOTHING, dt);
 
   const speed = input.running ? RUN_SPEED : WALK_SPEED;
