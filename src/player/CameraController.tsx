@@ -73,7 +73,6 @@ export function CameraController({
       MIN_PITCH,
       MAX_PITCH,
     );
-    onYawChange?.(yawRef.current);
 
     const driving = useVehicleStore.getState().drivingVehicleId !== null;
     const cameraMode = driving ? "drive" : "foot";
@@ -85,6 +84,7 @@ export function CameraController({
       const delta = ((t.heading - yawRef.current + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
       yawRef.current += delta * (1 - Math.exp(-1.8 * Math.min(dt, 0.1)));
     }
+    onYawChange?.(yawRef.current);
     const indoor = !driving && isIndoorZone(resolveOfficeZone(t.x, t.z));
     const distance = driving ? VEHICLE_DISTANCE : indoor ? INDOOR_DISTANCE : OUTDOOR_DISTANCE;
 
