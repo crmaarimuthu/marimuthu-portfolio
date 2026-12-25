@@ -10,7 +10,7 @@ import type { OfficeMaterials } from "../OfficeMaterials";
 const DOOR_WIDTH = 1.7;
 const DOOR_HEIGHT = 2.4;
 const DOOR_OPEN_ANGLE = Math.PI / 2;
-const SWING_SPEED = Math.PI * 1.6; // rad/s
+const SWING_DAMPING = 7;
 
 export function Door({
   doorId,
@@ -35,20 +35,20 @@ export function Door({
   useFrame((_, dt) => {
     const targetAngle = state === "OPEN" || state === "OPENING" ? DOOR_OPEN_ANGLE : 0;
     const delta = targetAngle - angleRef.current;
-    const step = Math.sign(delta) * Math.min(Math.abs(delta), SWING_SPEED * dt);
+    const step = Math.abs(delta) < 0.01 ? delta : delta * (1 - Math.exp(-SWING_DAMPING * Math.min(dt, 0.05)));
     angleRef.current += step;
 
     if (groupRef.current) {
       groupRef.current.rotation.y = facingRotationY + hingeAxisX * angleRef.current;
     }
 
-    if (isDoorAnimating(state) && Math.abs(delta - step) < 0.01) {
+    if (isDoorAnimating(state) && Math.abs(targetAngle - angleRef.current) < 0.00001) {
       dispatchDoorEvent(doorId, state === "OPENING" ? "OPEN_ANIMATION_DONE" : "CLOSE_ANIMATION_DONE");
     }
   });
 
   return (
-    <group ref={groupRef} position={position}>
+    <group ref={groupRef} position={position} rotation={[0, facingRotationY, 0]}>
       <mesh
         position={[hingeAxisX * (DOOR_WIDTH / 2), DOOR_HEIGHT / 2, 0]}
         material={doorMaterialFor(state, materials)}
