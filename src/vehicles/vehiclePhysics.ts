@@ -78,6 +78,7 @@ export function stepVehicle(
   spec: VehicleSpec,
   dt: number,
 ): VehicleState {
+  if (!Number.isFinite(dt) || dt <= 0 || !Number.isFinite(control.throttle) || !Number.isFinite(control.steer)) return state;
   const throttle = clamp(control.throttle, -1, 1);
   const steer = clamp(control.steer, -1, 1);
 
@@ -108,7 +109,8 @@ export function stepVehicle(
 
   // Steering authority scales with speed (no turning on the spot) and
   // flips while reversing, like a real steered axle.
-  const speedFactor = clamp(Math.abs(speed) / spec.maxForwardSpeed, 0, 1);
+  const ratio = clamp(Math.abs(speed) / spec.maxForwardSpeed, 0, 1);
+  const speedFactor = Math.min(1, ratio * 3) * (1 - 0.45 * ratio);
   const direction = speed >= 0 ? 1 : -1;
   const heading = state.heading + steer * spec.turnRate * speedFactor * direction * dt;
 
