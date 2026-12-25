@@ -74,22 +74,28 @@ export function Hud({
         <div
           style={{
             position: "absolute",
-            top: 16,
-            left: 16,
+            top: 105,
+            left: 36,
             fontSize: 12,
-            opacity: 0.7,
-            lineHeight: 1.6,
+            opacity: 0.88,
+            lineHeight: 1.7,
+            maxWidth: 410,
+            padding: "15px 20px",
+            borderRadius: 10,
+            border: "1px solid rgba(125,225,225,.19)",
+            background: "rgba(6,17,30,.62)",
+            backdropFilter: "blur(10px)",
           }}
         >
           {driving ? (
-            <div>W/S accelerate &amp; brake &middot; A/D steer &middot; E exit vehicle</div>
+            <div>W/S THROTTLE / BRAKE · A/D STEER · E EXIT</div>
           ) : (
             <>
-              <div>WASD move &middot; Shift run &middot; Space jump &middot; E interact &middot; F sit/stand</div>
-              <div>Walk up to a parked car or bike and press E to drive it</div>
+              <div>WASD MOVE · SHIFT SPRINT · SPACE JUMP · E INTERACT</div>
+              <div>Walk to a parked vehicle and press E to drive</div>
             </>
           )}
-          <div>Click the scene, then move the mouse to look around (360&deg;) &middot; Esc releases the cursor</div>
+          <div>CLICK SCENE TO LOOK · ESC FREES CURSOR</div>
         </div>
       )}
 
