@@ -8,6 +8,8 @@ import type { PlayerTransform } from "@/player/playerMovement";
 import { PLAYER_RADIUS } from "@/player/PlayerConfig";
 import { isPointBlocked, resolveWallCollisions, type CollisionWall } from "@/world/office/collision";
 import { CITY_BOUNDS } from "@/world/city/cityLayout";
+import { useOfficeStore } from "@/state/useOfficeStore";
+import { useNpcStore } from "@/state/useNpcStore";
 import { useVehicleStore } from "@/state/useVehicleStore";
 import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS } from "./vehicleConfig";
 import { stepVehicle, type VehicleState } from "./vehiclePhysics";
@@ -68,7 +70,7 @@ export function CityVehicles({
         // grind through facades.
         const resolved = resolveWallCollisions(
           { x: next.x, z: next.z },
-          VEHICLE_COLLISION_RADIUS,
+          placement.model === "motorcycle" ? 0.65 : VEHICLE_COLLISION_RADIUS,
           collisionWalls,
         );
         const bumped = resolved.x !== next.x || resolved.z !== next.z;
@@ -82,7 +84,7 @@ export function CityVehicles({
         statesRef.current.set(drivingId, next);
         onDrivingTransform({ x: next.x, z: next.z, heading: next.heading });
 
-        if (input.interactPressed) {
+        if (input.interactPressed && Math.abs(next.speed) < 0.8) {
           const exit = findExitSpot(next, collisionWalls);
           if (exit) {
             statesRef.current.set(drivingId, { ...next, speed: 0 });
@@ -110,7 +112,7 @@ export function CityVehicles({
       if (nearestId !== store.nearbyVehicleId) {
         store.setNearbyVehicle(nearestId, nearestLabel);
       }
-      if (input.interactPressed && nearestId) {
+      if (input.interactPressed && nearestId && useOfficeStore.getState().chair.playerState === "NORMAL" && !useNpcStore.getState().dialogue) {
         store.enterVehicle(nearestId);
       }
     }
@@ -120,6 +122,9 @@ export function CityVehicles({
       const state = statesRef.current.get(id);
       if (!state) continue;
       group.position.set(state.x, 0, state.z);
+      const turn = id === drivingId ? input.moveX : 0;
+      const lean = -turn * Math.min(Math.abs(state.speed) / 12, 1) * 0.09;
+      group.rotation.z += (lean - group.rotation.z) * (1 - Math.exp(-8 * dt));
       group.rotation.y = state.heading;
     }
   });
