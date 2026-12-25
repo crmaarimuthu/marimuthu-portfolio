@@ -17,7 +17,7 @@ export interface VehicleState {
 export interface VehicleControlInput {
   /** -1..1; positive accelerates forward, negative brakes then reverses. */
   throttle: number;
-  /** -1..1; positive steers toward +heading (screen-right at neutral camera). */
+  /** -1..1; positive steers toward -heading (screen-right at neutral camera). */
   steer: number;
 }
 
@@ -122,7 +122,7 @@ export function stepVehicle(
   // Kinematic bicycle approximation. Reducing steering lock at speed
   // prevents unrealistic instant 90-degree rotations on highways.
   const speedRatio = clamp(Math.abs(speed) / spec.maxForwardSpeed, 0, 1);
-  const steeringAngle = steer * 0.52 * (1 - 0.72 * speedRatio);
+  const steeringAngle = -steer * 0.52 * (1 - 0.72 * speedRatio);
   const yawRate = clamp(speed * Math.tan(steeringAngle) / (spec.wheelbaseMeters ?? 2.7), -spec.turnRate, spec.turnRate);
   const nextHeading = heading + yawRate * h;
   const midpoint = heading + yawRate * h * 0.5;
