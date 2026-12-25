@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { PersonAvatar } from "@/characters/avatar/PersonAvatar";
 import { pickTintColor } from "@/characters/avatar/avatarConfig";
-import { advanceAlongLoop, type LoopPoint } from "./pathLoop";
+import { advanceAlongLoop, roundLoopCorners, type LoopPoint } from "./pathLoop";
 
 /**
  * Ambient city pedestrians walking sidewalk loops, using the same
@@ -19,19 +19,19 @@ import { advanceAlongLoop, type LoopPoint } from "./pathLoop";
 
 // Footpaths stay on one side of each roadway instead of cutting
 // through traffic lanes at the corner. Keep clear of parked vehicle bays.
-const MAIN_SIDEWALK_LOOP: LoopPoint[] = [
-  { x: -35, z: 9.0 },
-  { x: 35, z: 9.0 },
-  { x: 35, z: 10.8 },
-  { x: -35, z: 10.8 },
-];
+const MAIN_SIDEWALK_LOOP: LoopPoint[] = roundLoopCorners([
+  { x: -35, z: 8.5 },
+  { x: 35, z: 8.5 },
+  { x: 35, z: 10.95 },
+  { x: -35, z: 10.95 },
+], 0.55, 6);
 
-const NORTH_SIDEWALK_LOOP: LoopPoint[] = [
+const NORTH_SIDEWALK_LOOP: LoopPoint[] = roundLoopCorners([
   { x: -42, z: 56.7 },
   { x: -12, z: 56.7 },
   { x: -12, z: 58.3 },
   { x: -42, z: 58.3 },
-];
+], 0.45, 6);
 
 const WALK_SPEED = 1.5; // m/s, matches a casual walk
 
@@ -78,16 +78,20 @@ export function CityPedestrians({ walkerCount = WALKERS.length }: { walkerCount?
 function Walker({ definition }: { definition: WalkerDefinition }) {
   const groupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
+  const initialRef = useRef(false);
 
   useFrame((_, dt) => {
-    elapsedRef.current += dt;
+    const h = Math.min(Math.max(dt, 0), 0.05);
+    elapsedRef.current += h;
     const pose = advanceAlongLoop(
       definition.loop,
       definition.startOffset + elapsedRef.current * WALK_SPEED,
     );
     if (groupRef.current) {
       groupRef.current.position.set(pose.x, 0, pose.z);
-      groupRef.current.rotation.y = pose.heading;
+      if (!initialRef.current) { groupRef.current.rotation.y = pose.heading; initialRef.current = true; }
+      const delta = Math.atan2(Math.sin(pose.heading-groupRef.current.rotation.y),Math.cos(pose.heading-groupRef.current.rotation.y));
+      groupRef.current.rotation.y += delta * (1 - Math.exp(-10*h));
     }
   });
 
@@ -96,6 +100,7 @@ function Walker({ definition }: { definition: WalkerDefinition }) {
       <PersonAvatar
         variant="nathan"
         getIsMoving={() => true}
+        getLocomotionSpeed={() => WALK_SPEED}
         tintColor={pickTintColor(definition.id)}
       />
     </group>
