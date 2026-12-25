@@ -7,6 +7,8 @@ import type { InputState } from "@/engine/input/InputManager";
 import type { PlayerTransform } from "./playerMovement";
 import { isIndoorZone, resolveOfficeZone } from "@/world/office/officeLayout";
 import { useVehicleStore } from "@/state/useVehicleStore";
+import type { CollisionWall } from "@/world/office/collision";
+import { safeCameraFraction } from "./cameraCollision";
 
 const OUTDOOR_DISTANCE = 4.9;
 const INDOOR_DISTANCE = 3.3;
@@ -38,11 +40,13 @@ export function CameraController({
   getInputState,
   onYawChange,
   reducedMotion = false,
+  collisionWalls = [],
 }: {
   getTransform: () => PlayerTransform;
   getInputState: () => InputState;
   onYawChange?: (yaw: number) => void;
   reducedMotion?: boolean;
+  collisionWalls?: CollisionWall[];
 }) {
   const { camera } = useThree();
   const yawRef = useRef(0);
@@ -52,6 +56,7 @@ export function CameraController({
   const tmpTargetRef = useRef(new THREE.Vector3());
   const tmpPositionRef = useRef(new THREE.Vector3());
   const cameraModeRef = useRef<"foot" | "drive">("foot");
+  const freeLookRemainingRef = useRef(0);
 
   useFrame((_, dt) => {
     const t = getTransform();
@@ -80,7 +85,9 @@ export function CameraController({
       cameraModeRef.current = cameraMode;
       if (driving) yawRef.current = t.heading;
     }
-    if (driving) {
+    if (Math.abs(input.lookDeltaX) + Math.abs(input.lookDeltaY) > 0.01) freeLookRemainingRef.current = 2;
+    else freeLookRemainingRef.current = Math.max(0, freeLookRemainingRef.current - Math.min(dt, 0.1));
+    if (driving && freeLookRemainingRef.current <= 0) {
       const delta = ((t.heading - yawRef.current + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
       yawRef.current += delta * (1 - Math.exp(-1.8 * Math.min(dt, 0.1)));
     }
@@ -103,6 +110,8 @@ export function CameraController({
     );
 
     if (!Number.isFinite(target.x + target.y + target.z)) return;
+    const safe = safeCameraFraction(target, desiredPos, collisionWalls);
+    if (safe < 1) desiredPos.lerpVectors(target, desiredPos, safe);
     if (reducedMotion || !Number.isFinite(camera.position.x) ||
         !Number.isFinite(camera.position.y) || !Number.isFinite(camera.position.z)) {
       camera.position.copy(desiredPos);
@@ -111,6 +120,9 @@ export function CameraController({
       camera.position.lerp(desiredPos, 1 - Math.exp(-DAMPING * Math.min(dt, 0.1)));
       smoothedTargetRef.current.lerp(target, 1 - Math.exp(-TARGET_DAMPING * Math.min(dt, 0.1)));
     }
+    // Smooth motion must not reintroduce clipping while crossing a doorway.
+    const currentSafe = safeCameraFraction(smoothedTargetRef.current, camera.position, collisionWalls);
+    if (currentSafe < 1) camera.position.lerpVectors(smoothedTargetRef.current, camera.position, currentSafe);
     camera.lookAt(smoothedTargetRef.current);
   });
 
