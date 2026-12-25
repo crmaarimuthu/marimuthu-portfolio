@@ -50,7 +50,8 @@ export function CityVehicles({
   );
   const groupsRef = useRef<Map<string, THREE.Group>>(new Map());
 
-  useFrame((_, dt) => {
+  useFrame((_, frameDt) => {
+    const dt = Math.min(Math.max(frameDt, 0), 0.05);
     const store = useVehicleStore.getState();
     const input = getInputState();
     const drivingId = store.drivingVehicleId;
@@ -156,7 +157,7 @@ function findExitSpot(state: VehicleState, walls: CollisionWall[]): PlayerTransf
   for (const [angle, distance] of candidates) {
     const x = state.x + Math.sin(angle) * distance;
     const z = state.z + Math.cos(angle) * distance;
-    if (!isPointBlocked({ x, z }, PLAYER_RADIUS, walls)) {
+    if (x >= CITY_BOUNDS.minX + PLAYER_RADIUS && x <= CITY_BOUNDS.maxX - PLAYER_RADIUS && z >= CITY_BOUNDS.minZ + PLAYER_RADIUS && z <= CITY_BOUNDS.maxZ - PLAYER_RADIUS && !isPointBlocked({ x, z }, PLAYER_RADIUS, walls)) {
       return { x, z, heading: state.heading };
     }
   }

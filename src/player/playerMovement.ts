@@ -30,6 +30,7 @@ export function computeNextPlayerTransform(
   dt: number,
   cameraYaw = 0,
 ): PlayerTransform {
+  if (!Number.isFinite(dt) || dt <= 0 || !Number.isFinite(cameraYaw) || !Number.isFinite(input.moveX) || !Number.isFinite(input.moveY)) return current;
   const hasMoveInput = input.moveX !== 0 || input.moveY !== 0;
   if (!hasMoveInput) {
     return current;
@@ -41,15 +42,14 @@ export function computeNextPlayerTransform(
   const speed = input.running ? RUN_SPEED : WALK_SPEED;
   const magnitude = Math.min(1, Math.hypot(input.moveX, input.moveY));
 
-  const x = current.x + Math.sin(heading) * speed * magnitude * dt;
-  const z = current.z + Math.cos(heading) * speed * magnitude * dt;
+  const x = current.x + Math.sin(targetHeading) * speed * magnitude * dt;
+  const z = current.z + Math.cos(targetHeading) * speed * magnitude * dt;
 
   return { x, z, heading };
 }
 
 function dampAngle(current: number, target: number, smoothing: number, dt: number): number {
-  let delta = target - current;
-  delta = ((delta + Math.PI) % (2 * Math.PI)) - Math.PI;
+  const delta = Math.atan2(Math.sin(target - current), Math.cos(target - current));
   const t = 1 - Math.exp(-smoothing * dt);
   return current + delta * t;
 }

@@ -14,6 +14,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./portfolio.css";
+import "./ultra.css";
 import { profileConfig } from "@/config/profile";
 import { siteConfig } from "@/config/site";
 import { detectCapability, type CapabilityResult } from "@/engine/core/capability";
@@ -265,8 +266,8 @@ function Hero() {
   return (
     <header className="pf-hero">
       <motion.div className="pf-hero-content" initial="hidden" animate="show" custom={0} variants={fadeUp}>
-        <span className="pf-hero-eyebrow">Firmware · BMS · BESS · EMS · SCADA</span>
-        <h1 className="pf-hero-title">{profileConfig.name}</h1>
+        <span className="pf-hero-eyebrow">FIRMWARE ENGINEER // INTERACTIVE PORTFOLIO 2026</span>
+        <h1 className="pf-hero-title">Designing <span className="pf-text-emphasis">intelligence</span> for the physical world.</h1><p className="pf-hero-signature">{profileConfig.name} · {profileConfig.professionalTitle}</p>
         <p className="pf-hero-role">{profileConfig.professionalTitle}</p>
         <p className="pf-hero-typed" aria-live="polite">
           <span className="pf-hero-typed-text">{typed}</span>
@@ -275,8 +276,10 @@ function Hero() {
         <p className="pf-hero-tagline">{siteConfig.tagline}</p>
         <p className="pf-hero-location">📍 {profileConfig.publicLocationLabel}</p>
         <div className="pf-hero-actions">
-          <a href="#projects" className="pf-btn pf-btn-primary">
-            View Projects
+          <Link href="/city" className="pf-btn pf-btn-primary">
+            Enter Interactive City <span aria-hidden="true">↗</span>
+          </Link><a href="#projects" className="pf-btn">
+            Explore Engineering Work
           </a>
           {siteConfig.resumeUrl && (
             <a href={siteConfig.resumeUrl} className="pf-btn" download>
@@ -369,15 +372,15 @@ function CityGateway() {
     >
       <div className="pf-city-card">
         <div>
-          <h3>🏙️ Explore the interactive 3D office</h3>
+          <span className="pf-city-overline">FEATURED INTERACTIVE EXPERIENCE / 01</span><h3>THE CITY IS YOUR PORTFOLIO.</h3>
           <p>
-            This portfolio is also a playable world: walk through an embedded engineering office,
-            talk to the team, sit at my workstation, and run a simulated firmware build/flash that
-            blinks a real virtual GPIO LED.
+            Walk a designed 3D district, explore an embedded engineering office, interact with
+            characters and vehicles, and discover a virtual firmware workbench.
+            A playable WebGL environment, not a recording or real hardware connection.
           </p>
         </div>
         <Link href="/city" className="pf-btn pf-btn-primary">
-          Launch →
+          Enter World ↗
         </Link>
       </div>
     </motion.section>
