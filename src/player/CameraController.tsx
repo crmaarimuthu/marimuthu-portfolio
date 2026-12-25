@@ -6,12 +6,15 @@ import * as THREE from "three";
 import type { InputState } from "@/engine/input/InputManager";
 import type { PlayerTransform } from "./playerMovement";
 import { isIndoorZone, resolveOfficeZone } from "@/world/office/officeLayout";
+import { useVehicleStore } from "@/state/useVehicleStore";
 
 const OUTDOOR_DISTANCE = 4.9;
 const INDOOR_DISTANCE = 3.3;
 const LOOK_HEIGHT = 1.3;
 const DAMPING = 8;
 const TARGET_DAMPING = 12;
+const VEHICLE_DISTANCE = 8.4;
+const VEHICLE_LOOK_HEIGHT = 1.65;
 
 const DEFAULT_PITCH = THREE.MathUtils.degToRad(24);
 const MIN_PITCH = THREE.MathUtils.degToRad(-15); // looking up
@@ -48,6 +51,7 @@ export function CameraController({
   const smoothedTargetRef = useRef(new THREE.Vector3());
   const tmpTargetRef = useRef(new THREE.Vector3());
   const tmpPositionRef = useRef(new THREE.Vector3());
+  const cameraModeRef = useRef<"foot" | "drive">("foot");
 
   useFrame((_, dt) => {
     const t = getTransform();
@@ -71,8 +75,18 @@ export function CameraController({
     );
     onYawChange?.(yawRef.current);
 
-    const indoor = isIndoorZone(resolveOfficeZone(t.x, t.z));
-    const distance = indoor ? INDOOR_DISTANCE : OUTDOOR_DISTANCE;
+    const driving = useVehicleStore.getState().drivingVehicleId !== null;
+    const cameraMode = driving ? "drive" : "foot";
+    if (cameraModeRef.current !== cameraMode) {
+      cameraModeRef.current = cameraMode;
+      if (driving) yawRef.current = t.heading;
+    }
+    if (driving) {
+      const delta = ((t.heading - yawRef.current + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+      yawRef.current += delta * (1 - Math.exp(-1.8 * Math.min(dt, 0.1)));
+    }
+    const indoor = !driving && isIndoorZone(resolveOfficeZone(t.x, t.z));
+    const distance = driving ? VEHICLE_DISTANCE : indoor ? INDOOR_DISTANCE : OUTDOOR_DISTANCE;
 
     const yaw = yawRef.current;
     const pitch = pitchRef.current;
@@ -80,10 +94,11 @@ export function CameraController({
     const vertical = distance * Math.sin(pitch);
 
     // Reuse vectors instead of allocating every frame.
-    const target = tmpTargetRef.current.set(t.x, LOOK_HEIGHT, t.z);
+    const lookHeight = driving ? VEHICLE_LOOK_HEIGHT : LOOK_HEIGHT;
+    const target = tmpTargetRef.current.set(t.x, lookHeight, t.z);
     const desiredPos = tmpPositionRef.current.set(
       t.x - Math.sin(yaw) * horizontal,
-      LOOK_HEIGHT + vertical,
+      lookHeight + vertical,
       t.z - Math.cos(yaw) * horizontal,
     );
 
