@@ -19,6 +19,7 @@ export function VehicleSignals({ instanceId, model, getInputState, getMotion }:{
   const halfWidth = model === "motorcycle" ? 0.15 : Math.min(0.85, length * 0.16);
   const height = model === "motorcycle" ? 0.65 : 0.78;
   const lamp = useRef<THREE.PointLight>(null);
+  const materialsRef = useRef<{ front: THREE.MeshStandardMaterial; back: THREE.MeshStandardMaterial } | null>(null);
   const front = useMemo(() => new THREE.MeshStandardMaterial({
     color: "#cfe9f4", emissive: "#bbddff", emissiveIntensity: 0.08,
     metalness: 0.12, roughness: 0.24,
@@ -27,15 +28,25 @@ export function VehicleSignals({ instanceId, model, getInputState, getMotion }:{
     color: "#9f2229", emissive: "#ff202f", emissiveIntensity: 0.16,
     roughness: 0.28,
   }), []);
-  useEffect(() => () => { front.dispose(); back.dispose(); }, [front, back]);
+  useEffect(() => {
+    materialsRef.current = { front, back };
+    return () => {
+      materialsRef.current = null;
+      front.dispose();
+      back.dispose();
+    };
+  }, [front, back]);
 
   useFrame(() => {
     const active = useVehicleStore.getState().drivingVehicleId === instanceId;
     const state = getMotion();
     const input = getInputState();
     const braking = active && Boolean(state) && state!.speed > 0.2 && input.moveY < -0.12;
-    front.emissiveIntensity = active ? 2.0 : 0.08;
-    back.emissiveIntensity = braking ? 3.6 : active ? 0.45 : 0.16;
+    const materials = materialsRef.current;
+    if (materials) {
+      materials.front.emissiveIntensity = active ? 2.0 : 0.08;
+      materials.back.emissiveIntensity = braking ? 3.6 : active ? 0.45 : 0.16;
+    }
     if (lamp.current) lamp.current.intensity = active ? 5 : 0;
   });
 
