@@ -108,6 +108,34 @@ try {
   const screenshot = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
   writeFileSync("artifacts/city-browser.png", Buffer.from(screenshot.data, "base64"));
   writeFileSync("artifacts/city-metrics.json", JSON.stringify({ ...metrics, exceptions }, null, 2));
+  // Exercise an actual browser UI navigation and capture an interior scene.
+  const travelResult = await evaluate([
+    "(() => {",
+    "const toggle=document.querySelector('.city-fast-travel-toggle');",
+    "if(!toggle)return 'missing fast-travel menu';",
+    "toggle.click();",
+    "return 'menu opened';",
+    "})()",
+  ].join(""));
+  await pause(350);
+  const travelSelection = await evaluate([
+    "(() => {",
+    "const buttons=[...document.querySelectorAll('.city-destination')];",
+    "const home=buttons.find(el=>el.textContent?.includes('Walkable House'));",
+    "if(!home)return 'missing house destination';",
+    "home.click();",
+    "return 'home selected';",
+    "})()",
+  ].join(""));
+  await pause(5200); // SwiftShader can take several seconds for a rendered frame.
+  const residenceScreenshot = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+  writeFileSync("artifacts/city-residential-view.png", Buffer.from(residenceScreenshot.data, "base64"));
+  const arrived = await evaluate("document.querySelector('.city-location strong')?.textContent?.trim() || ''");
+  console.log("Fast travel:", travelResult, travelSelection, "location:", arrived);
+  if (travelResult !== "menu opened" || travelSelection !== "home selected") {
+    throw new Error("Fast travel UI smoke failed.");
+  }
+
   console.log(JSON.stringify({ ...metrics, exceptions }, null, 2));
 
   if (!metrics.webgl || metrics.canvasWidth < 200 || metrics.frames < 1 || metrics.loadingScreen) {
