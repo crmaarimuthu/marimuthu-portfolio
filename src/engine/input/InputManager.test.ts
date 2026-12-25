@@ -2,6 +2,31 @@ import { describe, expect, it } from "vitest";
 import { InputManager } from "./InputManager";
 
 describe("InputManager", () => {
+  it("normalizes diagonal motion instead of boosting player speed", () => {
+    const input = new InputManager();
+    input.handleKeyDown("KeyW");
+    input.handleKeyDown("KeyD");
+    const { moveX, moveY } = input.consumeFrameState();
+    expect(Math.hypot(moveX, moveY)).toBeCloseTo(1);
+  });
+
+  it("retains sprint while either Shift key remains held", () => {
+    const input = new InputManager();
+    input.handleKeyDown("ShiftLeft");
+    input.handleKeyDown("ShiftRight");
+    input.handleKeyUp("ShiftLeft");
+    expect(input.consumeFrameState().running).toBe(true);
+    input.handleKeyUp("ShiftRight");
+    expect(input.consumeFrameState().running).toBe(false);
+  });
+
+  it("rejects invalid joystick input without NaN motion", () => {
+    const input = new InputManager();
+    input.setJoystick(NaN, Infinity);
+    expect(input.consumeFrameState().moveX).toBe(0);
+    expect(input.consumeFrameState().moveY).toBe(0);
+  });
+
   it("derives forward movement from KeyW", () => {
     const im = new InputManager();
     im.handleKeyDown("KeyW");
