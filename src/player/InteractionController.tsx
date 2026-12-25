@@ -6,6 +6,7 @@ import type { PlayerTransform } from "./playerMovement";
 import { selectBestInteractable } from "@/engine/interaction/InteractionSystem";
 import { useOfficeStore } from "@/state/useOfficeStore";
 import { useNpcStore } from "@/state/useNpcStore";
+import { useVehicleStore } from "@/state/useVehicleStore";
 import { useOfficeInteractables } from "@/world/office/useOfficeRuntime";
 import { useNpcInteractables } from "@/characters/npc/useNpcInteractables";
 import { isPointBlocked, type CollisionWall } from "@/world/office/collision";
@@ -42,7 +43,7 @@ export function InteractionController({
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
 
   useFrame(() => {
-    if (dialogueActive) return;
+    if (dialogueActive || useVehicleStore.getState().drivingVehicleId !== null) return;
 
     const player = getPlayerTransform();
     const candidates = [...officeCandidates, ...npcCandidates];
@@ -55,7 +56,9 @@ export function InteractionController({
 
     const input = getInputState();
 
-    if (input.interactPressed && best) {
+    // Vehicle entry uses the same key: never open a door or sit at a desk
+    // in the frame that the nearby vehicle consumes the action.
+    if (input.interactPressed && best && useVehicleStore.getState().nearbyVehicleId === null) {
       switch (best.intent) {
         case "OPEN_DOOR":
           dispatchDoorEvent(best.id, "REQUEST_OPEN");
