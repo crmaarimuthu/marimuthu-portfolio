@@ -23,7 +23,8 @@ import { CityEnvironment } from "./city/CityEnvironment";
 import { WalkableDistrict } from "./city/WalkableDistrict";
 import { WALKABLE_WALLS } from "./city/walkableLayout";
 import { CityPedestrians } from "./city/CityPedestrians";
-import { TrafficVehicles } from "./city/TrafficVehicles";
+import { TrafficVehicles, TRAFFIC_COLLISION_WALLS } from "./city/TrafficVehicles";
+import { StreetLife, STREET_PROP_WALLS } from "./city/StreetLife";
 import { buildCityCollisionWalls } from "./city/cityLayout";
 import { CityVehicles } from "@/vehicles/CityVehicles";
 import type { QualityProfile } from "@/config/quality";
@@ -49,7 +50,7 @@ export function Experience({
   const materials = useOfficeMaterials();
   const officeWalls = useOfficeCollisionWalls();
   const collisionWalls = useMemo(
-    () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS],
+    () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS, ...TRAFFIC_COLLISION_WALLS, ...STREET_PROP_WALLS],
     [officeWalls],
   );
   const setZone = useOfficeStore((s) => s.setZone);
@@ -80,6 +81,7 @@ export function Experience({
     <>
       <CityEnvironment />
       <WalkableDistrict getPlayerTransform={getPlayerTransform} />
+      <StreetLife />
       <OfficeExterior materials={materials} />
       <OfficeStructure materials={materials} />
       <OfficeInterior materials={materials} quality={quality} />
