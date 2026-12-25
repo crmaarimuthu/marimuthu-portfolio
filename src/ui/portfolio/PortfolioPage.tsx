@@ -14,6 +14,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./portfolio.css";
+import "./ultra.css";
 import { profileConfig } from "@/config/profile";
 import { siteConfig } from "@/config/site";
 import { detectCapability, type CapabilityResult } from "@/engine/core/capability";
