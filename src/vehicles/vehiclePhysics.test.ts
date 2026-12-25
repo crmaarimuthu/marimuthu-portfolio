@@ -65,13 +65,14 @@ describe("stepVehicle", () => {
     expect(s.heading).toBe(0);
   });
 
-  it("turns toward positive heading with positive steer while moving forward", () => {
+  it("turns screen-right with positive steer while moving forward", () => {
     const s = run(AT_REST, 1, 1, 1);
-    expect(s.heading).toBeGreaterThan(0);
+    expect(s.heading).toBeLessThan(0);
+    expect(s.x).toBeLessThan(0);
   });
 
   it("steering flips while reversing", () => {
     const s = run(AT_REST, -1, 1, 1.5);
-    expect(s.heading).toBeLessThan(0);
+    expect(s.heading).toBeGreaterThan(0);
   });
 });
