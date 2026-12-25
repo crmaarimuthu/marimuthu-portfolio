@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { QualityLevel } from "@/config/quality";
+import { useAppStore } from "@/state/useAppStore";
 import { useVehicleStore } from "@/state/useVehicleStore";
 import { useOfficeStore } from "@/state/useOfficeStore";
 import { useNpcStore } from "@/state/useNpcStore";
@@ -15,6 +16,7 @@ import "./cityOverlay.css";
  */
 export function CityOverlay({ qualityLevel }: { qualityLevel: QualityLevel }) {
   const driving = useVehicleStore((s) => s.drivingVehicleId !== null);
+  const setQualityLevel = useAppStore((s) => s.setQualityLevel);
   const zone = useOfficeStore((s) => s.zone);
   const chairBusy = useOfficeStore((s) => s.chair.playerState !== "NORMAL");
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
@@ -27,7 +29,18 @@ export function CityOverlay({ qualityLevel }: { qualityLevel: QualityLevel }) {
       <header className="city-topbar">
         <Link href="/" className="city-exit" aria-label="Return to portfolio">← PORTFOLIO</Link>
         <div className="city-brand"><span className="city-live-dot" /> MARIMUTHU <span className="city-brand-muted">/ WORLD</span></div>
-        <div className="city-quality">GRAPHICS {qualityLevel}</div>
+        <label className="city-quality" aria-label="Graphics quality">
+          GRAPHICS
+          <select value={qualityLevel}
+            aria-label="Select graphics quality"
+            onChange={(event) => setQualityLevel(event.target.value as QualityLevel, true)}
+            className="city-graphics-select">
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+            <option value="ULTRA">ULTRA</option>
+          </select>
+        </label>
       </header>
       <div className="city-fast-travel">
         <button type="button" className="city-fast-travel-toggle"
