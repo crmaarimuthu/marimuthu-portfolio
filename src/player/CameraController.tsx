@@ -9,6 +9,7 @@ import { isIndoorZone, resolveOfficeZone } from "@/world/office/officeLayout";
 import { useVehicleStore } from "@/state/useVehicleStore";
 import type { CollisionWall } from "@/world/office/collision";
 import { safeCameraFraction } from "./cameraCollision";
+import { isInsideWalkableInterior } from "@/world/city/walkableLayout";
 
 const OUTDOOR_DISTANCE = 4.9;
 const INDOOR_DISTANCE = 3.3;
@@ -92,7 +93,7 @@ export function CameraController({
       yawRef.current += delta * (1 - Math.exp(-1.8 * Math.min(dt, 0.1)));
     }
     onYawChange?.(yawRef.current);
-    const indoor = !driving && isIndoorZone(resolveOfficeZone(t.x, t.z));
+    const indoor = !driving && (isIndoorZone(resolveOfficeZone(t.x, t.z)) || isInsideWalkableInterior(t.x, t.z));
     const distance = driving ? VEHICLE_DISTANCE : indoor ? INDOOR_DISTANCE : OUTDOOR_DISTANCE;
 
     const yaw = yawRef.current;
