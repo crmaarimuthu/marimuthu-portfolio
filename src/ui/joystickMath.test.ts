@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { normalizeJoystickDelta } from "./joystickMath";
 
 describe("normalizeJoystickDelta", () => {
+  it("rejects zero radius and non-finite pointer readings", () => {
+    expect(normalizeJoystickDelta(20, 0, 0)).toEqual({ x: 0, y: 0 });
+    expect(normalizeJoystickDelta(NaN, 0, 50)).toEqual({ x: 0, y: 0 });
+  });
+
   it("returns zero vector within the dead zone", () => {
     const v = normalizeJoystickDelta(2, 2, 50);
     expect(v).toEqual({ x: 0, y: 0 });
