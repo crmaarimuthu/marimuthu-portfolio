@@ -26,7 +26,7 @@ import { CityPedestrians } from "./city/CityPedestrians";
 import { TrafficVehicles, TRAFFIC_COLLISION_WALLS } from "./city/TrafficVehicles";
 import { StreetLife, STREET_PROP_WALLS } from "./city/StreetLife";
 import { buildCityCollisionWalls } from "./city/cityLayout";
-import { CityVehicles } from "@/vehicles/CityVehicles";
+import { CityVehicles, PARKED_VEHICLE_WALLS } from "@/vehicles/CityVehicles";
 import type { QualityProfile } from "@/config/quality";
 
 const EMPTY_INPUT: InputState = emptyInputState();
@@ -50,7 +50,7 @@ export function Experience({
   const materials = useOfficeMaterials();
   const officeWalls = useOfficeCollisionWalls();
   const collisionWalls = useMemo(
-    () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS, ...TRAFFIC_COLLISION_WALLS, ...STREET_PROP_WALLS],
+    () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS, ...TRAFFIC_COLLISION_WALLS, ...STREET_PROP_WALLS, ...PARKED_VEHICLE_WALLS],
     [officeWalls],
   );
   const setZone = useOfficeStore((s) => s.setZone);
