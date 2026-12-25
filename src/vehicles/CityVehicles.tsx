@@ -9,6 +9,9 @@ import { PLAYER_RADIUS } from "@/player/PlayerConfig";
 import { isPointBlocked, resolveWallCollisions, type CollisionWall } from "@/world/office/collision";
 import { CITY_BOUNDS } from "@/world/city/cityLayout";
 import { useVehicleStore } from "@/state/useVehicleStore";
+import { useOfficeStore } from "@/state/useOfficeStore";
+import { useNpcStore } from "@/state/useNpcStore";
+import { safeCameraFraction } from "@/player/cameraCollision";
 import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS } from "./vehicleConfig";
 import { stepVehicle, type VehicleState } from "./vehiclePhysics";
 import { VehicleModel } from "./VehicleModel";
@@ -66,23 +69,25 @@ export function CityVehicles({
         // Circle-vs-AABB against the same walls the player uses; a
         // resolved pushback also kills the speed so the car doesn't
         // grind through facades.
-        const resolved = resolveWallCollisions(
-          { x: next.x, z: next.z },
-          VEHICLE_COLLISION_RADIUS,
-          collisionWalls,
-        );
-        const bumped = resolved.x !== next.x || resolved.z !== next.z;
+        const collisionRadius = placement.model === "motorcycle" ? 0.68 : VEHICLE_COLLISION_RADIUS;
+        const safeFraction = safeCameraFraction(state, next, collisionWalls, collisionRadius);
+        if (safeFraction < 1) {
+          next = { ...next, x: state.x + (next.x - state.x) * safeFraction,
+            z: state.z + (next.z - state.z) * safeFraction, speed: 0 };
+        }
+        const resolved = resolveWallCollisions({ x: next.x, z: next.z }, collisionRadius, collisionWalls);
+        const bumped = safeFraction < 1 || resolved.x !== next.x || resolved.z !== next.z;
         next = {
           x: clamp(resolved.x, CITY_BOUNDS.minX, CITY_BOUNDS.maxX),
           z: clamp(resolved.z, CITY_BOUNDS.minZ, CITY_BOUNDS.maxZ),
           heading: next.heading,
-          speed: bumped ? next.speed * 0.25 : next.speed,
+          speed: bumped ? 0 : next.speed,
         };
 
         statesRef.current.set(drivingId, next);
         onDrivingTransform({ x: next.x, z: next.z, heading: next.heading });
 
-        if (input.interactPressed) {
+        if (input.interactPressed && Math.abs(next.speed) < 0.65) {
           const exit = findExitSpot(next, collisionWalls);
           if (exit) {
             statesRef.current.set(drivingId, { ...next, speed: 0 });
@@ -110,7 +115,9 @@ export function CityVehicles({
       if (nearestId !== store.nearbyVehicleId) {
         store.setNearbyVehicle(nearestId, nearestLabel);
       }
-      if (input.interactPressed && nearestId) {
+      if (input.interactPressed && nearestId &&
+          useOfficeStore.getState().chair.playerState === "NORMAL" &&
+          useNpcStore.getState().dialogue === null) {
         store.enterVehicle(nearestId);
       }
     }
@@ -121,6 +128,11 @@ export function CityVehicles({
       if (!state) continue;
       group.position.set(state.x, 0, state.z);
       group.rotation.y = state.heading;
+      const placement = PARKED_VEHICLES.find((p) => p.instanceId === id);
+      const steer = drivingId === id ? input.moveX : 0;
+      const lean = -steer * Math.min(Math.abs(state.speed) / 10, 1) *
+        (placement?.model === "motorcycle" ? 0.22 : 0.055);
+      group.rotation.z += (lean - group.rotation.z) * (1 - Math.exp(-8 * dt));
     }
   });
 
