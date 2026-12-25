@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CITY_BUILDINGS,
+  CITY_CROSSWALKS,
   CITY_ROADS,
   CITY_TREES,
   buildCityCollisionWalls,
@@ -60,6 +61,32 @@ describe("cityLayout", () => {
         t.z > BUILDING_SHELL.minZ &&
         t.z < BUILDING_SHELL.maxZ;
       expect(inOffice, `tree ${t.id} is inside the office`).toBe(false);
+    }
+  });
+
+  it("keeps all building collision footprints disjoint", () => {
+    for (let i = 0; i < CITY_BUILDINGS.length; i++) {
+      const a = CITY_BUILDINGS[i];
+      for (let j = i + 1; j < CITY_BUILDINGS.length; j++) {
+        const b = CITY_BUILDINGS[j];
+        const overlapX = Math.abs(a.x - b.x) < (a.footprint + b.footprint) / 2;
+        const overlapZ = Math.abs(a.z - b.z) < (a.footprint + b.footprint) / 2;
+        expect(overlapX && overlapZ, `${a.id} intersects ${b.id}`).toBe(false);
+      }
+    }
+  });
+
+  it("places all zebra crossings inside an existing street", () => {
+    for (const crossing of CITY_CROSSWALKS) {
+      expect(
+        CITY_ROADS.some((road) =>
+          crossing.x >= road.bounds.minX &&
+          crossing.x <= road.bounds.maxX &&
+          crossing.z >= road.bounds.minZ &&
+          crossing.z <= road.bounds.maxZ
+        ),
+        `crosswalk ${crossing.id} is not on a road`,
+      ).toBe(true);
     }
   });
 
