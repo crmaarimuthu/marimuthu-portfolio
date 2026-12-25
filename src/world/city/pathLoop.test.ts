@@ -1,5 +1,6 @@
-import { roundLoopCorners, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { advanceAlongLoop, loopPerimeter, type LoopPoint } from "./pathLoop";
+import { roundLoopCorners } from "./pathLoop";
 
 const SQUARE: LoopPoint[] = [
   { x: 0, z: 0 },
