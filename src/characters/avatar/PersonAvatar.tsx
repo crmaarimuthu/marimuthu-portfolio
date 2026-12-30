@@ -33,6 +33,7 @@ export function PersonAvatar({
   getIsRunning,
   getLocomotionSpeed,
   getJumpHeight,
+  getCrouching,
   tintColor = "#ffffff",
 }: {
   variant: AvatarVariant;
@@ -48,6 +49,8 @@ export function PersonAvatar({
   getLocomotionSpeed?: () => number;
   /** Player jump height; drives only a subtle airborne visual pose. */
   getJumpHeight?: () => number;
+  /** Crouch toggle: drives a procedural hip/knee/spine pose layered over the clip. */
+  getCrouching?: () => boolean;
   tintColor?: string;
 }) {
   const definition = AVATAR_DEFINITIONS[variant];
@@ -63,6 +66,9 @@ export function PersonAvatar({
   const cadenceRef = useRef(1);
   const previousAirborneRef = useRef(false);
   const landingRef = useRef(0);
+  const crouchRef = useRef(0);
+  const appliedCrouchRef = useRef(0);
+  const bonesRef = useRef<CrouchBones | null>(null);
 
   useEffect(() => {
     // Clone rather than mutate the (drei-cached, potentially shared)
@@ -83,6 +89,7 @@ export function PersonAvatar({
       });
     });
 
+    bonesRef.current = findCrouchBones(cloned);
     const mixer = new THREE.AnimationMixer(cloned);
     mixerRef.current = mixer;
 
@@ -132,14 +139,23 @@ export function PersonAvatar({
       const moving = getIsMoving();
       const alpha = 1 - Math.exp(-11 * h);
       blendRef.current += ((moving ? 1 : 0) - blendRef.current) * alpha;
-      const speed = getLocomotionSpeed?.() ?? (getIsRunning?.() ? 5.5 : 2.2);
-      const cadence = THREE.MathUtils.clamp(speed / 2.2, 0.65, 2.25);
+      const speed = getLocomotionSpeed?.() ?? (getIsRunning?.() ? 3.9 : 1.6);
+      // Stride-matched playback: the licensed clip is a ~1.45 m/s walk, so
+      // scaling its rate by speed/1.45 keeps feet planted instead of sliding.
+      const cadence = THREE.MathUtils.clamp(speed / NATIVE_WALK_SPEED, 0.6, 3.2);
       cadenceRef.current += (cadence - cadenceRef.current) * alpha;
       action.setEffectiveTimeScale(cadenceRef.current);
       action.setEffectiveWeight(blendRef.current);
       neutralRef.current?.setEffectiveWeight(1 - blendRef.current);
     }
+    // Undo last frame's additive crouch first: bones the clip does not key
+    // would otherwise accumulate the offset every frame.
+    applyCrouchPose(bonesRef.current, -appliedCrouchRef.current);
     mixer.update(h);
+    // Procedural crouch layered after the clip has posed the skeleton.
+    crouchRef.current += ((getCrouching?.() ? 1 : 0) - crouchRef.current) * (1 - Math.exp(-10 * h));
+    applyCrouchPose(bonesRef.current, crouchRef.current);
+    appliedCrouchRef.current = crouchRef.current;
 
     const height = Math.max(0, getJumpHeight?.() ?? 0);
     const airborne = height > 0.015;
@@ -155,6 +171,7 @@ export function PersonAvatar({
       const running = moving && Boolean(getIsRunning?.());
       const lean = airborne ? -0.08 : running ? 0.075 : moving ? 0.025 : 0;
       root.rotation.x += (lean - root.rotation.x) * (1 - Math.exp(-9 * h));
+      root.position.y = -0.28 * crouchRef.current * (bonesRef.current ? 0.35 : 1);
       root.scale.y = 1 - landingRef.current - (airborne ? 0.018 : 0);
       root.scale.x = 1 + landingRef.current * 0.3;
       root.scale.z = 1 + landingRef.current * 0.3;
@@ -162,6 +179,53 @@ export function PersonAvatar({
   });
 
   return <group ref={visualRoot}><primitive object={cloned} scale={definition.scale} /></group>;
+}
+
+const NATIVE_WALK_SPEED = 1.45;
+
+interface CrouchBones {
+  thighs: THREE.Bone[];
+  knees: THREE.Bone[];
+  spine: THREE.Bone | null;
+}
+
+/** Locate leg/spine bones by common rig naming (Renderpeople/Mixamo/3ds Max biped). */
+function findCrouchBones(root: THREE.Object3D): CrouchBones | null {
+  const thighs: THREE.Bone[] = [];
+  const knees: THREE.Bone[] = [];
+  let spine: THREE.Bone | null = null;
+  root.traverse((o) => {
+    if (!(o as THREE.Bone).isBone) return;
+    const n = o.name.toLowerCase();
+    if (/(thigh|upleg|upperleg)/.test(n) && !/twist/.test(n)) thighs.push(o as THREE.Bone);
+    else if (/(calf|shin|lowerleg|(?<!up)leg$)/.test(n) && !/twist/.test(n)) knees.push(o as THREE.Bone);
+    else if (!spine && /spine/.test(n)) spine = o as THREE.Bone;
+  });
+  if (thighs.length < 2 || knees.length < 2) return null;
+  return { thighs: thighs.slice(0, 2), knees: knees.slice(0, 2), spine };
+}
+
+const tmpQuat = new THREE.Quaternion();
+const X_AXIS = new THREE.Vector3(1, 0, 0);
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+
+function applyCrouchPose(bones: CrouchBones | null, amount: number): void {
+  if (!bones || Math.abs(amount) < 0.001) return;
+  // Bend axis differs between rigs; Renderpeople (3ds Max biped) bends legs about local Z.
+  const axis = bones.thighs[0].name.toLowerCase().includes("bip") ? Z_AXIS : X_AXIS;
+  for (const t of bones.thighs) t.quaternion.multiply(tmpQuat.setFromAxisAngle(axis, CROUCH_SIGN * 1.0 * amount));
+  for (const k of bones.knees) k.quaternion.multiply(tmpQuat.setFromAxisAngle(axis, -CROUCH_SIGN * 1.6 * amount));
+  if (bones.spine) bones.spine.quaternion.multiply(tmpQuat.setFromAxisAngle(axis, CROUCH_SIGN * 0.35 * amount));
+}
+
+/** Verified visually per rig (see docs/testing/VISUAL_COMPARISON.md). */
+const CROUCH_SIGN = 1;
+
+/** Exposed for the debug hook: list a model's bone names. */
+export function listBoneNames(root: THREE.Object3D): string[] {
+  const names: string[] = [];
+  root.traverse((o) => { if ((o as THREE.Bone).isBone) names.push(o.name); });
+  return names;
 }
 
 export function preloadPersonAvatars(): void {
