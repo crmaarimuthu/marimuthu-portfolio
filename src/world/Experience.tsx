@@ -82,6 +82,7 @@ export function Experience({
   const lastPropertyRef = useRef<string | null>(null);
   const cameraYawRef = useRef(0);
   const teleportRef = useRef<PlayerTransform | null>(null);
+  const telemetryClock = useRef(0);
 
   const materials = useOfficeMaterials();
   const officeWalls = useOfficeCollisionWalls();
@@ -112,6 +113,13 @@ export function Experience({
     if (zone !== lastZoneRef.current) {
       lastZoneRef.current = zone;
       setZone(zone);
+    }
+    // On-foot HUD telemetry at 10 Hz (CityVehicles writes it while driving).
+    telemetryClock.current += dt;
+    if (!useVehicleStore.getState().drivingVehicleId && telemetryClock.current > 0.1) {
+      telemetryClock.current = 0;
+      const t = transformRef.current;
+      game.setTelemetry({ speedKmh: 0, x: t.x, z: t.z, heading: t.heading });
     }
     const property = WALKABLE_PROPERTIES.find((p) => isInsideProperty(p.id, transformRef.current.x, transformRef.current.z))?.id ?? null;
     if (property !== lastPropertyRef.current) {

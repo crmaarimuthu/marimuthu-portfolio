@@ -67,18 +67,34 @@ const gpu = await page.evaluate(() => {
 });
 const info = await page.evaluate(() => window.__WORLD_DEBUG__.renderInfo());
 const graphics = await page.evaluate(() => JSON.parse(localStorage.getItem("portfolio.playerSettings.v1") || "{}").graphics ?? null);
-const all = await measure();
+// Interleaved A/B/A sampling: laptop iGPUs drop to sustained power limits
+// after ~30 s, so a single "all on" reference measured at the start drifts
+// by up to 2x over a run. Each technique is measured as
+//   cost = mean(on before, on after) − off
+// over several short rounds, which cancels slow drift.
+const ROUNDS = Number(process.env.ROUNDS || 3);
+const WINDOW = Number(process.env.WINDOW_MS || 2500);
+const all = await measure(WINDOW);
 const results = [];
 for (const [label, kind, key] of cases) {
   if (kind === "graphics" && graphics && graphics[key] === false) { results.push({ label, skipped: "disabled in settings" }); continue; }
-  const ok = await setCase(kind, key, false);
-  if (!ok) { results.push({ label, skipped: "not present" }); continue; }
-  await page.waitForTimeout(1500);
-  const off = await measure();
-  await setCase(kind, key, true);
-  await page.waitForTimeout(1200);
-  results.push({ label, frameMsOff: off.frameMs, costMs: +(all.frameMs - off.frameMs).toFixed(2) });
-  console.log(label.padEnd(34), "off:", off.frameMs, "ms  cost:", (all.frameMs - off.frameMs).toFixed(2), "ms");
+  if (!(await setCase(kind, key, true))) { results.push({ label, skipped: "not present" }); continue; }
+  const deltas = [];
+  for (let r = 0; r < ROUNDS; r++) {
+    await page.waitForTimeout(600);
+    const on1 = await measure(WINDOW);
+    await setCase(kind, key, false);
+    await page.waitForTimeout(900);
+    const off = await measure(WINDOW);
+    await setCase(kind, key, true);
+    await page.waitForTimeout(900);
+    const on2 = await measure(WINDOW);
+    deltas.push({ on: +((on1.frameMs + on2.frameMs) / 2).toFixed(2), off: off.frameMs, cost: +((on1.frameMs + on2.frameMs) / 2 - off.frameMs).toFixed(2) });
+  }
+  const costs = deltas.map((d) => d.cost).sort((x, y) => x - y);
+  const median = costs[Math.floor(costs.length / 2)];
+  results.push({ label, costMsMedian: median, rounds: deltas });
+  console.log(label.padEnd(34), "cost median:", median, "ms  rounds:", deltas.map((d) => `${d.on}/${d.off}`).join(" "));
 }
 const allOnEnd = await measure();
 console.log("all on (end, drift check):", allOnEnd);

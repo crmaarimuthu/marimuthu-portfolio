@@ -88,14 +88,14 @@ export function Hud({
           }}
         >
           {driving ? (
-            <div>W/S THROTTLE / BRAKE · A/D STEER · E EXIT</div>
+            <div>W/S THROTTLE / BRAKE · A/D STEER · SPACE HANDBRAKE · E EXIT · L LIGHTS</div>
           ) : (
             <>
-              <div>WASD MOVE · SHIFT SPRINT · SPACE JUMP · E INTERACT</div>
+              <div>WASD MOVE · SHIFT SPRINT · ALT WALK · SPACE JUMP · C CROUCH · E INTERACT</div>
               <div>Walk to a parked vehicle and press E to drive</div>
             </>
           )}
-          <div>CLICK SCENE TO LOOK · ESC FREES CURSOR</div>
+          <div>CLICK SCENE TO LOOK · V CAMERA · M MAP · ESC PAUSE &amp; SETTINGS</div>
         </div>
       )}
 

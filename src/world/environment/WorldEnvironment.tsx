@@ -181,6 +181,8 @@ export function WorldEnvironment({ quality, getFocus }: {
     const sunStrength = (1 - night) * (1 - 0.82 * overcast) * (0.35 + 0.65 * THREE.MathUtils.smoothstep(sd.y, -0.02, 0.35));
     const moonStrength = night * 0.32 * (1 - 0.7 * overcast);
     sun.intensity = 3.1 * sunStrength + moonStrength;
+    // PCF kernel radius (three r185 deprecates PCFSoftShadowMap).
+    sun.shadow.radius = settings.graphics.softShadows ? 3 : 1;
     sun.color.setRGB(
       THREE.MathUtils.lerp(sc.x, 0.62, night),
       THREE.MathUtils.lerp(sc.y, 0.72, night),
@@ -210,7 +212,8 @@ export function WorldEnvironment({ quality, getFocus }: {
     du.uSunDir.value.set(sd.x, sd.y, sd.z);
     du.uSunColor.value.setRGB(sc.x, sc.y, sc.z);
     du.uNight.value = night * (1 - 0.85 * overcast);
-    du.uCover.value = b.cloudCover;
+    // Settings → Graphics → Clouds off keeps stars/sky gradient, drops the cloud layer.
+    du.uCover.value = settings.graphics.clouds ? b.cloudCover : 0;
     du.uWind.value.set(0.003 + 0.006 * b.wind, 0.0012 + 0.002 * b.wind);
     du.uCloudDark.value.setRGB(0.42 + 0.1 * (1 - overcast), 0.46 + 0.1 * (1 - overcast), 0.52 + 0.1 * (1 - overcast));
 

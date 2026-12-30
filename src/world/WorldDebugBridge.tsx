@@ -47,7 +47,7 @@ export function WorldDebugBridge() {
           position: { x: camera.position.x, y: camera.position.y, z: camera.position.z } },
         vehicle: { ...vehicleRuntime },
         environment: { ...environmentRuntime, sunDirection: { ...environmentRuntime.sunDirection } },
-        game: { paused: useGameStore.getState().paused, mapOpen: useGameStore.getState().mapOpen },
+        game: { paused: useGameStore.getState().paused, mapOpen: useGameStore.getState().mapOpen, waypoint: useGameStore.getState().waypoint },
         performance: { ...performanceRuntime, quality: useAppStore.getState().qualityLevel },
       }),
       renderInfo: () => ({

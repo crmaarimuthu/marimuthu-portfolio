@@ -15,6 +15,7 @@ import { LoadingScreen } from "@/ui/LoadingScreen";
 import { PortfolioFallback } from "@/ui/PortfolioFallback";
 import { Hud } from "@/ui/Hud";
 import { CityOverlay } from "@/ui/CityOverlay";
+import { GameHud } from "@/ui/GameHud";
 import { WorkstationIDE } from "@/ui/workstation/WorkstationIDE";
 import { DialogueUI } from "@/ui/dialogue/DialogueUI";
 import { Experience } from "./Experience";
@@ -118,6 +119,7 @@ export function Scene() {
         </Canvas>
       </Suspense>
       <CityOverlay qualityLevel={qualityLevel} />
+      <GameHud />
       <Hud inputManager={inputManager} deviceClass={deviceClass} />
       {workstationActive && <WorkstationIDE deviceClass={deviceClass} />}
       {dialogueActive && <DialogueUI deviceClass={deviceClass} />}

@@ -168,6 +168,35 @@ if (hasDebug) {
   await shot("09-rain");
   await page.evaluate(() => window.__WORLD_DEBUG__.setWeather("clear"));
   await page.waitForTimeout(3000);
+
+  // HUD: Esc pauses (menu visible, movement suspended), Esc resumes;
+  // M opens the map, a click sets a waypoint, M closes.
+  const hud = {};
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(500);
+  hud.pausedAfterEsc = (await debugState()).game.paused;
+  hud.pauseMenuVisible = await page.locator('[aria-label="Paused"]').isVisible().catch(() => false);
+  const pBefore = (await debugState()).player;
+  await hold("KeyW", 500);
+  const pAfter = (await debugState()).player;
+  hud.movedWhilePaused = Math.hypot(pAfter.x - pBefore.x, pAfter.z - pBefore.z);
+  await shot("12-pause-menu");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(400);
+  hud.pausedAfterSecondEsc = (await debugState()).game.paused;
+  await page.keyboard.press("KeyM");
+  await page.waitForTimeout(500);
+  hud.mapOpen = (await debugState()).game.mapOpen;
+  const mapBox = await page.locator(".hud-map-svg").boundingBox().catch(() => null);
+  if (mapBox) await page.mouse.click(mapBox.x + mapBox.width * 0.3, mapBox.y + mapBox.height * 0.4);
+  await page.waitForTimeout(300);
+  hud.waypoint = await page.evaluate(() => window.__WORLD_DEBUG__.state().game.waypoint ?? null);
+  await shot("13-map-waypoint");
+  await page.keyboard.press("KeyM");
+  await page.waitForTimeout(400);
+  hud.mapClosed = !(await debugState()).game.mapOpen;
+  report.scenarios.hud = hud;
+
   // Enter the player's car and drive: steer right then left.
   const entered = await page.evaluate(() => window.__WORLD_DEBUG__.enterNearestVehicle?.("my-car"));
   report.scenarios.vehicleEntered = entered;
