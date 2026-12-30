@@ -107,13 +107,21 @@ export function sanitizeBindings(value: unknown): KeyBindings {
  */
 export function rebind(bindings: KeyBindings, action: InputAction, code: string): KeyBindings {
   const next = cloneBindings(bindings);
+  const freed = bindings[action].filter((c) => c !== code);
   for (const a of Object.keys(next) as InputAction[]) {
     next[a] = next[a].filter((c) => c !== code);
   }
   next[action] = [code];
-  // Never leave an action unbound: restore its default if the steal emptied it.
+  // Never leave an action unbound. An action whose only key was stolen
+  // takes the rebound action's previous key (a swap). If there is none,
+  // it falls back to an unused default.
+  const used = () => new Set(Object.values(next).flat());
   for (const a of Object.keys(next) as InputAction[]) {
-    if (next[a].length === 0) next[a] = DEFAULT_KEY_BINDINGS[a].filter((c) => c !== code).slice(0, 1);
+    if (next[a].length > 0) continue;
+    const taken = used();
+    const spare = freed.find((c) => !taken.has(c))
+      ?? DEFAULT_KEY_BINDINGS[a].find((c) => !taken.has(c));
+    if (spare) next[a] = [spare];
   }
   return next;
 }
