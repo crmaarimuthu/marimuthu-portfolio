@@ -1,0 +1,95 @@
+"use client";
+
+import { useEffect } from "react";
+import { useThree } from "@react-three/fiber";
+import { playerRuntime } from "@/player/PlayerCapsule";
+import { cameraRuntime } from "@/player/CameraController";
+import { vehicleRuntime } from "@/vehicles/vehicleRuntime";
+import { vehicleCommands } from "@/vehicles/CityVehicles";
+import { environmentRuntime } from "./environment/environmentRuntime";
+import { useEnvironmentStore, type WeatherKind } from "@/state/useEnvironmentStore";
+import { useGameStore } from "@/state/useGameStore";
+import { useSettingsStore, type GraphicsToggles } from "@/state/useSettingsStore";
+import { useAppStore } from "@/state/useAppStore";
+import { performanceRuntime } from "@/engine/performance/DynamicResolution";
+
+declare global {
+  interface Window {
+    __WORLD_DEBUG__?: {
+      state: () => unknown;
+      renderInfo: () => unknown;
+      setTimeOfDay: (hours: number) => void;
+      setWeather: (w: WeatherKind) => void;
+      enterNearestVehicle: (id: string) => boolean;
+      setCamera: (mode: "third" | "first") => void;
+      setGraphics: (toggles: Partial<GraphicsToggles>) => void;
+      setLayerVisible: (name: string, visible: boolean) => boolean;
+      setShadowUpdates: (enabled: boolean) => void;
+    };
+  }
+}
+
+/**
+ * Read-mostly automation hook used by tools/world-capture.mjs and the
+ * browser e2e suite to verify behaviour in the *running* build (player
+ * position after a key press, vehicle heading after steering, GPU
+ * workload). Exposes no portfolio data and performs no network access.
+ */
+export function WorldDebugBridge() {
+  const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    window.__WORLD_DEBUG__ = {
+      state: () => ({
+        player: { ...playerRuntime.locomotion, speed: playerRuntime.speed },
+        camera: { yaw: cameraRuntime.yaw, pitch: cameraRuntime.pitch, mode: cameraRuntime.mode,
+          position: { x: camera.position.x, y: camera.position.y, z: camera.position.z } },
+        vehicle: { ...vehicleRuntime },
+        environment: { ...environmentRuntime, sunDirection: { ...environmentRuntime.sunDirection } },
+        game: { paused: useGameStore.getState().paused, mapOpen: useGameStore.getState().mapOpen },
+        performance: { ...performanceRuntime, quality: useAppStore.getState().qualityLevel },
+      }),
+      renderInfo: () => ({
+        calls: gl.info.render.calls,
+        triangles: gl.info.render.triangles,
+        geometries: gl.info.memory.geometries,
+        textures: gl.info.memory.textures,
+        programs: gl.info.programs?.length ?? null,
+        programsByType: (gl.info.programs ?? []).reduce<Record<string, number>>((acc, p) => {
+          const key = (p as { name?: string }).name || "unnamed";
+          acc[key] = (acc[key] ?? 0) + 1;
+          return acc;
+        }, {}),
+        pixelRatio: gl.getPixelRatio(),
+        size: { w: gl.domElement.width, h: gl.domElement.height },
+      }),
+      setTimeOfDay: (hours) => useEnvironmentStore.getState().setHours(hours),
+      setWeather: (w) => useEnvironmentStore.getState().setWeather(w, true),
+      enterNearestVehicle: (id) => {
+        vehicleCommands.requestEnter = id;
+        return true;
+      },
+      setCamera: (mode) => useGameStore.setState({ footCamera: mode }),
+      // Measurement controls (tools/world-cost.mjs): per-technique frame cost.
+      setGraphics: (toggles) => {
+        const store = useSettingsStore.getState();
+        for (const [k, v] of Object.entries(toggles)) store.setGraphicsToggle(k as keyof GraphicsToggles, Boolean(v));
+      },
+      setLayerVisible: (name, visible) => {
+        const o = scene.getObjectByName(name);
+        if (!o) return false;
+        o.visible = visible;
+        return true;
+      },
+      setShadowUpdates: (enabled) => {
+        gl.shadowMap.autoUpdate = enabled;
+        gl.shadowMap.needsUpdate = true;
+      },
+    };
+    return () => {
+      delete window.__WORLD_DEBUG__;
+    };
+  }, [gl, camera, scene]);
+  return null;
+}

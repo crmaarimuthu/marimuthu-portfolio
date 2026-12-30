@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   clearPersistedQualityOverride,
+  gpuQualityCeiling,
   persistQualityOverride,
   readPersistedQualityOverride,
   selectInitialQualityLevel,
@@ -81,5 +82,28 @@ describe("quality override persistence", () => {
   it("ignores corrupted storage values", () => {
     window.localStorage.setItem("portfolio.qualityOverride", "NOT_A_LEVEL");
     expect(readPersistedQualityOverride()).toBeNull();
+  });
+});
+
+describe("gpuQualityCeiling", () => {
+  it("returns null when the renderer string is unavailable", () => {
+    expect(gpuQualityCeiling(null)).toBeNull();
+    expect(gpuQualityCeiling("")).toBeNull();
+  });
+  it("caps software rasterisers and pre-Xe Intel iGPUs at LOW", () => {
+    expect(gpuQualityCeiling("Google SwiftShader")).toBe("LOW");
+    expect(gpuQualityCeiling("ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)")).toBe("LOW");
+    expect(gpuQualityCeiling("ANGLE (Intel, Intel(R) HD Graphics 520 Direct3D11)")).toBe("LOW");
+  });
+  it("allows MEDIUM on Iris / integrated Radeon and HIGH+ on discrete GPUs", () => {
+    expect(gpuQualityCeiling("ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11)")).toBe("MEDIUM");
+    expect(gpuQualityCeiling("ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 6GB Direct3D11)")).toBe("HIGH");
+    expect(gpuQualityCeiling("ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Direct3D11)")).toBe("ULTRA");
+  });
+  it("never raises the CPU/memory heuristic, only lowers it", () => {
+    const base = { deviceMemoryGB: 16, hardwareConcurrency: 16, isMobileUserAgent: false, viewportWidth: 1920 };
+    expect(selectInitialQualityLevel({ ...base, gpuRenderer: "Intel(R) UHD Graphics 620" })).toBe("LOW");
+    expect(selectInitialQualityLevel({ ...base, deviceMemoryGB: 2, gpuRenderer: "NVIDIA GeForce RTX 4090" })).toBe("LOW");
+    expect(selectInitialQualityLevel({ ...base, gpuRenderer: null })).toBe("ULTRA");
   });
 });

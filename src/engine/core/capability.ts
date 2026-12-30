@@ -10,6 +10,8 @@ export interface CapabilityResult {
   prefersReducedMotion: boolean;
   deviceMemoryGB: number | null;
   hardwareConcurrency: number | null;
+  /** WEBGL_debug_renderer_info string (GPU model), or null if masked. */
+  gpuRenderer: string | null;
   /** Minimum bar for the 3D experience: WebGL2 must be available. */
   supported: boolean;
   reason: string | null;
@@ -32,8 +34,16 @@ export function detectCapability(): CapabilityResult {
   // own canvas, or the webgl check silently poisons the webgl2 check.
   let webgl = false;
   let webgl2 = false;
+  let gpuRenderer: string | null = null;
   try {
-    webgl2 = !!document.createElement("canvas").getContext("webgl2");
+    const gl2 = document.createElement("canvas").getContext("webgl2");
+    webgl2 = !!gl2;
+    if (gl2) {
+      const ext = gl2.getExtension("WEBGL_debug_renderer_info");
+      const value = ext ? gl2.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null;
+      gpuRenderer = typeof value === "string" ? value : null;
+      gl2.getExtension("WEBGL_lose_context")?.loseContext();
+    }
   } catch {
     // context creation can throw on some locked-down browsers; treat as unsupported
   }
@@ -71,6 +81,7 @@ export function detectCapability(): CapabilityResult {
     deviceMemoryGB: typeof nav.deviceMemory === "number" ? nav.deviceMemory : null,
     hardwareConcurrency:
       typeof navigator.hardwareConcurrency === "number" ? navigator.hardwareConcurrency : null,
+    gpuRenderer,
     supported: webgl2,
     reason: webgl2 ? null : "no-webgl2-context",
   };
@@ -89,6 +100,7 @@ function emptyResult(reason: string): CapabilityResult {
     prefersReducedMotion: false,
     deviceMemoryGB: null,
     hardwareConcurrency: null,
+    gpuRenderer: null,
     supported: false,
     reason,
   };

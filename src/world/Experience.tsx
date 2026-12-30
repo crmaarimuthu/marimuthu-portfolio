@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import { PlayerCapsule } from "@/player/PlayerCapsule";
 import { CameraController } from "@/player/CameraController";
 import { MouseLookController } from "@/player/MouseLookController";
@@ -29,6 +29,32 @@ import { StreetLife, STREET_PROP_WALLS } from "./city/StreetLife";
 import { buildCityCollisionWalls } from "./city/cityLayout";
 import { CityVehicles, PARKED_VEHICLE_WALLS } from "@/vehicles/CityVehicles";
 import type { QualityProfile } from "@/config/quality";
+import { useGameStore } from "@/state/useGameStore";
+import { useSettingsStore } from "@/state/useSettingsStore";
+import { WorldDebugBridge } from "./WorldDebugBridge";
+import * as THREE from "three";
+import type { CollisionWall } from "./office/collision";
+import { WorldEnvironment } from "./environment/WorldEnvironment";
+import { Rain } from "./environment/Rain";
+import { Ocean } from "./environment/Ocean";
+import { Vegetation } from "./environment/Vegetation";
+import { Terrain } from "./terrain/TerrainMesh";
+import { SEA_WALL_Z } from "./terrain/terrain";
+import { CITY_LIGHT_EMITTERS } from "./city/cityLightEmitters";
+import { LightPool, useLightEmitters } from "@/engine/rendering/LightPool";
+import { PostFX } from "@/engine/postprocessing/PostFX";
+import { DynamicResolution } from "@/engine/performance/DynamicResolution";
+import { ShaderWarmup } from "@/engine/rendering/ShaderWarmup";
+import { setMaterialAnisotropy } from "@/engine/materials/materialLibrary";
+
+/** Invisible shoreline limit: the player can wade in ankle-deep surf but not swim out. */
+const SEA_WALL: CollisionWall = {
+  id: "sea-wall",
+  bounds: { minX: -400, maxX: 400, minZ: SEA_WALL_Z, maxZ: SEA_WALL_Z + 3 },
+  active: true,
+};
+
+const RAIN_BY_LEVEL = { LOW: [1200, 0], MEDIUM: [3500, 0], HIGH: [7000, 160], ULTRA: [12000, 320] } as const;
 
 const EMPTY_INPUT: InputState = emptyInputState();
 
@@ -36,12 +62,20 @@ export function Experience({
   inputManager,
   reducedMotion = false,
   quality,
+  baseDpr = 1,
 }: {
   inputManager: InputManager;
   reducedMotion?: boolean;
   quality: QualityProfile;
+  baseDpr?: number;
 }) {
-  useKeyboardInput(inputManager);
+  const gl = useThree((s) => s.gl);
+  useKeyboardInput(inputManager, gl.domElement);
+  const bindings = useSettingsStore((s) => s.bindings);
+  useEffect(() => inputManager.setBindings(bindings), [inputManager, bindings]);
+  const paused = useGameStore((s) => s.paused);
+  const mapOpen = useGameStore((s) => s.mapOpen);
+  useEffect(() => inputManager.setSuspended(paused || mapOpen), [inputManager, paused, mapOpen]);
   const transformRef = useRef<PlayerTransform>({ x: 0, z: 0, heading: 0 });
   const inputStateRef = useRef<InputState>(emptyInputState());
   const lastZoneRef = useRef<string | null>(null);
@@ -52,10 +86,13 @@ export function Experience({
   const materials = useOfficeMaterials();
   const officeWalls = useOfficeCollisionWalls();
   const collisionWalls = useMemo(
-    () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS, ...TRAFFIC_COLLISION_WALLS, ...STREET_PROP_WALLS, ...PARKED_VEHICLE_WALLS],
+    () => [...officeWalls, ...buildCityCollisionWalls(), ...WALKABLE_WALLS, ...TRAFFIC_COLLISION_WALLS, ...STREET_PROP_WALLS, ...PARKED_VEHICLE_WALLS, SEA_WALL],
     [officeWalls],
   );
   const vehicleCollisionWalls = useMemo(() => [...collisionWalls, ...WALKABLE_VEHICLE_BLOCKERS], [collisionWalls]);
+  useLightEmitters(CITY_LIGHT_EMITTERS);
+  useEffect(() => setMaterialAnisotropy(quality.anisotropy), [quality.anisotropy]);
+  const focusPoint = useRef(new THREE.Vector3());
   const setZone = useOfficeStore((s) => s.setZone);
   const workstationActive = useOfficeStore((s) => s.workstation.mode === "ACTIVE");
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
@@ -64,8 +101,12 @@ export function Experience({
   // Subscribed first (Experience mounts before its children), so this
   // consumes the frame's input state before PlayerCapsule/
   // InteractionController read the cached value below.
-  useFrame(() => {
-    inputStateRef.current = inputManager.consumeFrameState();
+  useFrame((_, dt) => {
+    const input = inputManager.consumeFrameState(dt);
+    inputStateRef.current = input;
+    const game = useGameStore.getState();
+    if (input.pausePressed) game.togglePaused();
+    if (input.mapTogglePressed) game.toggleMap();
 
     const zone = resolveOfficeZone(transformRef.current.x, transformRef.current.z);
     if (zone !== lastZoneRef.current) {
@@ -85,8 +126,17 @@ export function Experience({
   // City density scales down on the low-end profile (see docs/PERFORMANCE.md).
   const lowQuality = quality.level === "LOW";
 
+  const getFocusPoint = () => focusPoint.current.set(transformRef.current.x, 1.4, transformRef.current.z);
+  const [rainCount, splashCount] = RAIN_BY_LEVEL[quality.level];
+
   return (
     <>
+      <WorldEnvironment quality={quality} getFocus={getPlayerTransform} />
+      <LightPool size={quality.lightPoolSize} />
+      <Terrain segments={lowQuality ? 128 : quality.level === "MEDIUM" ? 192 : 256} />
+      <Ocean quality={quality.waterQuality} />
+      <Vegetation density={quality.vegetationDensity} nearDistance={lowQuality ? 60 : quality.level === "MEDIUM" ? 85 : 120} shadows={quality.shadows} />
+      <Rain count={rainCount} splashes={splashCount} />
       <CityEnvironment />
       <WalkableDistrict getPlayerTransform={getPlayerTransform} />
       <StreetLife />
@@ -94,8 +144,8 @@ export function Experience({
       <OfficeStructure materials={materials} />
       <OfficeInterior materials={materials} quality={quality} />
       <OfficeNpcPopulation qualityLevel={quality.level} />
-      <CityPedestrians walkerCount={lowQuality ? 4 : 8} />
-      <TrafficVehicles count={lowQuality ? 2 : 4} />
+      <CityPedestrians walkerCount={quality.pedestrianCount} />
+      <TrafficVehicles count={Math.min(quality.trafficCount, 4)} />
 
       {/* Hidden (not unmounted) while driving so its transform/animation
           state survives the drive and E-to-exit teleports it back out. */}
@@ -143,7 +193,13 @@ export function Experience({
         reducedMotion={reducedMotion}
         collisionWalls={collisionWalls}
       />
-      <MouseLookController inputManager={inputManager} enabled={!workstationActive && !dialogueActive} />
+      <MouseLookController inputManager={inputManager} enabled={!workstationActive && !dialogueActive && !paused && !mapOpen}
+        onUnexpectedUnlock={() => useGameStore.getState().setPaused(true)} />
+      <WorldDebugBridge />
+      <DynamicResolution baseDpr={baseDpr} minScale={quality.minRenderScale} level={quality.level} />
+      <PostFX quality={quality} getFocusPoint={getFocusPoint} />
+      {/* Last: its effect runs after every sibling has committed. */}
+      <ShaderWarmup offscreenHalfFloat={quality.postProcessingAllowed} />
     </>
   );
 }

@@ -153,8 +153,6 @@ function PropertyBuilding({ property: p, getPlayerTransform }: {
       <Piece position={[5.1, 0.8, -7]} size={[0.85, 1.2, 0.85]} color="#54694f" />
       <mesh position={[-5.1, 1.7, -7]} castShadow><sphereGeometry args={[0.62, 12, 10]} /><meshStandardMaterial color="#427652" roughness={0.85} /></mesh>
       <mesh position={[5.1, 1.7, -7]} castShadow><sphereGeometry args={[0.62, 12, 10]} /><meshStandardMaterial color="#427652" roughness={0.85} /></mesh>
-      <pointLight position={[0, 2.7, -1]} color="#ffe0b0" intensity={9} distance={11} decay={2} />
-      <pointLight position={[-3.2, 2.7, 2.2]} color="#ffe8c9" intensity={6} distance={7} decay={2} />
       <group ref={roof}>
         <Piece position={[0, 3.42, 0]} size={[12.7, 0.35, 11]} color="#394c59" metalness={0.24} roughness={0.66} />
         <Piece position={[0, 3.65, 0]} size={[10.9, 0.13, 9.25]} color="#6e7d83" />

@@ -22,6 +22,7 @@ import { InputManager } from "@/engine/input/InputManager";
 import { useOfficeStore } from "@/state/useOfficeStore";
 import { useEmbeddedStore } from "@/state/useEmbeddedStore";
 import { useNpcStore } from "@/state/useNpcStore";
+import { useSettingsStore } from "@/state/useSettingsStore";
 
 /**
  * Scene is only ever mounted client-side (dynamic import with ssr: false
@@ -38,6 +39,8 @@ export function Scene() {
   const workstationActive = useOfficeStore((s) => s.workstation.mode === "ACTIVE");
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
 
+  useEffect(() => useSettingsStore.getState().hydrate(), []);
+
   useEffect(() => {
     if (!capability.supported) return;
 
@@ -52,6 +55,7 @@ export function Scene() {
       hardwareConcurrency: capability.hardwareConcurrency,
       isMobileUserAgent: capability.touch && capability.coarsePointer,
       viewportWidth: window.innerWidth,
+      gpuRenderer: capability.gpuRenderer,
     });
     setQualityLevel(level, false);
   }, [capability, setQualityLevel]);
@@ -91,10 +95,17 @@ export function Scene() {
           onCreated={({ gl }) => {
             gl.outputColorSpace = THREE.SRGBColorSpace;
             gl.toneMapping = THREE.ACESFilmicToneMapping;
-            gl.toneMappingExposure = 1.15;
-            gl.shadowMap.type = THREE.PCFSoftShadowMap;
+            // Exposure is driven every frame by WorldEnvironment (auto exposure).
+            // PCFSoftShadowMap is deprecated in three r185; PCF + shadow.radius instead.
+            gl.shadowMap.type = THREE.PCFShadowMap;
+            // getProgramInfoLog/LINK_STATUS queries force a synchronous wait on
+            // every shader link; keep them for development only.
+            gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
           }}
-          camera={{ fov: 55, near: 0.1, far: profile.drawDistance }}
+          // The landscape (terrain, ocean, mountains) is a handful of draw
+          // calls that exponential fog fully absorbs before 2 km; the
+          // quality draw distance limits the per-object content instead.
+          camera={{ fov: 60, near: 0.1, far: Math.max(profile.drawDistance, 2000) }}
           frameloop={documentVisible ? "always" : "never"}
           resize={{ scroll: false }}
         >
@@ -102,6 +113,7 @@ export function Scene() {
             inputManager={inputManager}
             reducedMotion={capability.prefersReducedMotion}
             quality={profile}
+            baseDpr={dprCap}
           />
         </Canvas>
       </Suspense>
