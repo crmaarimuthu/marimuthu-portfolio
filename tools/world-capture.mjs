@@ -1,0 +1,200 @@
+/**
+ * Real-browser capture + gameplay probe for the /city route.
+ *
+ * Uses playwright-core with the locally installed Chrome (no browser
+ * download). Captures screenshots, GPU/renderer info, frame-time stats and
+ * — when the page exposes `window.__WORLD_DEBUG__` (added in the v2 world) —
+ * player/vehicle transforms before and after scripted key presses, so the
+ * left/right regression can be checked against the actual running build.
+ *
+ * Usage:
+ *   node tools/world-capture.mjs <label> [url]
+ *   CHROME_BIN=... GPU=0 node tools/world-capture.mjs baseline
+ *
+ * Output: docs/testing/screenshots/<label>/*.jpg and
+ *         docs/testing/screenshots/<label>/metrics.json
+ */
+import { chromium } from "playwright-core";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const label = process.argv[2] || "capture";
+const url = process.argv[3] || process.env.CITY_URL || "http://127.0.0.1:3100/city";
+const outDir = join("docs", "testing", "screenshots", label);
+mkdirSync(outDir, { recursive: true });
+
+const chromeCandidates = [
+  process.env.CHROME_BIN,
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+].filter(Boolean);
+const executablePath = chromeCandidates.find((p) => existsSync(p));
+if (!executablePath) throw new Error("No Chrome/Edge executable found; set CHROME_BIN.");
+
+const useGpu = process.env.GPU !== "0";
+const args = useGpu
+  ? ["--enable-gpu", "--ignore-gpu-blocklist", "--enable-webgl", "--use-angle=default"]
+  : ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"];
+
+const browser = await chromium.launch({ executablePath, headless: process.env.HEADED !== "1", args });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+// Framework-agnostic GPU workload counters: wrap WebGL2 draw calls so the
+// untouched baseline build can be measured the same way as the new one.
+await page.addInitScript((quality) => {
+  if (quality) { try { localStorage.setItem("portfolio.qualityOverride", quality); } catch { /* ignore */ } }
+  const stats = { calls: 0, tris: 0, frameCalls: 0, frameTris: 0, samples: [] };
+  window.__GL_STATS__ = stats;
+  const P = WebGL2RenderingContext.prototype;
+  const tri = (mode, count, inst = 1) => (mode === 4 ? (count / 3) * inst : mode === 5 ? Math.max(0, count - 2) * inst : 0);
+  for (const name of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"]) {
+    const orig = P[name];
+    P[name] = function (...a) {
+      stats.calls++;
+      const count = name.startsWith("drawElements") ? a[1] : a[2];
+      const inst = name.endsWith("Instanced") ? (name === "drawElementsInstanced" ? a[4] : a[3]) : 1;
+      stats.tris += tri(a[0], count, inst);
+      return orig.apply(this, a);
+    };
+  }
+  const tick = () => {
+    stats.samples.push([stats.calls, stats.tris]);
+    if (stats.samples.length > 240) stats.samples.shift();
+    stats.frameCalls = stats.calls; stats.frameTris = stats.tris;
+    stats.calls = 0; stats.tris = 0;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}, process.env.QUALITY || null);
+const consoleErrors = [];
+page.on("pageerror", (e) => consoleErrors.push(String(e?.message || e)));
+page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+
+const t0 = Date.now();
+await page.goto(url, { waitUntil: "domcontentloaded" });
+await page.waitForSelector("canvas", { timeout: 60000 });
+// Wait for the Suspense loading screen to go away (assets parsed).
+await page.waitForFunction(
+  () => !document.body.innerText.includes("Entering the office") && !document.querySelector("[data-loading-screen]"),
+  null,
+  { timeout: 90000 },
+).catch(() => {});
+const loadMs = Date.now() - t0;
+// v2 builds compile shaders asynchronously before play (ShaderWarmup).
+// Older builds (baseline) have no debug hook: the wait times out harmlessly.
+await page.waitForFunction(() => window.__WORLD_DEBUG__?.state?.().performance?.shadersReady === true,
+  null, { timeout: Number(process.env.READY_TIMEOUT_MS || 120000) }).catch(() => {});
+const readyMs = Date.now() - t0;
+await page.waitForTimeout(2500);
+
+const gpu = await page.evaluate(() => {
+  const c = document.createElement("canvas");
+  const gl = c.getContext("webgl2");
+  const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+  return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl ? "webgl2 (renderer masked)" : "no webgl2";
+});
+
+async function frameStats(samples = 180) {
+  return page.evaluate((n) => new Promise((resolve) => {
+    const steps = []; let prev = 0;
+    const done = () => {
+      const sorted = [...steps].sort((a, b) => a - b);
+      const avg = steps.reduce((a, b) => a + b, 0) / Math.max(1, steps.length);
+      const dbg = window.__WORLD_DEBUG__?.renderInfo?.() ?? null;
+      const s = window.__GL_STATS__?.samples ?? [];
+      const nz = s.filter(([c]) => c > 0);
+      const med = (arr) => { const v = [...arr].sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : 0; };
+      const gl = { drawCallsPerFrameMedian: med(nz.map((x) => x[0])), trianglesPerFrameMedian: Math.round(med(nz.map((x) => x[1]))) };
+      resolve({
+        frames: steps.length,
+        fps: avg ? +(1000 / avg).toFixed(1) : 0,
+        frameAvgMs: +avg.toFixed(2),
+        frameP95Ms: sorted.length ? +sorted[Math.floor(sorted.length * 0.95)].toFixed(2) : 0,
+        over33ms: steps.filter((d) => d > 33.3).length,
+        gl,
+        renderInfo: dbg,
+      });
+    };
+    const raf = (t) => { if (prev) steps.push(t - prev); prev = t; if (steps.length >= n) done(); else requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    setTimeout(done, 20000);
+  }), samples);
+}
+
+async function shot(name) {
+  const file = join(outDir, name + ".jpg");
+  await page.screenshot({ path: file, type: "jpeg", quality: 82 });
+  return file;
+}
+
+const debugState = () => page.evaluate(() => window.__WORLD_DEBUG__?.state?.() ?? null);
+
+// Focus the canvas without requesting pointer lock (headless rejects it anyway).
+await page.locator("canvas").first().focus().catch(() => {});
+
+const report = { label, url, gpu, useGpu, quality: process.env.QUALITY || "auto", loadMs, readyMs, scenarios: {} };
+report.startPerformance = await page.evaluate(() => window.__WORLD_DEBUG__?.state?.().performance ?? null);
+report.idle = await frameStats();
+await shot("01-spawn");
+
+async function hold(key, ms) {
+  await page.keyboard.down(key);
+  await page.waitForTimeout(ms);
+  await page.keyboard.up(key);
+  await page.waitForTimeout(250);
+}
+
+for (const [key, name] of [["KeyD", "02-hold-D"], ["KeyA", "03-hold-A"], ["KeyW", "04-hold-W"], ["KeyS", "05-hold-S"]]) {
+  const before = await debugState();
+  await hold(key, 700);
+  const after = await debugState();
+  await shot(name);
+  report.scenarios[key] = { before, after };
+}
+
+// Optional extra scenarios when the v2 debug hook is present.
+const hasDebug = await page.evaluate(() => Boolean(window.__WORLD_DEBUG__));
+if (hasDebug) {
+  for (const [time, name] of [[7.5, "06-morning"], [18.1, "07-sunset"], [22.5, "08-night"]]) {
+    await page.evaluate((h) => window.__WORLD_DEBUG__.setTimeOfDay(h), time);
+    await page.waitForTimeout(1200);
+    await shot(name);
+  }
+  await page.evaluate(() => window.__WORLD_DEBUG__.setTimeOfDay(13));
+  await page.evaluate(() => window.__WORLD_DEBUG__.setWeather("rain"));
+  await page.waitForTimeout(4000);
+  await shot("09-rain");
+  await page.evaluate(() => window.__WORLD_DEBUG__.setWeather("clear"));
+  await page.waitForTimeout(3000);
+  // Enter the player's car and drive: steer right then left.
+  const entered = await page.evaluate(() => window.__WORLD_DEBUG__.enterNearestVehicle?.("my-car"));
+  report.scenarios.vehicleEntered = entered;
+  await page.waitForTimeout(800);
+  await page.keyboard.down("KeyW");
+  await page.waitForTimeout(1500);
+  const vBefore = await debugState();
+  await page.keyboard.down("KeyD");
+  await page.waitForTimeout(900);
+  await page.keyboard.up("KeyD");
+  const vAfterRight = await debugState();
+  await shot("10-drive-steer-right");
+  await page.keyboard.down("KeyA");
+  await page.waitForTimeout(900);
+  await page.keyboard.up("KeyA");
+  const vAfterLeft = await debugState();
+  await page.keyboard.up("KeyW");
+  await page.keyboard.down("Space");
+  await page.waitForTimeout(1500);
+  await page.keyboard.up("Space");
+  report.scenarios.vehicle = { vBefore, vAfterRight, vAfterLeft, afterHandbrake: await debugState() };
+  await shot("11-drive-stop");
+  report.driving = await frameStats(120);
+}
+
+report.consoleErrors = consoleErrors.slice(0, 30);
+report.finalPerformance = await page.evaluate(() => window.__WORLD_DEBUG__?.state?.().performance ?? null);
+writeFileSync(join(outDir, "metrics.json"), JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 2));
+await browser.close();

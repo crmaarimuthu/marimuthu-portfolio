@@ -1,0 +1,42 @@
+{
+  "label": "baseline",
+  "url": "http://127.0.0.1:3100/city",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "useGpu": true,
+  "quality": "auto",
+  "loadMs": 3037,
+  "scenarios": {
+    "KeyD": {
+      "before": null,
+      "after": null
+    },
+    "KeyA": {
+      "before": null,
+      "after": null
+    },
+    "KeyW": {
+      "before": null,
+      "after": null
+    },
+    "KeyS": {
+      "before": null,
+      "after": null
+    }
+  },
+  "idle": {
+    "frames": 21,
+    "fps": 1,
+    "frameAvgMs": 961.28,
+    "frameP95Ms": 1034.4,
+    "over33ms": 6,
+    "gl": {
+      "drawCallsPerFrameMedian": 734,
+      "trianglesPerFrameMedian": 701783
+    },
+    "renderInfo": null
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.GLTFLoader: Couldn't load texture Textures/colormap.png"
+  ]
+}
