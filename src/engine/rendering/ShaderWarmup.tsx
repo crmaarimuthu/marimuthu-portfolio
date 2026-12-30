@@ -39,17 +39,23 @@ export function ShaderWarmup({ offscreenHalfFloat }: { offscreenHalfFloat: boole
     const pending = gl.compileAsync(scene, camera);
     // compileAsync captures the target synchronously while it creates programs.
     gl.setRenderTarget(previous);
-    pending
-      .catch(() => undefined)
-      .finally(() => {
-        target?.dispose();
-        if (cancelled) return;
-        performanceRuntime.shaderWarmupMs = Math.round(performance.now() - t0);
-        performanceRuntime.shadersReady = true;
-        setFrameloop("always");
-      });
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      target?.dispose();
+      if (cancelled) return;
+      performanceRuntime.shaderWarmupMs = Math.round(performance.now() - t0);
+      performanceRuntime.shadersReady = true;
+      setFrameloop("always");
+    };
+    pending.catch(() => undefined).finally(finish);
+    // Safety net: never leave the world frozen if a driver never reports
+    // completion (remaining programs then compile on first use instead).
+    const safety = window.setTimeout(finish, 25000);
     return () => {
       cancelled = true;
+      window.clearTimeout(safety);
       setFrameloop("always");
     };
   }, [gl, scene, camera, setFrameloop, offscreenHalfFloat]);
