@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+/**
+ * Pass/fail browser regression checks over a world-capture run.
+ *
+ *   node tools/world-capture.mjs upgraded && node tools/world-assert.mjs upgraded
+ *
+ * Exits 1 if any check fails. The checks run against the real production
+ * build in Chrome (see world-capture.mjs), not mocks:
+ *  - W/A/S/D move the player in the camera-relative direction (yaw 0:
+ *    W → +Z, S → −Z, D → screen-right = −X, A → +X)
+ *  - steering right turns the car right (heading toward its right side),
+ *    left turns it left; the handbrake brings it to a stop
+ *  - Esc pauses (menu visible, no movement), Esc resumes; M opens the map,
+ *    a click sets a waypoint, M closes it
+ *  - no console errors; shaders finished compiling
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const label = process.argv[2] || "upgraded";
+const r = JSON.parse(readFileSync(join("docs", "testing", "screenshots", label, "metrics.json"), "utf8"));
+const results = [];
+const check = (name, ok, detail) => results.push({ name, ok: Boolean(ok), detail });
+
+const move = (k) => {
+  const s = r.scenarios[k];
+  if (!s?.before?.player || !s?.after?.player) return null;
+  return { dx: s.after.player.x - s.before.player.x, dz: s.after.player.z - s.before.player.z, yaw: s.before.camera.yaw };
+};
+// Expected world direction for a screen-space input at camera yaw h:
+// forward = (sin h, cos h), right = (−cos h, sin h).
+const expected = { KeyW: [0, 1], KeyS: [0, -1], KeyD: [1, 0], KeyA: [-1, 0] };
+for (const [key, [mx, my]] of Object.entries(expected)) {
+  const m = move(key);
+  if (!m) { check(`${key} moves player`, false, "no debug state"); continue; }
+  const h = m.yaw;
+  const ex = mx * -Math.cos(h) + my * Math.sin(h);
+  const ez = mx * Math.sin(h) + my * Math.cos(h);
+  const len = Math.hypot(m.dx, m.dz);
+  const dot = len > 0 ? (m.dx * ex + m.dz * ez) / len : 0;
+  check(`${key} moves player camera-relative`, len > 0.5 && dot > 0.95, `moved ${len.toFixed(2)} m, alignment ${dot.toFixed(3)}`);
+}
+
+const v = r.scenarios.vehicle;
+if (v?.vBefore?.vehicle && v.vAfterRight?.vehicle && v.vAfterLeft?.vehicle) {
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  // Heading decreases when turning right (right = (−cos h, sin h)).
+  const dRight = wrap(v.vAfterRight.vehicle.heading - v.vBefore.vehicle.heading);
+  const dLeft = wrap(v.vAfterLeft.vehicle.heading - v.vAfterRight.vehicle.heading);
+  check("vehicle entered", r.scenarios.vehicleEntered && v.vBefore.vehicle.drivingId, v.vBefore.vehicle.drivingId);
+  check("steer right turns right", dRight < -0.1, `Δheading ${dRight.toFixed(3)} rad`);
+  check("steer left turns left", dLeft > 0.1, `Δheading ${dLeft.toFixed(3)} rad`);
+  check("handbrake stops the car", Math.abs(v.afterHandbrake.vehicle.speed) < 1, `speed ${v.afterHandbrake.vehicle.speed.toFixed(2)} m/s`);
+} else {
+  check("vehicle scenario ran", false, "missing vehicle states");
+}
+
+const hud = r.scenarios.hud;
+if (hud) {
+  check("Esc pauses", hud.pausedAfterEsc && hud.pauseMenuVisible, JSON.stringify({ paused: hud.pausedAfterEsc, menu: hud.pauseMenuVisible }));
+  check("no movement while paused", hud.movedWhilePaused < 0.05, `${hud.movedWhilePaused.toFixed(3)} m`);
+  check("Esc resumes", hud.pausedAfterSecondEsc === false, String(hud.pausedAfterSecondEsc));
+  check("M opens map and click sets waypoint", hud.mapOpen && hud.waypoint, JSON.stringify(hud.waypoint));
+  check("M closes map", hud.mapClosed, String(hud.mapClosed));
+} else {
+  check("HUD scenario ran", false, "missing");
+}
+
+check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
+check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);
+
+for (const x of results) console.log(`${x.ok ? "PASS" : "FAIL"}  ${x.name}  (${x.detail})`);
+const failed = results.filter((x) => !x.ok).length;
+console.log(`\n${results.length - failed}/${results.length} checks passed for "${label}" (${r.quality}, ${r.gpu}).`);
+process.exit(failed ? 1 : 0);
