@@ -33,3 +33,18 @@ reference.
   snapshot; vehicle/city modules have their own test files
   (`vehiclePhysics.test.ts`, `cityLayout.test.ts`, `pathLoop.test.ts`) not
   reflected in that count. Run `npm run test` for the real number.
+
+## Open issues (2026-12-31, open-world v2)
+
+- **Mount compile stall**: the world mounts with about 8–9 s of
+  GPU-process shader compilation (ANGLE → HLSL). The main thread blocks in
+  synchronous GL calls. See `docs/testing/PERFORMANCE_REPORT.md` §2.
+- **Thermal throttling** on the test laptop: MEDIUM frame time grows from
+  52 to 120 ms within 3 minutes. This makes per-technique cost numbers
+  unreliable there.
+- **Toy-like vehicles**: still Kenney low-poly models.
+- **Weak test coverage in places**: the ocean is never captured (no
+  viewpoint faces the sea); HIGH and ULTRA are unmeasured (no discrete
+  GPU); `tools/city-browser-smoke.mjs` was not run in CI.
+- **Audio settings with no audio**: `muted` and `masterVolume` exist in
+  settings, but the app has no audio.

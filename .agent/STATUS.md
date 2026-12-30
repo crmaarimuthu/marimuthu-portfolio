@@ -1,8 +1,21 @@
 # Status
 
-_Last synced: 2026-07-21 (later session), from repo state at commit `4f28622` (branch `main`) + uncommitted working tree changes described below._
+_Last synced: 2026-12-31, branch `feature/aaa-open-world-portfolio-v2` (not pushed; based on `main@54d2925`)._
 
-## Quality gate
+## Quality gate (2026-12-31, hand-off commit)
+
+- `npm run lint`, `npm run typecheck`, `npm run build`: **passing**.
+- `npm run test`: **392/392 tests passing, 47 files**.
+- `npm run test:world` (needs `npx next start -p 3100` first; real Chrome,
+  UHD 620): **15/15 checks pass**. These cover WASD camera-relative
+  movement, steering signs, handbrake, pause, map and waypoint, no console
+  errors, and shaders ready.
+- Evidence: `docs/testing/{TEST_REPORT,PERFORMANCE_REPORT,VISUAL_COMPARISON}.md`.
+  Per-requirement status: `docs/implementation/IMPLEMENTATION_STATUS.md`.
+
+## Older status (before this branch, kept for history)
+
+### Quality gate (2026-07-21)
 
 - `npm run lint` — **passing** (verified 2026-07-21, after installing Node.js
   v24.18.0/npm 11.16.0 via winget on this machine — it had none before).

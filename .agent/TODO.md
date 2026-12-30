@@ -1,5 +1,15 @@
 # TODO
 
+## Open-world v2 next steps (priority order, see docs/implementation/IMPLEMENTATION_PLAN.md)
+
+1. Cut the mount compile stall (target: playable in under 6 s on UHD 620).
+2. Replace the Kenney vehicles with realistic CC0 models.
+3. Traffic car-following (IDM) and yielding to the player (docs/architecture/NPC_AND_TRAFFIC_AI.md §2).
+4. Audio with mute.
+5. KTX2 textures and meshopt GLBs.
+6. Streaming.
+7. Measure HIGH and ULTRA on a discrete GPU.
+
 ## Unstarted milestones (see docs/ROADMAP.md)
 
 - M2 — configurable avatar/GLB integration layer, full skinned animation clips, camera orbit/collision improvements

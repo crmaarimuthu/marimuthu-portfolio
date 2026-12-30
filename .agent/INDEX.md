@@ -17,6 +17,16 @@ in this repo. It summarizes and links out to the real documentation in
 | [BUGS.md](BUGS.md) | Known limitations / doc-vs-code drift to watch for |
 | [CHANGELOG.md](CHANGELOG.md) | Rolling log of notable changes made via agent sessions |
 
+**Open-world (`/city`) v2 docs.** Read these first for any world, rendering,
+controls or performance task:
+
+| Doc | Purpose |
+|---|---|
+| `../docs/architecture/` | WORLD_ARCHITECTURE, RENDERING_PIPELINE, PHYSICS_AND_CONTROLS, ASSET_PIPELINE, NPC_AND_TRAFFIC_AI |
+| `../docs/implementation/IMPLEMENTATION_STATUS.md` | Every requirement, with its status and evidence |
+| `../docs/testing/` | TEST_REPORT, PERFORMANCE_REPORT, VISUAL_COMPARISON (+ `perf/`, `screenshots/`) |
+| `../tools/world-*.mjs` | Browser capture, asserts and cost tools. Run `npm run test:world` against `next start -p 3100`. |
+
 ## How to use this memory (for agents)
 
 - **New feature request** → read PROJECT_MEMORY.md + ARCHITECTURE.md, find the

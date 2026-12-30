@@ -4,6 +4,40 @@ Rolling log of notable changes made across coding-agent sessions. Not a
 replacement for `git log` — this is for the *why*/context behind changes that
 git history alone won't show. Append newest entry at the top.
 
+## 2026-12-31: open-world v2 (`feature/aaa-open-world-portfolio-v2`)
+
+The work followed the master prompt: audit, then fix, then upgrade, with
+evidence. The full write-up is in `docs/FINAL_DELIVERY_REPORT.md`.
+
+- **Controls**: A/D were mirrored and steering was inverted. The root
+  cause was mixed coordinate frames; the fix is one basis in
+  `player/cameraBasis.ts`. Locomotion is now camera-relative. Input
+  supports rebinding (pause menu) and a gamepad. Vehicles use a dynamic
+  bicycle model at a fixed 120 Hz.
+- **Performance**: the baseline auto-picked HIGH on a UHD 620 and ran at
+  6 FPS. Now:
+  - a GPU-renderer ceiling picks LOW, which runs at 39–49 FPS
+  - instancing cut draw calls from 734 to 259
+  - shader warm-up compiles against the composer's HalfFloat target
+  - materials are uniform-ised (76 → 38 programs)
+  - terrain builds in 0.7 s (was 6.6 s)
+- **World**:
+  - procedural PBR facades on Poly Haven CC0 scans
+  - terrain, beach and hills
+  - Gerstner ocean
+  - three tree species with LOD
+  - sky with clouds, weather, PMREM IBL
+  - HDR post chain on MEDIUM and above
+- **HUD**: pause and settings, map with waypoints, minimap, speedometer,
+  FPS counter.
+- **Tests**: browser assertions in `tools/world-assert.mjs`, plus new unit
+  suites for key bindings, gamepad, world layout, the game store and the
+  fixed step. The key-binding tests exposed a real bug: `rebind` could
+  leave an action with no key. It is fixed by swapping keys.
+- **Mistake to avoid**: `git worktree remove --force` on a worktree whose
+  `node_modules` was a junction deleted the main `node_modules/.bin`.
+  `npm ci` restored it, after stopping `next start` first.
+
 ## 2026-07-21 (AAA 3D pass, same day as the CSS-only cinematic pass below)
 
 Follow-up session, same day: the user gave real identity/specialization
