@@ -155,6 +155,12 @@ function buildOceanMaterial(withWaves: boolean, planar: boolean): THREE.MeshStan
         float band = sin(vOceanPos.z * 0.9 + uTime * 1.3 + n * 4.0) * 0.5 + 0.5;
         float shore = (1.0 - smoothstep(0.0, 0.9, depth)) * smoothstep(0.35, 0.8, band * 0.6 + n * 0.7);
         float crest = smoothstep(0.55, 0.95, vOceanCrest / max(0.2, 0.9 * uWaveScale)) * smoothstep(0.45, 0.75, n);
+        // Lace: real surf foam is a broken, bubbly web, not a smooth sheet.
+        // A finer drifting fbm cuts holes into the bands (dense foam keeps a
+        // solid core), so the shore no longer reads as fog lying on the water.
+        float lace = oFbm(vOceanPos.xz * 2.4 + vec2(uTime * 0.21, -uTime * 0.17) + n * 1.5);
+        shore *= smoothstep(0.38, 0.6, lace + shore * 0.3);
+        crest *= smoothstep(0.42, 0.62, lace);
         oceanFoam = clamp(shore + crest * (0.4 + uWind), 0.0, 1.0);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.95, 0.96), oceanFoam);
         diffuseColor.a = mix(smoothstep(0.0, 1.6, depth) * 0.75 + 0.25, 1.0, oceanFoam);`)

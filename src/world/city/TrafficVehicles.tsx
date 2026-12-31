@@ -45,7 +45,7 @@ export const trafficRuntime = { sim: null as TrafficSim | null };
 
 const SUBSTEP = 1 / 60;
 
-export function TrafficVehicles({ count = TRAFFIC_SPECS.length }: { count?: number }) {
+export function TrafficVehicles({ count = TRAFFIC_SPECS.length, lowDetail = false }: { count?: number; lowDetail?: boolean }) {
   const active = useMemo(() => TRAFFIC_SPECS.slice(0, Math.min(count, TRAFFIC_SPECS.length)), [count]);
   const sim = useMemo(() => new TrafficSim(active.map((a) => ({ id: a.id, halfLength: a.halfLength }))), [active]);
   useEffect(() => {
@@ -117,7 +117,7 @@ export function TrafficVehicles({ count = TRAFFIC_SPECS.length }: { count?: numb
               else groupsRef.current.delete(car.id);
             }}
           >
-            <VehicleModel model={car.model} paint={car.paint}
+            <VehicleModel model={car.model} paint={car.paint} lowDetail={lowDetail}
               onRig={(rig) => {
                 if (rig) rigsRef.current.set(car.id, rig);
                 else rigsRef.current.delete(car.id);

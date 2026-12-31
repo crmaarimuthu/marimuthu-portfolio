@@ -65,6 +65,7 @@ export function VehicleModel({
   onRig,
   paint = "#8a0e16",
   hero = false,
+  lowDetail = false,
 }: {
   model: VehicleModelId;
   onRig?: (rig: VehicleRig | null) => void;
@@ -72,29 +73,36 @@ export function VehicleModel({
   paint?: string;
   /** Use the full-detail mesh up close (player car on HIGH/ULTRA). */
   hero?: boolean;
+  /** LOW preset: draw only the far mesh (28k triangles) at every distance. */
+  lowDetail?: boolean;
 }) {
-  if (VEHICLE_MODELS[model].lods) return <RealisticVehicle model={model} onRig={onRig} paint={paint} hero={hero} />;
+  if (VEHICLE_MODELS[model].lods) return <RealisticVehicle model={model} onRig={onRig} paint={paint} hero={hero} lowDetail={lowDetail} />;
   return <KenneyVehicle model={model} onRig={onRig} />;
 }
 
-/** Realistic car: near/mid mesh up close, far LOD beyond CAR_FAR_LOD_DISTANCE. */
-function RealisticVehicle({ model, onRig, paint, hero }: { model: VehicleModelId; onRig?: (rig: VehicleRig | null) => void; paint: string; hero: boolean }) {
+/**
+ * Realistic car: near/mid mesh up close, far LOD beyond CAR_FAR_LOD_DISTANCE.
+ * On LOW the far mesh is the only level: the 79k-triangle mid mesh right in
+ * front of the chase camera cost LOW about a third of its driving frame rate.
+ */
+function RealisticVehicle({ model, onRig, paint, hero, lowDetail }: { model: VehicleModelId; onRig?: (rig: VehicleRig | null) => void; paint: string; hero: boolean; lowDetail: boolean }) {
   const lods = VEHICLE_MODELS[model].lods!;
-  const close = useGLTF(hero ? lods.near : lods.mid);
+  const close = useGLTF(lowDetail ? lods.far : hero ? lods.near : lods.mid);
   const far = useGLTF(lods.far);
   const { lod, rig, owned } = useMemo(() => {
     const a = instantiateCar(buildCarPrototype(close.scene), paint);
-    const b = instantiateCar(buildCarPrototype(far.scene), paint);
+    const b = lowDetail ? null : instantiateCar(buildCarPrototype(far.scene), paint);
     const lodObject = new THREE.LOD();
     lodObject.addLevel(a.root, 0);
-    lodObject.addLevel(b.root, CAR_FAR_LOD_DISTANCE);
-    const bodies = [a.body, b.body].filter((x): x is THREE.Object3D => x !== null);
+    if (b) lodObject.addLevel(b.root, CAR_FAR_LOD_DISTANCE);
+    const levels = b ? [a, b] : [a];
+    const bodies = levels.map((l) => l.body).filter((x): x is THREE.Object3D => x !== null);
     return {
       lod: lodObject,
-      rig: { frontWheels: [...a.frontWheels, ...b.frontWheels], rearWheels: [...a.rearWheels, ...b.rearWheels], bodies } as VehicleRig,
-      owned: [...a.owned, ...b.owned],
+      rig: { frontWheels: levels.flatMap((l) => l.frontWheels), rearWheels: levels.flatMap((l) => l.rearWheels), bodies } as VehicleRig,
+      owned: levels.flatMap((l) => l.owned),
     };
-  }, [close, far, paint]);
+  }, [close, far, paint, lowDetail]);
 
   useEffect(() => {
     onRig?.(rig);

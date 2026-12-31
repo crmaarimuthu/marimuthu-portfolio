@@ -64,6 +64,7 @@ export function CityVehicles({
   onDrivingTransform,
   requestPlayerTeleport,
   heroDetail = false,
+  lowDetail = false,
 }: {
   getInputState: () => InputState;
   getPlayerTransform: () => PlayerTransform;
@@ -72,6 +73,8 @@ export function CityVehicles({
   requestPlayerTeleport: (t: PlayerTransform) => void;
   /** Full-detail mesh for the player's own car (HIGH/ULTRA). */
   heroDetail?: boolean;
+  /** LOW preset: realistic cars draw their far mesh only. */
+  lowDetail?: boolean;
 }) {
   const statesRef = useRef<Map<string, VehicleState>>(
     new Map(PARKED_VEHICLES.map((p) => [p.instanceId, createVehicleState(p)])),
@@ -267,6 +270,7 @@ export function CityVehicles({
         >
           <VehicleModel model={placement.model} paint={placement.paint}
             hero={heroDetail && placement.instanceId === "my-car"}
+            lowDetail={lowDetail}
             onRig={(rig) => {
               if (rig) rigsRef.current.set(placement.instanceId, rig);
               else rigsRef.current.delete(placement.instanceId);

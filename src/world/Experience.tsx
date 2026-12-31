@@ -158,7 +158,7 @@ export function Experience({
       <OfficeInterior materials={materials} quality={quality} />
       <OfficeNpcPopulation qualityLevel={quality.level} />
       <CityPedestrians walkerCount={quality.pedestrianCount} />
-      <TrafficVehicles count={quality.trafficCount} />
+      <TrafficVehicles count={quality.trafficCount} lowDetail={quality.level === "LOW"} />
 
       {/* Hidden (not unmounted) while driving so its transform/animation
           state survives the drive and E-to-exit teleports it back out. */}
@@ -180,6 +180,7 @@ export function Experience({
       </group>
       <CityVehicles
         heroDetail={quality.level === "HIGH" || quality.level === "ULTRA"}
+        lowDetail={quality.level === "LOW"}
         getInputState={getInputState}
         getPlayerTransform={getPlayerTransform}
         collisionWalls={vehicleCollisionWalls}

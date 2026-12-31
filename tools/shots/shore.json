@@ -1,0 +1,5 @@
+[
+  { "name": "shore-wide", "time": 16, "weather": "clear", "waitMs": 4000, "camera": { "position": [10, 1.8, 108], "target": [24, 0.4, 122] } },
+  { "name": "shore-close", "waitMs": 2500, "camera": { "position": [6, 2.2, 112], "target": [10, 0, 119] } },
+  { "name": "shore-low-sun", "time": 18.2, "waitMs": 3000, "camera": { "position": [10, 1.8, 108], "target": [24, 0.4, 122] } }
+]
