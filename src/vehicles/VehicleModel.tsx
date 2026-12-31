@@ -3,7 +3,8 @@
 import { useEffect, useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
-import { VEHICLE_MODELS, type VehicleModelId } from "./vehicleConfig";
+import { CAR_FAR_LOD_DISTANCE, VEHICLE_MODELS, type VehicleModelId } from "./vehicleConfig";
+import { buildCarPrototype, instantiateCar } from "./realisticCar";
 
 /**
  * Kenney's vehicle GLBs are authored facing local −Z, while this project's
@@ -16,7 +17,8 @@ const MODEL_FORWARD_OFFSET = Math.PI;
 export interface VehicleRig {
   frontWheels: THREE.Object3D[];
   rearWheels: THREE.Object3D[];
-  body: THREE.Object3D | null;
+  /** Pitch/roll targets (one per LOD level for realistic models). */
+  bodies: THREE.Object3D[];
 }
 
 /**
@@ -58,7 +60,59 @@ function upgradeMaterials(root: THREE.Object3D, model: VehicleModelId, owned: TH
   });
 }
 
-export function VehicleModel({ model, onRig }: { model: VehicleModelId; onRig?: (rig: VehicleRig | null) => void }) {
+export function VehicleModel({
+  model,
+  onRig,
+  paint = "#8a0e16",
+  hero = false,
+}: {
+  model: VehicleModelId;
+  onRig?: (rig: VehicleRig | null) => void;
+  /** Body colour for realistic models. */
+  paint?: string;
+  /** Use the full-detail mesh up close (player car on HIGH/ULTRA). */
+  hero?: boolean;
+}) {
+  if (VEHICLE_MODELS[model].lods) return <RealisticVehicle model={model} onRig={onRig} paint={paint} hero={hero} />;
+  return <KenneyVehicle model={model} onRig={onRig} />;
+}
+
+/** Realistic car: near/mid mesh up close, far LOD beyond CAR_FAR_LOD_DISTANCE. */
+function RealisticVehicle({ model, onRig, paint, hero }: { model: VehicleModelId; onRig?: (rig: VehicleRig | null) => void; paint: string; hero: boolean }) {
+  const lods = VEHICLE_MODELS[model].lods!;
+  const close = useGLTF(hero ? lods.near : lods.mid);
+  const far = useGLTF(lods.far);
+  const { lod, rig, owned } = useMemo(() => {
+    const a = instantiateCar(buildCarPrototype(close.scene), paint);
+    const b = instantiateCar(buildCarPrototype(far.scene), paint);
+    const lodObject = new THREE.LOD();
+    lodObject.addLevel(a.root, 0);
+    lodObject.addLevel(b.root, CAR_FAR_LOD_DISTANCE);
+    const bodies = [a.body, b.body].filter((x): x is THREE.Object3D => x !== null);
+    return {
+      lod: lodObject,
+      rig: { frontWheels: [...a.frontWheels, ...b.frontWheels], rearWheels: [...a.rearWheels, ...b.rearWheels], bodies } as VehicleRig,
+      owned: [...a.owned, ...b.owned],
+    };
+  }, [close, far, paint]);
+
+  useEffect(() => {
+    onRig?.(rig);
+    return () => {
+      onRig?.(null);
+      for (const m of owned) m.dispose();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rig, owned]);
+
+  return (
+    <group rotation={[0, MODEL_FORWARD_OFFSET, 0]}>
+      <primitive object={lod} />
+    </group>
+  );
+}
+
+function KenneyVehicle({ model, onRig }: { model: VehicleModelId; onRig?: (rig: VehicleRig | null) => void }) {
   const definition = VEHICLE_MODELS[model];
   const gltf = useGLTF(definition.modelUrl);
 
@@ -84,7 +138,7 @@ export function VehicleModel({ model, onRig }: { model: VehicleModelId; onRig?: 
       const fork = clonedScene.getObjectByName("fork");
       if (fork) frontWheels.push(fork);
     }
-    return { cloned: clonedScene, scale: factor, yOffset: -box.min.y * factor, rig: { frontWheels, rearWheels, body } as VehicleRig, owned: ownedMaterials };
+    return { cloned: clonedScene, scale: factor, yOffset: -box.min.y * factor, rig: { frontWheels, rearWheels, bodies: body ? [body] : [] } as VehicleRig, owned: ownedMaterials };
   }, [gltf, definition.length, model]);
 
   useEffect(() => {
@@ -106,6 +160,11 @@ export function VehicleModel({ model, onRig }: { model: VehicleModelId; onRig?: 
 
 export function preloadVehicleModels(): void {
   for (const def of Object.values(VEHICLE_MODELS)) {
-    useGLTF.preload(def.modelUrl);
+    if (def.lods) {
+      useGLTF.preload(def.lods.mid);
+      useGLTF.preload(def.lods.far);
+    } else {
+      useGLTF.preload(def.modelUrl);
+    }
   }
 }

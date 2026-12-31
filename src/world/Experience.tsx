@@ -174,6 +174,7 @@ export function Experience({
         />
       </group>
       <CityVehicles
+        heroDetail={quality.level === "HIGH" || quality.level === "ULTRA"}
         getInputState={getInputState}
         getPlayerTransform={getPlayerTransform}
         collisionWalls={vehicleCollisionWalls}

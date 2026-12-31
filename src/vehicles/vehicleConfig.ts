@@ -7,10 +7,13 @@ import {
 } from "./vehiclePhysics";
 
 /**
- * Vehicle model catalogue. All GLBs are free, license-verified assets:
- * Kenney Car Kit (CC0) and Kenney Starter Kit Racing (MIT) — see
- * docs/ASSET_PIPELINE.md "Kenney asset attribution" and the LICENSE
- * files committed alongside the models in public/models/vehicles/.
+ * Vehicle model catalogue. All GLBs are free, license-verified assets
+ * (assets/ASSET_LICENSES.md):
+ *  - "concept": the Khronos CarConcept sample (CC-BY 4.0), a realistic
+ *    PBR car with clearcoat paint, prepared by tools/prepare-car-model.mjs
+ *    in three detail levels;
+ *  - everything else: Kenney Car Kit (CC0) and Kenney Starter Kit
+ *    Racing (MIT), low-poly.
  */
 
 export type VehicleModelId =
@@ -24,7 +27,8 @@ export type VehicleModelId =
   | "delivery"
   | "truck"
   | "race"
-  | "motorcycle";
+  | "motorcycle"
+  | "concept";
 
 export interface VehicleModelDefinition {
   id: VehicleModelId;
@@ -33,7 +37,15 @@ export interface VehicleModelDefinition {
   spec: VehicleSpec;
   /** Target world length (metres) the GLB is scaled to. */
   length: number;
+  /**
+   * Realistic multi-LOD model (buildCarPrototype). `near` is the full
+   * 213k-triangle mesh, `mid` 79k, `far` 28k without the cabin.
+   */
+  lods?: { near: string; mid: string; far: string };
 }
+
+/** Distance (m) at which a realistic car switches to its far LOD. */
+export const CAR_FAR_LOD_DISTANCE = 28;
 
 export const VEHICLE_MODELS: Record<VehicleModelId, VehicleModelDefinition> = {
   sedan: { id: "sedan", label: "Sedan", modelUrl: "/models/vehicles/sedan.glb", spec: CAR_SPEC, length: 4.4 },
@@ -47,6 +59,18 @@ export const VEHICLE_MODELS: Record<VehicleModelId, VehicleModelDefinition> = {
   truck: { id: "truck", label: "Truck", modelUrl: "/models/vehicles/truck.glb", spec: TRUCK_SPEC, length: 5.6 },
   race: { id: "race", label: "Race Car", modelUrl: "/models/vehicles/race.glb", spec: SPORTS_CAR_SPEC, length: 4.4 },
   motorcycle: { id: "motorcycle", label: "Motorcycle", modelUrl: "/models/vehicles/motorcycle.glb", spec: MOTORCYCLE_SPEC, length: 2.2 },
+  concept: {
+    id: "concept",
+    label: "Concept GT",
+    modelUrl: "/models/vehicles/concept-car-lod.glb",
+    spec: SPORTS_CAR_SPEC,
+    length: 4.36,
+    lods: {
+      near: "/models/vehicles/concept-car.glb",
+      mid: "/models/vehicles/concept-car-lod.glb",
+      far: "/models/vehicles/concept-car-far.glb",
+    },
+  },
 };
 
 export interface ParkedVehiclePlacement {
@@ -58,6 +82,8 @@ export interface ParkedVehiclePlacement {
   heading: number;
   /** Shown in the interaction prompt ("E — Drive My Car"). */
   promptLabel: string;
+  /** Body paint for realistic models. */
+  paint?: string;
 }
 
 /**
@@ -67,7 +93,7 @@ export interface ParkedVehiclePlacement {
  */
 export const PARKED_VEHICLES: ParkedVehiclePlacement[] = [
   // The player's vehicles, right outside the office.
-  { instanceId: "my-car", model: "sedan-sports", x: 8, z: -9, heading: Math.PI / 2, promptLabel: "Drive My Car" },
+  { instanceId: "my-car", model: "concept", x: 8, z: -9, heading: Math.PI / 2, promptLabel: "Drive My Car", paint: "#8a0e16" },
   { instanceId: "my-bike", model: "motorcycle", x: 5, z: -9, heading: Math.PI / 2, promptLabel: "Ride My Bike" },
   // Street parking in curb bays beside the main road (off the traffic
   // lanes at z=2/z=6 used by TrafficVehicles' loops).
@@ -75,8 +101,8 @@ export const PARKED_VEHICLES: ParkedVehiclePlacement[] = [
   { instanceId: "street-suv", model: "suv", x: -18, z: -1.5, heading: Math.PI / 2, promptLabel: "Drive the SUV" },
   { instanceId: "street-police", model: "police", x: 20, z: -1.5, heading: -Math.PI / 2, promptLabel: "Drive the Police Car" },
   { instanceId: "street-van", model: "van", x: 32, z: -1.5, heading: -Math.PI / 2, promptLabel: "Drive the Van" },
-  { instanceId: "street-hatch", model: "hatchback-sports", x: -42, z: 9.5, heading: -Math.PI / 2, promptLabel: "Drive the Hot Hatch" },
-  { instanceId: "street-race", model: "race", x: 40, z: 9.5, heading: Math.PI / 2, promptLabel: "Drive the Race Car" },
+  { instanceId: "street-hatch", model: "concept", x: -42, z: 9.5, heading: -Math.PI / 2, promptLabel: "Drive the Graphite GT", paint: "#2b2e33" },
+  { instanceId: "street-race", model: "concept", x: 40, z: 9.5, heading: Math.PI / 2, promptLabel: "Drive the Pearl GT", paint: "#d9dcdf" },
   { instanceId: "street-truck", model: "truck", x: -8, z: 46.5, heading: Math.PI / 2, promptLabel: "Drive the Truck" },
   { instanceId: "street-delivery", model: "delivery", x: 12, z: 57.5, heading: -Math.PI / 2, promptLabel: "Drive the Delivery Truck" },
 ];

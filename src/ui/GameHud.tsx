@@ -194,7 +194,7 @@ const GRAPHICS_LABELS: Record<keyof GraphicsToggles, string> = {
   dynamicResolution: "Dynamic resolution",
 };
 
-type Tab = "graphics" | "controls" | "camera" | "world";
+type Tab = "graphics" | "controls" | "camera" | "world" | "credits";
 
 function PauseMenu() {
   const setPaused = useGameStore((s) => s.setPaused);
@@ -208,7 +208,7 @@ function PauseMenu() {
         </div>
         <p className="hud-hint">Click the scene after resuming to capture the mouse. Esc pauses again.</p>
         <div className="hud-tabs" role="tablist">
-          {(["controls", "camera", "graphics", "world"] as Tab[]).map((t) => (
+          {(["controls", "camera", "graphics", "world", "credits"] as Tab[]).map((t) => (
             <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? "on" : undefined} onClick={() => setTab(t)}>
               {t.toUpperCase()}
             </button>
@@ -218,7 +218,21 @@ function PauseMenu() {
         {tab === "camera" && <CameraTab />}
         {tab === "graphics" && <GraphicsTab />}
         {tab === "world" && <WorldTab />}
+        {tab === "credits" && <CreditsTab />}
       </div>
+    </div>
+  );
+}
+
+/** Third-party asset credits (full list: assets/ASSET_LICENSES.md). */
+function CreditsTab() {
+  return (
+    <div className="hud-credits">
+      <p><strong>Concept car</strong>: &ldquo;CarConcept&rdquo; by Eric Chadwick / Darmstadt Graphics Group, from a CC0 model by Unity Fan. Khronos glTF Sample Assets, CC-BY 4.0. Logos removed, compressed.</p>
+      <p><strong>People</strong>: Renderpeople free models (Nathan, Sophia), Renderpeople terms.</p>
+      <p><strong>Surface scans and props</strong>: Poly Haven, CC0.</p>
+      <p><strong>Other vehicles</strong>: Kenney Car Kit (CC0), Kenney Starter Kit Racing (MIT).</p>
+      <p>Sky: three.js Sky (MIT). Everything else is generated in code.</p>
     </div>
   );
 }

@@ -12,14 +12,11 @@ export type AvatarVariant = "nathan" | "sophia";
 
 export interface AvatarDefinition {
   variant: AvatarVariant;
-  /** Public/ path to the FBX model. */
+  /** Public/ path to the meshopt + WebP GLB (converted from the Renderpeople FBX). */
   modelUrl: string;
-  /** Public/ path to the (pre-resized, see docs/ASSET_PIPELINE.md) diffuse texture. */
-  textureUrl: string;
   /**
-   * The one baked animation clip this model ships with, and what kind
-   * of motion it represents. Only one clip exists per free model —
-   * there is no separate idle/sit/type/talk/celebrate clip available.
+   * The one motion-capture clip this model ships with. PersonAvatar
+   * retargets it onto the other rig, so both people walk and idle.
    */
   nativeClipMotion: "walk" | "idle";
   /** Uniform scale applied so the model matches PLAYER_CAPSULE_HEIGHT-scale characters. */
@@ -29,17 +26,15 @@ export interface AvatarDefinition {
 export const AVATAR_DEFINITIONS: Record<AvatarVariant, AvatarDefinition> = {
   nathan: {
     variant: "nathan",
-    modelUrl: "/models/people/nathan/model.fbx",
-    textureUrl: "/models/people/nathan/diffuse.jpg",
+    modelUrl: "/models/people/nathan/model.glb",
     nativeClipMotion: "walk",
-    scale: 0.01,
+    scale: 1,
   },
   sophia: {
     variant: "sophia",
-    modelUrl: "/models/people/sophia/model.fbx",
-    textureUrl: "/models/people/sophia/diffuse.jpg",
+    modelUrl: "/models/people/sophia/model.glb",
     nativeClipMotion: "idle",
-    scale: 0.01,
+    scale: 1,
   },
 };
 

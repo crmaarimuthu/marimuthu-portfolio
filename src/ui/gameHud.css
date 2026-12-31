@@ -39,3 +39,4 @@
 .hud-bindings td:nth-child(2){font-family:ui-monospace,monospace;color:#affff1}.hud-bindings td:last-child{text-align:right}
 @media (max-width:700px){.hud-speedo{right:auto;left:12px;bottom:90px}.hud-minimap{width:112px}}
 .hud-quick{position:absolute;right:clamp(12px,3vw,36px);bottom:calc(clamp(14px,3vw,34px) + clamp(150px,16vw,206px));display:flex;gap:6px}
+.hud-credits{font-size:12px;line-height:1.5;color:#d6ecec;max-width:520px}.hud-credits p{margin:6px 0}

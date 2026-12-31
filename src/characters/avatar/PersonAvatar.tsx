@@ -2,30 +2,25 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useFBX, useTexture } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { SkeletonUtils } from "three-stdlib";
 import { AVATAR_DEFINITIONS, type AvatarVariant } from "./avatarConfig";
+import { inPlaceClip, retargetClip, rigPrefix } from "./clipRetarget";
 
 /**
  * Renders one instance of a real Renderpeople human model (see
- * docs/ASSET_PIPELINE.md "Renderpeople asset attribution"). Each
- * instance gets its own cloned skeleton (`SkeletonUtils.clone` — a
- * plain `Object3D.clone()` does not correctly duplicate a skinned
- * mesh's skeleton/bind pose, so every avatar instance would otherwise
- * share and fight over one animation state) and its own
- * `AnimationMixer`.
+ * docs/ASSET_PIPELINE.md "Renderpeople asset attribution"), converted from
+ * FBX to a meshopt/WebP GLB (`tools/compress-models.mjs`: 34.9 MB → 0.9 MB
+ * for both people).
  *
- * Each free model ships with exactly one baked animation clip — there
- * is no separate idle/sit/type/talk/celebrate clip available (see
- * docs/NPC_SYSTEM.md "Avatar variation"). Behaviour:
- * - `nativeClipMotion: "idle"` (Sophia) — the clip always loops; it's
- *   already a subtle idle performance appropriate for every state.
- * - `nativeClipMotion: "walk"` (Nathan) — the clip only advances while
- *   `isMoving` is true; otherwise the mixer is paused, holding
- *   whichever walk-cycle frame was last reached as a static standing
- *   pose. This is a documented, honest fallback — not a fabricated
- *   idle animation.
+ * Each free model ships one motion-capture clip: Nathan walks, Sophia
+ * idles. The rigs are identical apart from a name prefix, so every person
+ * gets both clips (`clipRetarget.ts`) and blends idle → walk by speed,
+ * with stride-matched playback rate (walk → run is the walk clip played
+ * faster plus a forward lean; there is no run capture). Crouch and landing
+ * are procedural layers on top. Each instance has its own cloned skeleton
+ * (`SkeletonUtils.clone`) and `AnimationMixer`.
  */
 export function PersonAvatar({
   variant,
@@ -35,12 +30,12 @@ export function PersonAvatar({
   getJumpHeight,
   getCrouching,
   tintColor = "#ffffff",
+  idlePhase = 0,
 }: {
   variant: AvatarVariant;
   /**
    * A getter (not a plain boolean prop) — the parent tracks movement in
-   * a ref updated every frame without re-rendering (see
-   * docs/PLAYER_SYSTEM.md/docs/PERFORMANCE.md), so a plain prop would
+   * a ref updated every frame without re-rendering, so a plain prop would
    * only ever reflect the value from PersonAvatar's initial render.
    */
   getIsMoving: () => boolean;
@@ -52,15 +47,19 @@ export function PersonAvatar({
   /** Crouch toggle: drives a procedural hip/knee/spine pose layered over the clip. */
   getCrouching?: () => boolean;
   tintColor?: string;
+  /** 0..1 offset into the idle clip so standing crowds do not move in sync. */
+  idlePhase?: number;
 }) {
+  const nathan = useGLTF(AVATAR_DEFINITIONS.nathan.modelUrl);
+  const sophia = useGLTF(AVATAR_DEFINITIONS.sophia.modelUrl);
+  const source = variant === "nathan" ? nathan : sophia;
   const definition = AVATAR_DEFINITIONS[variant];
-  const fbx = useFBX(definition.modelUrl);
-  const texture = useTexture(definition.textureUrl);
-  const cloned = useMemo(() => SkeletonUtils.clone(fbx) as THREE.Group, [fbx]);
+  const cloned = useMemo(() => SkeletonUtils.clone(source.scene) as THREE.Group, [source]);
+  const clips = useMemo(() => locomotionClips(variant, nathan, sophia), [variant, nathan, sophia]);
 
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
-  const actionRef = useRef<THREE.AnimationAction | null>(null);
-  const neutralRef = useRef<THREE.AnimationAction | null>(null);
+  const walkRef = useRef<THREE.AnimationAction | null>(null);
+  const idleRef = useRef<THREE.AnimationAction | null>(null);
   const visualRoot = useRef<THREE.Group>(null);
   const blendRef = useRef(0);
   const cadenceRef = useRef(1);
@@ -71,88 +70,66 @@ export function PersonAvatar({
   const bonesRef = useRef<CrouchBones | null>(null);
 
   useEffect(() => {
-    // Clone rather than mutate the (drei-cached, potentially shared)
-    // texture returned by useTexture — each avatar instance gets its
-    // own texture object with the correct colorSpace set.
-    const colorTexture = texture.clone();
-    colorTexture.colorSpace = THREE.SRGBColorSpace;
-    colorTexture.needsUpdate = true;
-
+    const owned: THREE.Material[] = [];
     cloned.traverse((child) => {
       if (!(child instanceof THREE.Mesh)) return;
       child.castShadow = true;
       child.receiveShadow = false;
-      child.material = new THREE.MeshStandardMaterial({
-        map: colorTexture,
-        color: tintColor,
-        roughness: 0.85,
-      });
+      child.frustumCulled = false;
+      const src = child.material as THREE.MeshStandardMaterial;
+      const mat = new THREE.MeshStandardMaterial({ map: src.map, color: tintColor, roughness: 0.82, metalness: 0 });
+      owned.push(mat);
+      child.material = mat;
     });
 
     bonesRef.current = findCrouchBones(cloned);
     const mixer = new THREE.AnimationMixer(cloned);
     mixerRef.current = mixer;
-
-    const clip = fbx.animations[0];
-    if (clip) {
-      const action = mixer.clipAction(clip, cloned);
-      action.play();
-      actionRef.current = action;
-      if (definition.nativeClipMotion === "walk") {
-        // Keep a second, paused action sampled from an actual neutral-ish
-        // frame of the licensed source clip. With only one source clip this
-        // avoids snapping to the skeleton's unanimated T-pose at rest.
-        const neutralClip = clip.clone();
-        neutralClip.name = clip.name + "-rest-sample";
-        const neutral = mixer.clipAction(neutralClip, cloned);
-        neutral.play();
-        neutral.time = Math.max(0, clip.duration * 0.12);
-        neutral.paused = true;
-        neutral.setEffectiveWeight(1);
-        neutralRef.current = neutral;
-        action.setEffectiveWeight(0);
-        blendRef.current = 0;
-      } else {
-        action.setEffectiveWeight(1);
-      }
+    if (clips) {
+      const idle = mixer.clipAction(clips.idle, cloned);
+      const walk = mixer.clipAction(clips.walk, cloned);
+      idle.play();
+      walk.play();
+      idle.time = clips.idle.duration * (idlePhase % 1);
+      idle.setEffectiveWeight(1);
+      walk.setEffectiveWeight(0);
+      idleRef.current = idle;
+      walkRef.current = walk;
     }
+    blendRef.current = 0;
 
     return () => {
       mixer.stopAllAction();
       mixer.uncacheRoot(cloned);
-      cloned.traverse((child) => {
-        if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) child.material.dispose();
-      });
-      colorTexture.dispose();
+      for (const m of owned) m.dispose();
       mixerRef.current = null;
-      actionRef.current = null;
-      neutralRef.current = null;
+      walkRef.current = null;
+      idleRef.current = null;
     };
-  }, [cloned, fbx, texture, tintColor, definition.nativeClipMotion]);
+  }, [cloned, clips, tintColor, idlePhase]);
 
   useFrame((_, dt) => {
     const h = Math.min(Math.max(dt, 0), 0.05);
     const mixer = mixerRef.current;
-    const action = actionRef.current;
-    if (!mixer || !action) return;
-    if (definition.nativeClipMotion === "walk") {
-      const moving = getIsMoving();
-      const alpha = 1 - Math.exp(-11 * h);
-      blendRef.current += ((moving ? 1 : 0) - blendRef.current) * alpha;
-      const speed = getLocomotionSpeed?.() ?? (getIsRunning?.() ? 3.9 : 1.6);
-      // Stride-matched playback: the licensed clip is a ~1.45 m/s walk, so
-      // scaling its rate by speed/1.45 keeps feet planted instead of sliding.
-      const cadence = THREE.MathUtils.clamp(speed / NATIVE_WALK_SPEED, 0.6, 3.2);
-      cadenceRef.current += (cadence - cadenceRef.current) * alpha;
-      action.setEffectiveTimeScale(cadenceRef.current);
-      action.setEffectiveWeight(blendRef.current);
-      neutralRef.current?.setEffectiveWeight(1 - blendRef.current);
-    }
+    const walk = walkRef.current;
+    const idle = idleRef.current;
+    if (!mixer || !walk || !idle) return;
+    const moving = getIsMoving();
+    const alpha = 1 - Math.exp(-11 * h);
+    blendRef.current += ((moving ? 1 : 0) - blendRef.current) * alpha;
+    const speed = getLocomotionSpeed?.() ?? (getIsRunning?.() ? 3.9 : 1.6);
+    // Stride-matched playback: the captured walk is ~1.45 m/s, so scaling its
+    // rate by speed/1.45 keeps the feet planted instead of sliding.
+    const cadence = THREE.MathUtils.clamp(speed / NATIVE_WALK_SPEED, 0.6, 3.2);
+    cadenceRef.current += (cadence - cadenceRef.current) * alpha;
+    walk.setEffectiveTimeScale(cadenceRef.current);
+    walk.setEffectiveWeight(blendRef.current);
+    idle.setEffectiveWeight(1 - blendRef.current);
+
     // Undo last frame's additive crouch first: bones the clip does not key
     // would otherwise accumulate the offset every frame.
     applyCrouchPose(bonesRef.current, -appliedCrouchRef.current);
     mixer.update(h);
-    // Procedural crouch layered after the clip has posed the skeleton.
     crouchRef.current += ((getCrouching?.() ? 1 : 0) - crouchRef.current) * (1 - Math.exp(-10 * h));
     applyCrouchPose(bonesRef.current, crouchRef.current);
     appliedCrouchRef.current = crouchRef.current;
@@ -163,11 +140,8 @@ export function PersonAvatar({
     previousAirborneRef.current = airborne;
     landingRef.current *= Math.exp(-14 * h);
 
-    // Lightweight secondary movement on the parent, without modifying
-    // the shared licensed skeleton or pretending to have a jump mocap clip.
     const root = visualRoot.current;
     if (root) {
-      const moving = getIsMoving();
       const running = moving && Boolean(getIsRunning?.());
       const lean = airborne ? -0.08 : running ? 0.075 : moving ? 0.025 : 0;
       root.rotation.x += (lean - root.rotation.x) * (1 - Math.exp(-9 * h));
@@ -179,6 +153,45 @@ export function PersonAvatar({
   });
 
   return <group ref={visualRoot}><primitive object={cloned} scale={definition.scale} /></group>;
+}
+
+type GltfLike = { scene: THREE.Object3D; animations: THREE.AnimationClip[] };
+
+const clipCache = new Map<string, { walk: THREE.AnimationClip; idle: THREE.AnimationClip }>();
+
+function boneNames(root: THREE.Object3D): string[] {
+  const names: string[] = [];
+  root.traverse((o) => { if ((o as THREE.Bone).isBone) names.push(o.name); });
+  return names;
+}
+
+function hipHeight(root: THREE.Object3D, prefix: string): number {
+  const hip = root.getObjectByName(prefix + "hip");
+  return hip ? Math.abs(hip.position.y) || 1 : 1;
+}
+
+/** Walk (Nathan's capture) and idle (Sophia's capture), both expressed on `variant`'s rig. */
+function locomotionClips(variant: AvatarVariant, nathan: GltfLike, sophia: GltfLike) {
+  const hit = clipCache.get(variant);
+  if (hit) return hit;
+  const nPrefix = rigPrefix(boneNames(nathan.scene));
+  const sPrefix = rigPrefix(boneNames(sophia.scene));
+  const walkSrc = nathan.animations[0];
+  const idleSrc = sophia.animations[0];
+  if (!nPrefix || !sPrefix || !walkSrc || !idleSrc) return null;
+  const nHip = hipHeight(nathan.scene, nPrefix);
+  const sHip = hipHeight(sophia.scene, sPrefix);
+  const clips = variant === "nathan"
+    ? {
+        walk: inPlaceClip(walkSrc, nPrefix, "walk"),
+        idle: retargetClip(idleSrc, { fromPrefix: sPrefix, toPrefix: nPrefix, hipScale: nHip / sHip, name: "idle" }),
+      }
+    : {
+        walk: retargetClip(walkSrc, { fromPrefix: nPrefix, toPrefix: sPrefix, hipScale: sHip / nHip, name: "walk" }),
+        idle: inPlaceClip(idleSrc, sPrefix, "idle"),
+      };
+  clipCache.set(variant, clips);
+  return clips;
 }
 
 const NATIVE_WALK_SPEED = 1.45;
@@ -230,6 +243,6 @@ export function listBoneNames(root: THREE.Object3D): string[] {
 
 export function preloadPersonAvatars(): void {
   for (const def of Object.values(AVATAR_DEFINITIONS)) {
-    useFBX.preload(def.modelUrl);
+    useGLTF.preload(def.modelUrl);
   }
 }

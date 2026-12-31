@@ -61,12 +61,15 @@ export function CityVehicles({
   collisionWalls,
   onDrivingTransform,
   requestPlayerTeleport,
+  heroDetail = false,
 }: {
   getInputState: () => InputState;
   getPlayerTransform: () => PlayerTransform;
   collisionWalls: CollisionWall[];
   onDrivingTransform: (t: PlayerTransform) => void;
   requestPlayerTeleport: (t: PlayerTransform) => void;
+  /** Full-detail mesh for the player's own car (HIGH/ULTRA). */
+  heroDetail?: boolean;
 }) {
   const statesRef = useRef<Map<string, VehicleState>>(
     new Map(PARKED_VEHICLES.map((p) => [p.instanceId, createVehicleState(p)])),
@@ -227,12 +230,14 @@ export function CityVehicles({
           // rotates the wheel's forward toward −X: negative yaw.
           w.rotation.y = -state.steerAngle;
         }
-        if (rig.body && !isBike) {
+        if (!isBike) {
           // Brake dive / squat and body roll (visual suspension, not simulated springs).
           const pitch = clamp(-state.accel * 0.006, -0.05, 0.05);
           const roll = clamp(state.speed * state.yawRate * 0.0045, -0.045, 0.045);
-          rig.body.rotation.x += (-pitch - rig.body.rotation.x) * k;
-          rig.body.rotation.z += (roll - rig.body.rotation.z) * k;
+          for (const body of rig.bodies) {
+            body.rotation.x += (-pitch - body.rotation.x) * k;
+            body.rotation.z += (roll - body.rotation.z) * k;
+          }
         }
       }
     }
@@ -250,7 +255,8 @@ export function CityVehicles({
           position={[placement.x, 0, placement.z]}
           rotation={[0, placement.heading, 0]}
         >
-          <VehicleModel model={placement.model}
+          <VehicleModel model={placement.model} paint={placement.paint}
+            hero={heroDetail && placement.instanceId === "my-car"}
             onRig={(rig) => {
               if (rig) rigsRef.current.set(placement.instanceId, rig);
               else rigsRef.current.delete(placement.instanceId);

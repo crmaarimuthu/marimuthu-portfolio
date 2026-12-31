@@ -11,6 +11,7 @@ import { useEnvironmentStore, type WeatherKind } from "@/state/useEnvironmentSto
 import { useGameStore } from "@/state/useGameStore";
 import { useSettingsStore, type GraphicsToggles } from "@/state/useSettingsStore";
 import { useAppStore } from "@/state/useAppStore";
+import { useCityTravelStore } from "@/state/useCityTravelStore";
 import { performanceRuntime } from "@/engine/performance/DynamicResolution";
 
 declare global {
@@ -25,6 +26,9 @@ declare global {
       setGraphics: (toggles: Partial<GraphicsToggles>) => void;
       setLayerVisible: (name: string, visible: boolean) => boolean;
       setShadowUpdates: (enabled: boolean) => void;
+      /** Fixed camera for screenshots; null returns control to the rig. */
+      setCameraOverride: (position: [number, number, number] | null, target?: [number, number, number]) => void;
+      teleport: (x: number, z: number, heading?: number) => void;
     };
   }
 }
@@ -86,6 +90,10 @@ export function WorldDebugBridge() {
         gl.shadowMap.autoUpdate = enabled;
         gl.shadowMap.needsUpdate = true;
       },
+      setCameraOverride: (position, target) => {
+        cameraRuntime.override = position ? { position, target: target ?? [0, 0, 0] } : null;
+      },
+      teleport: (x, z, heading = 0) => useCityTravelStore.setState({ pending: { x, z, heading } }),
     };
     return () => {
       delete window.__WORLD_DEBUG__;

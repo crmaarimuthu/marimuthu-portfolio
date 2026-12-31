@@ -34,6 +34,19 @@ Size on disk: about 6.3 MB for all 11 slots. `ARM` packs ambient
 occlusion (R), roughness (G) and metalness (B). The metalness channel is
 ignored for these dielectric scans.
 
+## Realistic car (Khronos CarConcept, CC-BY 4.0)
+
+| Field | Value |
+|---|---|
+| Asset | [CarConcept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept), Khronos glTF Sample Assets |
+| Authors | Eric Chadwick, Darmstadt Graphics Group GmbH (2024), from a public-domain (CC0) model by Unity Fan |
+| Licence | **CC-BY 4.0** (model and textures). Attribution is given here and in the in-game credits line of the pause menu. |
+| Files | `public/models/vehicles/concept-car.glb` (213k triangles, 3.1 MB), `concept-car-lod.glb` (79k, 1.7 MB), `concept-car-far.glb` (28k, no cabin, 0.7 MB) |
+| Modifications | `tools/prepare-car-model.mjs`: licence-plate texture replaced with a generated plate; the Khronos and 3D Commerce **logos painted out** of the tyre sidewall texture (trademarks are not covered by CC-BY, so they are not shipped); material variants removed; meshes simplified for the two LODs; textures re-encoded to WebP; meshopt geometry compression. At runtime glass uses a reflective tint instead of transmission. |
+
+The source download (11.7 MB) is not committed. Re-create the files with
+`node tools/prepare-car-model.mjs CarConcept.glb public/models/vehicles`.
+
 ## Vehicles and legacy city props (Kenney, CC0 / MIT)
 
 | Pack | Files | Licence |
@@ -50,11 +63,20 @@ the 404 seen in the baseline audit. Its materials are replaced at runtime
 
 ## People (Renderpeople, free tier)
 
-`public/models/people/{nathan,sophia}`: Renderpeople free models, used
-under the Renderpeople General Terms & Conditions. These permit real-time
-use in computer games and XR. Full details and the client-side delivery
-consideration are in `docs/ASSET_PIPELINE.md` ("Renderpeople asset
-attribution").
+`public/models/people/{nathan,sophia}/model.glb`: Renderpeople free
+models, used under the Renderpeople General Terms & Conditions. These
+permit real-time use in computer games and XR. Full details and the
+client-side delivery consideration are in `docs/ASSET_PIPELINE.md`
+("Renderpeople asset attribution").
+
+Conversion: the shipped FBX files embedded an unused 8K texture
+(34.9 MB for both people). They were converted with FBX2glTF 0.9.7 (BSD,
+run locally, not shipped) and compressed with `tools/compress-models.mjs`
+(1K WebP texture, quantised meshopt geometry) to 0.9 MB in total.
+Geometry, skeleton and the two motion-capture clips are unchanged. The
+source FBX files moved to `assets/source/people/` so they are no longer
+served to browsers. The compressed, quantised GLB is also harder to
+extract than the raw FBX that used to be served.
 
 ## Generated in this repository (no third-party rights)
 
@@ -70,5 +92,5 @@ attribution").
 
 ## Not used
 
-No Sketchfab, Mixamo, Quaternius or ambientCG assets are shipped yet. No
-audio files are shipped. No paid assets were bought.
+No Sketchfab, Mixamo, Quaternius or ambientCG assets are shipped. No
+paid assets were bought.

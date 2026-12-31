@@ -43,8 +43,10 @@ export interface CameraRuntime {
   yaw: number;
   pitch: number;
   mode: string;
+  /** Debug/photo override (WorldDebugBridge): fixed eye and target, world metres. */
+  override: { position: [number, number, number]; target: [number, number, number] } | null;
 }
-export const cameraRuntime: CameraRuntime = { yaw: 0, pitch: DEFAULT_PITCH, mode: "third" };
+export const cameraRuntime: CameraRuntime = { yaw: 0, pitch: DEFAULT_PITCH, mode: "third", override: null };
 
 /**
  * Camera system: third-person orbit (zoom, shoulder offset), first-person,
@@ -213,6 +215,11 @@ export function CameraController({
     }
     camera.position.set(pos.x, pos.y, pos.z);
     camera.lookAt(lookAt.current);
+    const o = cameraRuntime.override;
+    if (o) {
+      camera.position.set(...o.position);
+      camera.lookAt(o.target[0], o.target[1], o.target[2]);
+    }
 
     // --- Field of view.
     const baseFov = settings.fieldOfView;
