@@ -8,7 +8,9 @@ build, in Chrome on an Intel UHD 620 at 1600×900.
 | `screenshots/baseline/` | `main@54d2925` | HIGH (auto) |
 | `screenshots/baseline-low/` | `main@54d2925` | LOW |
 | `screenshots/upgraded/` | this branch | auto → LOW on this GPU |
-| `screenshots/upgraded-medium/` | this branch | MEDIUM (forced) |
+| `screenshots/upgraded-medium/` | this branch, first hand-off | MEDIUM (forced) |
+| `screenshots/v3/`, `v3-medium/` | this branch, final build | auto (LOW) and MEDIUM |
+| `screenshots/v3-techniques/` | this branch, `tools/world-shot.mjs` | HIGH unless noted; each `shots-*.json` records the quality, FPS and environment of each image |
 
 The upgraded screenshots of the spawn and driving views were captured
 after the facade, exposure and draw-order fixes. Morning, sunset, night
@@ -27,21 +29,56 @@ and rain images come from the same runs.
 | Pause menu | none (did not exist) | `upgraded/12-pause-menu.jpg` | Rebindable controls list with Camera, Graphics and World tabs. |
 | Map | none (did not exist) | `upgraded/13-map-waypoint.jpg` | North-up district map with beach and sea, player arrow, waypoint ring. |
 
+## Techniques: on/off pairs (`v3-techniques/`, HIGH)
+
+Each pair is the same camera with one Settings toggle changed. These shots
+run at 2–6 FPS on this GPU, so they show the look only; frame cost is in
+PERFORMANCE_REPORT §3.
+
+| Pair | What is visible |
+|---|---|
+| `godrays-off` / `godrays-on` (17:48) | Sun-side haze and mild light shafts toward the low sun. The effect is moderate, not dramatic. |
+| `ocean-refl-off` / `ocean-refl-on` | The planar mirror adds the sky and shore reflections to the water. A first version washed the water white, because the oblique clip removed the sky dome; that was fixed before these images (sky pass first, Fresnel capped at 0.75). |
+| `clouds-dome` / `clouds-marched` | The 2.5D dome against the ray-marched cumulus slab. The marched clouds have volume and lit tops, but the shapes are soft. |
+| `shadows-pcf` / `shadows-pcss` | Contact-hardening penumbrae. Subtle at this distance. |
+| `shore-particles-off` / `on` | A mist and spray band along the waterline. |
+| `ao-off` / `ao-on` | Contact darkening at kerbs and wall bases (N8AO). |
+| `dof-off` / `dof-on` | Background blur with the player in focus. |
+| `mb-off` / `mb-on` | Camera-motion blur during a scripted pan at 14 m/s. |
+| `bevel-off` / `bevel-on` | Lighter corners and roofline edges on the facades. Subtle. |
+| `flow-off` / `flow-on` | The surf-zone normals change, but the water is animated, so a still pair does not isolate the flow map. It counts as not verified. |
+| `rain-puddles` | Wet, reflective roads after rain on HIGH. |
+
+## Other new views
+
+| Images | What they show |
+|---|---|
+| `assets-car-hero-34`, `assets-car-hero-side`, `assets-car-street-pair` (MEDIUM) | The CC-BY CarConcept with its badges removed: clearcoat paint, separate wheel and tyre meshes, interior. It replaces the toy-like Kenney car for the player and two parked cars. The taxi, SUV, police car, van, trucks and motorcycle are still Kenney models. |
+| `assets-person-close`, `assets-person-walkers` | Renderpeople people on the shared skeleton, blending idle → walk mocap. |
+| `interior-home-interior`, `interior-cafe-interior`, `interior-studio-interior`, `interior-home-exterior` (MEDIUM) | Streamed, furnished interiors with Poly Haven CC0 furniture: sofa, armchairs, shelves, TV, dining table, bar stools, coffee cart, desks. **Limits:** flat untextured walls and floors, no ceilings, and white walls look hazy at midday. |
+| `traffic-*` | Lane traffic at junctions and on the main road. |
+| `ibl-noon-clear`, `ibl-noon-again`, `ibl-late-clear` | Noon lighting after the sky IBL was normalised. Before the fix, noon was veiled and about 2.3× too bright in the environment light. |
+| `foam-before-*` / `foam-after-*` (MEDIUM) | Surf foam before and after the lace mask. Before, the foam was a smooth white band that read as fog lying on the water; after, it is broken into a lacy pattern with solid cores. The "after" images also show the HUD fix: the location card no longer overlaps the four-line hint box. |
+
 ## Honest assessment
 
-- **Better than the baseline:** physically based surfaces with real scans,
-  time of day, weather, lighting consistency (IBL from the live sky),
-  draw-call efficiency, and correct controls.
+- **Better than the first hand-off:**
+  - a realistic licensed car
+  - mocap people that blend between clips
+  - furnished interiors you can walk into
+  - lane traffic
+  - planar water reflection, volumetric-light approximation, PCSS and
+    ray-marched clouds on HIGH and above
+  - correct noon exposure
+  - lacy surf foam
 - **Still clearly not photoreal:**
-  - The Kenney vehicles remain toy-like (pastel atlas colours under a clear
-    coat).
-  - Facades are flat boxes with painted-on depth: no window recesses,
-    balconies or parallax mapping.
-  - The leaf-card canopy looks dense but stylised.
-  - The concrete scan used for facades reads as terrazzo up close.
-  - There is no real reflection of the street in glass, only the sky IBL.
-- The ocean is implemented, but no screenshot shows it, because none of
-  the capture viewpoints faces the coast. Its look is therefore **not
-  visually verified**.
+  - Most vehicle types are still Kenney low-poly models.
+  - Facades are boxes with painted-on depth. The bevel is a shading
+    effect, and there are no window recesses or balconies.
+  - The interiors are bare rooms: untextured, no ceilings.
+  - The leaf-card canopy is stylised.
+  - Glass and puddles reflect only the sky IBL.
+  - The ocean is Gerstner, not FFT.
+- HIGH and ULTRA were only seen at 2–6 FPS on integrated graphics.
 - No claim of parity with commercial open-world games is made or
   supported by these images.

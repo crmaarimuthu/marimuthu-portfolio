@@ -1,0 +1,49 @@
+{
+  "when": "2026-12-31T09:41:25.281Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "MEDIUM",
+  "readyMs": 12653,
+  "errors": [],
+  "results": [
+    {
+      "name": "traffic-west-junction",
+      "file": "traffic-west-junction.jpg",
+      "fps": 16.2,
+      "p95ms": 100.1,
+      "calls": 1,
+      "triangles": 1,
+      "programs": 49,
+      "textures": 95
+    },
+    {
+      "name": "traffic-main-road",
+      "file": "traffic-main-road.jpg",
+      "fps": 17.1,
+      "p95ms": 83.4,
+      "calls": 1,
+      "triangles": 1,
+      "programs": 49,
+      "textures": 109
+    },
+    {
+      "name": "traffic-crossing",
+      "file": "traffic-crossing.jpg",
+      "fps": 13.7,
+      "p95ms": 267,
+      "calls": 1,
+      "triangles": 1,
+      "programs": 49,
+      "textures": 109
+    },
+    {
+      "name": "traffic-east-avenue",
+      "file": "traffic-east-avenue.jpg",
+      "fps": 18.5,
+      "p95ms": 66.8,
+      "calls": 1,
+      "triangles": 1,
+      "programs": 49,
+      "textures": 109
+    }
+  ]
+}

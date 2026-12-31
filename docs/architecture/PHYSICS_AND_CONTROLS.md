@@ -73,6 +73,13 @@ internal steps:
 - Yaw inertia, aerodynamic drag and rolling resistance.
 - Engine torque curve, automatic gearbox, rev limiter and reverse.
 - Handbrake: rear lock with reduced rear grip.
+- Traction control:
+  - Engine force on a driven axle is capped so that axle's cornering
+    demand keeps priority, as a production TCS/ESC does.
+  - Without it, full throttle in first gear used the whole friction
+    circle: the RWD concept car spun at about 1.5 rad/s, and an FWD sedan
+    did not steer at all. The browser check caught this.
+  - The handbrake is exempt, so drifts still work.
 - Speed-sensitive, rate-limited steering.
 - Below ~4 m/s it blends into a kinematic bicycle model.
 
@@ -108,13 +115,19 @@ There is no free orbit or photo-mode camera.
 
 - **Unit tests**:
   - `playerMovement` (30)
-  - `vehiclePhysics` (24)
+  - `vehiclePhysics` (28). These include traction-control regressions
+    that replay the browser input (W, then W+D, then W+A) for the RWD,
+    FWD and truck specs.
   - `InputManager` (17)
   - `keyBindings` (10). Writing these exposed a bug: rebinding a key could leave another action with no key at all. Now fixed, the stolen action swaps to the rebound action's old key.
 - **Browser** (`npm run test:world`):
   - W/A/S/D move the player camera-relative with alignment 1.000
-  - steering right and left is checked by sign
-  - the handbrake stops the car
+  - steering right and left is checked by sign. The car is first placed
+    on open ground (`placeDrivenVehicle`), and each steer is held until the
+    heading moves, so the check measures direction, not frame rate, and a
+    parked car cannot get in the way.
+  - the handbrake stops the car: Space is held until the speed drops below
+    0.5 m/s, for at most 6 s
   - holding W while paused moves the player 0 m
 
 Results are in `docs/testing/TEST_REPORT.md`.

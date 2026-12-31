@@ -1,14 +1,14 @@
 # TODO
 
-## Open-world v2 next steps (priority order, see docs/implementation/IMPLEMENTATION_PLAN.md)
+## Open-world v2 next steps (after the second pass)
 
-1. Cut the mount compile stall (target: playable in under 6 s on UHD 620).
-2. Replace the Kenney vehicles with realistic CC0 models.
-3. Traffic car-following (IDM) and yielding to the player (docs/architecture/NPC_AND_TRAFFIC_AI.md §2).
-4. Audio with mute.
-5. KTX2 textures and meshopt GLBs.
-6. Streaming.
-7. Measure HIGH and ULTRA on a discrete GPU.
+1. Licensed realistic models for the taxi, SUV, police car, van, trucks and motorcycle (still Kenney).
+2. Run, jump and crouch mocap clips (run and sprint currently time-scale the walk).
+3. Textured interior shells with ceilings.
+4. GPU-timer per-technique costs on a desktop GPU (laptop noise is about ±40 ms).
+5. KTX2, once a Basis encoder can be added.
+6. Chunked streaming of the outer districts; a traffic despawn ring.
+7. Not implemented: FFT ocean, CSM, SSR, probes, GTAO, auto exposure, MSAA/TAA.
 
 ## Unstarted milestones (see docs/ROADMAP.md)
 

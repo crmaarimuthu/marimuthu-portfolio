@@ -5,19 +5,14 @@ Node 24, Chrome, Intel UHD 620. Branch `feature/aaa-open-world-portfolio-v2`.
 
 ## 1. Quality gate
 
+Final run, on the PR head, after the last code change:
+
 | Command | Result |
 |---|---|
 | `npm run lint` | pass (0 errors, 0 warnings) |
 | `npm run typecheck` | pass |
-| `npm run test` (Vitest) | **392 / 392 pass, 47 files** (baseline: 318 / 318) |
-| `npm run build` | pass, `/` and `/city` static |
-
-Each intermediate commit (`3f1156f` controls/physics, `d9f160d` world) was
-also typechecked on its own in a temporary worktree. The controls/physics
-commit additionally ran 103 player/vehicle/engine tests there.
-
-The final gate (all four commands above) was re-run on the hand-off commit
-after the last code change.
+| `npm run test` (Vitest) | **440 / 440 pass, 56 files**. The first hand-off had 392 / 47; the baseline had 318. |
+| `npm run build` | pass; `/` and `/city` static |
 
 ## 2. Unit tests added or rewritten
 
@@ -34,71 +29,147 @@ after the last code change.
 | `src/state/useGameStore.test.ts` | 4 (new) | V camera cycle on foot and in a vehicle, pause and map mutually exclusive, waypoint set and clear. |
 | `src/engine/core/fixedStep.test.ts` | 5 (new) | Same step count at 30/60/144 FPS, fixed `h`, catch-up capped at 8 steps, bad `dt` ignored, shortest-arc angle lerp. |
 
+Added since the first hand-off:
+
+| Suite | Tests | Covers |
+|---|---|---|
+| `src/vehicles/vehiclePhysics.test.ts` | 28 (+4) | Traction control: W, then W+D, then W+A for the RWD sports car, the FWD sedan and the truck. Each must turn right, not spin, and turn back left. The handbrake must still break the rear loose. |
+| `src/world/city/trafficAI.test.ts` | 10 | Lanes on asphalt, the right-hand rule, no U-turns, turn classes, conflicts, IDM free-road and braking, 12 cars for 5 minutes with no overlap or gridlock, yielding to a pedestrian, waiting at red. |
+| `src/world/city/pedestrianAI.test.ts` | 5 | Sidewalk and zebra placement, a connected graph, 16 walkers for 4 minutes with no interpenetration, kerb wait for a car, stepping aside for the player. |
+| `src/engine/audio/audioMix.test.ts` | 6 | The engine is silent on foot and follows rpm and throttle when driving. Tyres squeal only with slip at speed. Rain, wind and city sound are muffled indoors, and the city is quieter at night. Passing traffic is louder close and fast. Footsteps follow walking speed. Master gain honours mute and ducks while paused. |
+| `src/engine/performance/qualityGovernor.test.ts` | 7 | Step down and step up with hysteresis, the ceiling, no re-entry into a failed tier, the settle time, holding while compiling. |
+| `src/engine/streaming/streaming.test.ts` | 3 | Loads inside the load radius and unloads only past the unload radius. No thrashing on the boundary. Regions without hysteresis are rejected. |
+| `src/engine/rendering/pcss.test.ts` | 2 | Finds three r185's hardware-compare PCF function and patches it once. Encodes the penumbra scale above the PCF radius range. |
+| `src/world/effects/particlePool.test.ts` | 3 | Counts live particles by birth time and life. Wraps as a ring and never exceeds capacity. Uploads only the written slots. |
+| `src/world/environment/solar.test.ts` | 3 | `skyIrradianceScale` leaves mid-afternoon and lower suns unchanged, dims the noon sky IBL by the Preetham sun-radiance ratio, and is monotonic above the reference elevation. |
+| `src/characters/avatar/clipRetarget.test.ts` | 4 | Finds the rig prefix from the root bone, renames rotation tracks onto the target rig, scales the hip height and drops root motion, and makes in-place clips. |
+| `src/dialogue/DialogueSystem.test.ts` | 14 (+1) | The `TODO_USER_INPUT` sentinel is never shown in dialogue. |
+
 **Still not unit-tested** (code exists): input suspension, `selectEmitters`
 (LightPool), `nextRenderScale`, `cameraRig.ts`, `rollWeather`, and the
 listener wiring in `useKeyboardInput.ts`.
 
 ## 3. Browser regression checks (real production build in Chrome)
 
-Run: `npx next start -p 3100`, then `npm run test:world`, which runs
-`world-capture.mjs` and then `world-assert.mjs`. Headed Chrome, auto
-quality (LOW on this GPU).
+Run `npx next start -p 3100`, then `npm run test:world`.
+`world-capture.mjs` drives the real page and `world-assert.mjs` checks the
+results. Both runs below used the final production build, in headed Chrome
+on the UHD 620.
 
-Final run, on the hand-off build:
+### Auto quality (LOW on this GPU), `screenshots/v3/`
 
 ```
-PASS  KeyW moves player camera-relative  (moved 0.97 m, alignment 1.000)
-PASS  KeyS moves player camera-relative  (moved 1.26 m, alignment 1.000)
-PASS  KeyD moves player camera-relative  (moved 0.72 m, alignment 1.000)
-PASS  KeyA moves player camera-relative  (moved 1.39 m, alignment 1.000)
+PASS  KeyW moves player camera-relative  (moved 2.67 m, alignment 1.000)
+PASS  KeyS moves player camera-relative  (moved 2.67 m, alignment 1.000)
+PASS  KeyD moves player camera-relative  (moved 2.71 m, alignment 1.000)
+PASS  KeyA moves player camera-relative  (moved 2.57 m, alignment 1.000)
 PASS  vehicle entered  (my-car)
-PASS  steer right turns right  (Δheading -1.292 rad)
-PASS  steer left turns left  (Δheading 0.572 rad)
-PASS  handbrake stops the car  (speed 0.00 m/s)
+PASS  steer right turns right  (Δheading -0.358 rad)
+PASS  steer left turns left  (Δheading 0.325 rad)
+PASS  handbrake stops the car  (speed 0.36 m/s after 2924 ms)
 PASS  Esc pauses  ({"paused":true,"menu":true})
 PASS  no movement while paused  (0.000 m)
 PASS  Esc resumes  (false)
 PASS  M opens map and click sets waypoint  ({"x":68.09,"z":34.27,"label":"Waypoint"})
 PASS  M closes map  (true)
+PASS  audio starts after a user gesture  (state running, master 0.7)
+PASS  traffic is moving  (3 cars, mean 1.90 m/s)
+PASS  interior streams in near the house  (active [interior:riverside-home] loads 1)
+PASS  interior streams out when leaving  (active [])
+PASS  realistic licensed car models in the scene  (5 LOD cars)
+PASS  PCSS shadow patch installed  (true)
 PASS  no console errors  ()
-PASS  shaders compiled before play  (warm-up 6074 ms)
+PASS  shaders compiled before play  (warm-up 6554 ms)
+SKIP  GPU particles alive (MEDIUM+)  (quality LOW has no particle budget)
 
-15/15 checks passed for "upgraded" (auto, ANGLE (Intel, Intel(R) UHD Graphics 620 …, D3D11)).
+21/21 checks passed, 1 skipped for "v3" (auto, ANGLE (Intel, Intel(R) UHD Graphics 620 …, D3D11)).
 ```
 
-In this run the player moved 0.7–1.4 m per held key, against 2.6 m in the
-previous run. The warm-up took 6.1 s (previously 5.4 s) and ready came
-at 18.2 s (previously 12.9 s). In other words, frames were stalling while
-the keys were held. That fits the laptop's thermal variance described in
-PERFORMANCE_REPORT §4. The direction checks still have plenty of margin:
-the threshold is 0.5 m and the alignment was 1.000 for every key.
+### Forced MEDIUM, `screenshots/v3-medium/`
 
-Frame metrics from the same run: idle 43.5 FPS, 259 draw calls, 146k
-triangles. Driving 48.9 FPS, 92 draw calls, 99k triangles, at render
-scale 0.76.
+The MEDIUM run was taken one build earlier. The only change since then
+is the LOW-only car LOD, which does not affect MEDIUM.
 
-A forced-MEDIUM capture (`upgraded-medium`) also showed correct W/A/S/D
-directions: D gave dx = −2.70 at yaw 0, A gave +2.72, W gave dz = +2.80,
-S gave −2.60. That run predates the HUD scenario.
+```
+PASS  KeyW moves player camera-relative  (moved 2.53 m, alignment 1.000)
+PASS  KeyS moves player camera-relative  (moved 1.38 m, alignment 1.000)
+PASS  KeyD moves player camera-relative  (moved 2.00 m, alignment 1.000)
+PASS  KeyA moves player camera-relative  (moved 2.06 m, alignment 1.000)
+PASS  vehicle entered  (my-car)
+PASS  steer right turns right  (Δheading -0.331 rad)
+PASS  steer left turns left  (Δheading 0.416 rad)
+PASS  handbrake stops the car  (speed 0.00 m/s after 2914 ms)
+PASS  Esc pauses  ({"paused":true,"menu":true})
+PASS  no movement while paused  (0.000 m)
+PASS  Esc resumes  (false)
+PASS  M opens map and click sets waypoint  ({"x":68.09,"z":34.27,"label":"Waypoint"})
+PASS  M closes map  (true)
+PASS  audio starts after a user gesture  (state running, master 0.7)
+PASS  traffic is moving  (6 cars, mean 4.83 m/s)
+PASS  interior streams in near the house  (active [interior:riverside-home] loads 1)
+PASS  interior streams out when leaving  (active [])
+PASS  realistic licensed car models in the scene  (6 LOD cars)
+PASS  PCSS shadow patch installed  (true)
+PASS  GPU particles alive (MEDIUM+)  ({"emitted":1843,"alive":89})
+PASS  no console errors  ()
+PASS  shaders compiled before play  (warm-up 14387 ms)
 
-The same assertions against the **baseline** capture fail 0/8. The
-baseline build has no debug hook, so movement cannot be checked
-numerically, and it logs the 404 texture error. The baseline direction bug
-is documented visually in `baseline/02-hold-D.jpg`.
+22/22 checks passed for "v3-medium" (MEDIUM, ANGLE (Intel, Intel(R) UHD Graphics 620 …, D3D11)).
+```
 
-**Limits of the browser checks**
+### What the scenarios do
 
-- The vehicle is entered through the debug hook (`enterNearestVehicle`),
-  not by walking up and pressing E.
+- **Movement**: hold each key and compare the movement with the camera
+  basis.
+- **Driving**:
+  - enter `my-car` through the debug hook
+  - move it to open ground at (−20, −80) with `placeDrivenVehicle`
+  - wait for streaming compiles to finish
+  - hold W, then hold D until the heading moves by more than 0.3 rad
+    (at most 3 s), then do the same with A
+  - hold Space until the car is below 0.5 m/s (at most 6 s)
+- **HUD**: Esc and M, with polling for the expected state (at most 3 s
+  each), not fixed delays.
+- **Systems**:
+  - exit the car with E
+  - read the audio context state and the traffic speeds
+  - count the realistic `THREE.LOD` cars
+  - teleport next to the riverside home and wait for
+    `interior:riverside-home` to stream in
+  - teleport away and check that it unloads
+  - read the rendering stats: PCSS installed, and on MEDIUM and above,
+    live particles
+
+### Bugs the browser checks found in this pass
+
+1. **"Steer left turns left" failed.** At full throttle the RWD concept
+   car spun (tyre slip 1.0, 1.47 rad in 0.9 s). The cause was the drive
+   force using the whole friction circle. Fixed with traction control,
+   plus unit regressions.
+2. **The same check, later, measured a crash.** The car hit a parked van,
+   and on slow frames the wall-clock key holds gave too little simulated
+   time. The test now runs on open ground and holds each steer until the
+   heading moves.
+3. **"M closes map" was intermittent on LOW.** It read the state 400 ms
+   after the key press, but LOW frames can take about 500 ms. The check
+   now polls.
+4. **"GPU particles alive" passed on LOW without any particles.** LOW has
+   no particle budget, so the check is now reported as SKIP there and runs
+   on MEDIUM.
+
+### Limits of the browser checks
+
+- The vehicle is entered through `enterNearestVehicle`, not by walking up
+  and pressing E. Exit uses the real E key.
 - Mouse look and pointer lock are not exercised; automation cannot hold a
   pointer lock.
-- No gamepad, touch or mobile-viewport runs.
-- Crouch, jump, sprint, the V camera cycle and key rebinding run only in
-  unit tests or not at all in the browser.
-- The existing Linux CI smoke (`tools/city-browser-smoke.mjs`, SwiftShader)
-  was **not** run locally (it needs Linux). It should still pass, because
-  the fast-travel menu and loading screen it uses are unchanged, but this
-  is unverified until CI runs.
+- There were no gamepad, touch or mobile-viewport runs.
+- HIGH and ULTRA are covered only by the scripted screenshots in
+  `screenshots/v3-techniques/` (VISUAL_COMPARISON), not by the assertion
+  suite. At 2–6 FPS the timing-based checks would mostly measure the
+  frame rate.
+- The Linux CI smoke (`tools/city-browser-smoke.mjs`, SwiftShader) was
+  not run.
 
 ## 4. Long-duration
 

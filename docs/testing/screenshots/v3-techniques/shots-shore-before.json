@@ -1,0 +1,102 @@
+{
+  "when": "2026-12-31T12:59:37.624Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "MEDIUM",
+  "readyMs": 18031,
+  "errors": [],
+  "results": [
+    {
+      "name": "shore-wide",
+      "file": "shore-wide.jpg",
+      "fps": 17.9,
+      "p95ms": 100,
+      "programs": 50,
+      "textures": 108,
+      "env": {
+        "hours": 16.15,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 211,
+            "alive": 86
+          }
+        }
+      }
+    },
+    {
+      "name": "shore-close",
+      "file": "shore-close.jpg",
+      "fps": 12,
+      "p95ms": 100,
+      "programs": 50,
+      "textures": 108,
+      "env": {
+        "hours": 16.3,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 444,
+            "alive": 85
+          }
+        }
+      }
+    },
+    {
+      "name": "shore-low-sun",
+      "file": "shore-low-sun.jpg",
+      "fps": 11.8,
+      "p95ms": 417.1,
+      "programs": 50,
+      "textures": 108,
+      "env": {
+        "hours": 18.32,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.831,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 662,
+            "alive": 86
+          }
+        }
+      }
+    }
+  ]
+}

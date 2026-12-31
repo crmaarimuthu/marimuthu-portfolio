@@ -34,17 +34,24 @@ reference.
   (`vehiclePhysics.test.ts`, `cityLayout.test.ts`, `pathLoop.test.ts`) not
   reflected in that count. Run `npm run test` for the real number.
 
-## Open issues (2026-12-31, open-world v2)
+## Open issues (2026-12-31, open-world v2, after the second pass)
 
-- **Mount compile stall**: the world mounts with about 8–9 s of
-  GPU-process shader compilation (ANGLE → HLSL). The main thread blocks in
-  synchronous GL calls. See `docs/testing/PERFORMANCE_REPORT.md` §2.
-- **Thermal throttling** on the test laptop: MEDIUM frame time grows from
-  52 to 120 ms within 3 minutes. This makes per-technique cost numbers
-  unreliable there.
-- **Toy-like vehicles**: still Kenney low-poly models.
-- **Weak test coverage in places**: the ocean is never captured (no
-  viewpoint faces the sea); HIGH and ULTRA are unmeasured (no discrete
-  GPU); `tools/city-browser-smoke.mjs` was not run in CI.
-- **Audio settings with no audio**: `muted` and `masterVolume` exist in
-  settings, but the app has no audio.
+- **Time to playable** is 12–25 s on the UHD 620 (GPU shader compile).
+  The main-thread freezes were cut to 1.7–2.0 s.
+- **Thermal throttling** on the test laptop makes per-technique costs
+  noisy (see PERFORMANCE_REPORT §3).
+- **Most vehicle types are still Kenney low-poly models.**
+- **Interiors** are bare rooms: untextured, no ceilings, hazy white walls
+  at midday.
+- **Water flow map** has no visual verification (animated water).
+- **Not run:** `tools/city-browser-smoke.mjs` in CI, and HIGH/ULTRA on
+  suitable hardware.
+
+Fixed in this pass:
+
+- RWD spin and FWD loss of steering under full throttle (traction control).
+- Every lit shader compiled twice (`shadows="percentage"`).
+- Noon IBL washout (`skyIrradianceScale`).
+- HUD hint box overlapping the location card.
+- `TODO_USER_INPUT` shown on the office sign and in dialogue.
+- Flaky browser checks for steering, the map and the handbrake.

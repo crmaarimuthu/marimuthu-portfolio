@@ -1,17 +1,25 @@
 # Status
 
-_Last synced: 2026-12-31, branch `feature/aaa-open-world-portfolio-v2` (not pushed; based on `main@54d2925`)._
+_Last synced: 2026-12-31, branch `feature/aaa-open-world-portfolio-v2`
+(pushed, PR open against `main`, not merged; based on `main@54d2925`)._
 
-## Quality gate (2026-12-31, hand-off commit)
+## Quality gate (2026-12-31, PR head)
 
 - `npm run lint`, `npm run typecheck`, `npm run build`: **passing**.
-- `npm run test`: **392/392 tests passing, 47 files**.
-- `npm run test:world` (needs `npx next start -p 3100` first; real Chrome,
-  UHD 620): **15/15 checks pass**. These cover WASD camera-relative
-  movement, steering signs, handbrake, pause, map and waypoint, no console
-  errors, and shaders ready.
-- Evidence: `docs/testing/{TEST_REPORT,PERFORMANCE_REPORT,VISUAL_COMPARISON}.md`.
-  Per-requirement status: `docs/implementation/IMPLEMENTATION_STATUS.md`.
+- `npm run test`: **440/440 tests passing, 56 files**.
+- `npm run test:world` (start `npx next start -p 3100` first; real Chrome
+  on the UHD 620):
+  - auto → LOW: **21/21 pass, 1 skipped** (particles; LOW has no budget)
+  - `QUALITY=MEDIUM`: **22/22 pass**
+  - Coverage: movement, steering, handbrake, pause, map, audio, traffic,
+    interior streaming in and out, the realistic car, PCSS, particles,
+    console errors and shader warm-up.
+- Graphics: the 38-technique matrix is in
+  `docs/architecture/RENDERING_PIPELINE.md` (31 V, 5 P, 1 I, 1 N).
+- Evidence: `docs/testing/{TEST_REPORT,PERFORMANCE_REPORT,VISUAL_COMPARISON}.md`
+  and `docs/testing/screenshots/v3*/`. Per-requirement status:
+  `docs/implementation/IMPLEMENTATION_STATUS.md`. Summary:
+  `docs/FINAL_DELIVERY_REPORT.md`.
 
 ## Older status (before this branch, kept for history)
 

@@ -1,0 +1,145 @@
+{
+  "when": "2026-12-31T13:04:00.676Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "MEDIUM",
+  "readyMs": 28069,
+  "errors": [],
+  "results": [
+    {
+      "name": "home-interior",
+      "file": "home-interior.jpg",
+      "fps": 10.2,
+      "p95ms": 317,
+      "programs": 54,
+      "textures": 143,
+      "env": {
+        "hours": 13.2,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:riverside-home"
+          ],
+          "loads": 1,
+          "unloads": 0,
+          "lastCompileMs": 3173,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 374,
+            "alive": 81
+          }
+        }
+      }
+    },
+    {
+      "name": "cafe-interior",
+      "file": "cafe-interior.jpg",
+      "fps": 10.3,
+      "p95ms": 199.8,
+      "programs": 57,
+      "textures": 178,
+      "env": {
+        "hours": 13.19,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:riverside-home",
+            "interior:corner-cafe",
+            "interior:makers-studio"
+          ],
+          "loads": 3,
+          "unloads": 0,
+          "lastCompileMs": 2010,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 735,
+            "alive": 90
+          }
+        }
+      }
+    },
+    {
+      "name": "studio-interior",
+      "file": "studio-interior.jpg",
+      "fps": 11,
+      "p95ms": 416.8,
+      "programs": 57,
+      "textures": 196,
+      "env": {
+        "hours": 13.17,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:corner-cafe",
+            "interior:makers-studio"
+          ],
+          "loads": 3,
+          "unloads": 1,
+          "lastCompileMs": 2010,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 1058,
+            "alive": 84
+          }
+        }
+      }
+    },
+    {
+      "name": "home-exterior",
+      "file": "home-exterior.jpg",
+      "fps": 11.2,
+      "p95ms": 316.9,
+      "programs": 58,
+      "textures": 196,
+      "env": {
+        "hours": 13.12,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:corner-cafe",
+            "interior:riverside-home"
+          ],
+          "loads": 4,
+          "unloads": 2,
+          "lastCompileMs": 7,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 1306,
+            "alive": 87
+          }
+        }
+      }
+    }
+  ]
+}

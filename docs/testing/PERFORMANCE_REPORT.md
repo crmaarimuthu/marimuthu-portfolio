@@ -23,6 +23,33 @@ suitable hardware.**
 | FPS (headed, vsync on) | 6.3 | 10 | 39 on foot, 45 driving; in-app 57 at 68% render scale | 7–15 at 65% render scale |
 | Console errors | 2 (404 texture) | 2 | 0 | 0 |
 
+### Current build (v3, final capture of this pass)
+
+| | First hand-off LOW (`upgraded`) | **Now LOW (auto, `v3`)** | Now MEDIUM (forced, `v3-medium`) |
+|---|---|---|---|
+| FPS on foot / driving | 43.5 / 48.9 | 35.3 / 34.6 | 12.4 / 10.7 |
+| In-app FPS at the end (render scale) | 57.7 (0.76) | 38.2 (0.72) | 9.7 (0.65) |
+| Draw calls on foot / driving | 259 / 92 | 223 / 66 | 502 / 182 |
+| Triangles on foot / driving | 146k / 99k | 215k / 212k | 1.16M / 1.10M |
+| Shader programs | 44 | 35 | 50 |
+| Ready (load + warm-up) | 18.2 s | 12.7 s | 24.5 s |
+
+LOW lost about a fifth of its frame rate against the first hand-off. The
+cause is content added since then:
+
+- realistic cars
+- 3 IDM traffic cars and pedestrians with mocap blending
+- streamed interiors
+- audio
+
+Dynamic resolution still holds LOW above its 30 FPS target.
+
+On LOW the realistic cars draw only their 28k-triangle far mesh. Before
+that change the 79k mid mesh in front of the chase camera put 263k
+triangles in the driving frame, at 32 FPS.
+
+### Baseline comparison
+
 LOW now draws more than the baseline LOW (terrain, ocean, procedural trees,
 facades) and still runs about 4× faster. The main reason is the removal of
 the ~19 always-present point lights (§3).
@@ -73,6 +100,52 @@ shaders (for example, skipping the cloud dome on LOW) or HLSL program
 caching across visits, which browsers do on their own after the first
 visit.
 
+### Startup after the warm-up rework (`fbcba50`, `63af80e`)
+
+A/B test, 4 runs each (`docs/testing/perf/startup-ab-2026-12-31.json`):
+
+| | Before | After |
+|---|---|---|
+| Longest main-thread freeze | 4.8–5.0 s | 1.7–2.0 s |
+| Total blocking time | 9.4–12.3 s | 5.0–6.0 s |
+| `texSubImage2D` time | 3.2 s | 0.3 s |
+
+What changed:
+
+- `ShaderWarmup` really pauses the first frame now. R3F rendered while
+  `internal.frames > 0` even with `frameloop="never"`.
+- Textures decode off the main thread with `ImageBitmapLoader` and upload
+  in batches of four.
+- `shadows="percentage"` stops R3F resetting the shadow-map type on every
+  Canvas re-render. That reset had made each lit program compile in a
+  second variant:
+  - MEDIUM: 78 → 50 programs
+  - HIGH: 90–102 → 63 programs
+
+Time to playable is still bound by the GPU compile: 12–16 s on LOW and
+about 21–25 s on MEDIUM on this laptop.
+
+Streamed interiors compile asynchronously when they first load: 1.7 s on
+MEDIUM and 11.7 s on HIGH. The frame keeps running throughout.
+
+### Adaptive quality
+
+`QualityGovernor` (`engine/performance/qualityGovernor.ts`, 7 unit tests)
+sits on top of dynamic resolution:
+
+- **Down**: it steps the preset down after 6 s at minimum render scale
+  with frames over 45 ms.
+- **Up**: it steps up after 20 s under 0.6× the frame budget at native
+  resolution.
+- **Limits**:
+  - never more than one tier above the detected tier
+  - never back into a tier it had to leave
+  - an 8 s settle after each change
+  - a hold while anything is compiling
+
+The menu's "AUTO · <level>" choice hands control back to it after a
+manual pick. No browser run lasted long enough to show a governor step.
+
 ## 3. GPU cost findings
 
 - **Point lights:** replaced by `LightPool`. A fixed set of 0 (LOW), 2, 4 or
@@ -89,13 +162,51 @@ visit.
   and rooftop units. Road markings, street-lamp parts and trees (per
   species and LOD) are each one instanced draw. Roads and sidewalks are
   merged meshes.
-- **Per-technique costs could not be measured reliably on this laptop.**
-  Even with interleaved on/off/on windows and vsync off, consecutive 2.5 s
-  windows of the same configuration varied between about 49 and 209 ms.
-  `docs/testing/perf/cost-MEDIUM.json` keeps the raw numbers but **they
-  should not be quoted as costs**. Run `QUALITY=HIGH HEADED=1 node
-  tools/world-cost.mjs` on a desktop GPU to get usable per-technique
-  figures.
+- **Per-technique costs, measured** with `world-cost.mjs`: interleaved
+  on/off/on rounds, vsync off, dynamic resolution off, 1600×900, at the
+  spawn view. Each figure is the median of three rounds; a positive number
+  means the technique is slower with it on. Raw data:
+  `docs/testing/perf/cost-MEDIUM.json` and `cost-HIGH.json`.
+
+  | Technique | MEDIUM (all on ≈ 46–90 ms) | HIGH (all on ≈ 186–204 ms) |
+  |---|---|---|
+  | Shadow-map updates | +43 | +76 |
+  | Ambient occlusion (N8AO) | off on MEDIUM (+0.7 = noise) | +96 |
+  | Volumetric light | HIGH only (−14 = noise) | +51 |
+  | Planar water reflection | HIGH only (+2) | +41 |
+  | PCSS | HIGH only (+4) | +38 |
+  | Facades (layer off) | −16 (noise) | +59 |
+  | Vegetation (layer off) | +23 | +57 |
+  | Ray-marched clouds | HIGH only (+7) | −37 (see below) |
+  | Cloud dome (2.5D) | +42 | −12 |
+  | Ocean | +21 | +11 |
+  | Bloom | +1 | +11 |
+  | Edge bevel | +5 | +9 |
+  | Surf flow map | +8 | −14 |
+  | GPU particles | +6 | −8 |
+
+  **How to read this.** The noise floor is large:
+
+  - On MEDIUM, techniques that are disabled on MEDIUM (volumetric light,
+    PCSS, ray-marched clouds) still "cost" between −14 and +8 ms.
+  - On HIGH, the largest negative reading is −37 ms.
+  - The MEDIUM all-on frame drifted from 46 to 90 ms during the run
+    (thermal, §4).
+
+  So only differences well above about 40 ms on HIGH are meaningful:
+  AO, shadows, facades, vegetation, volumetric light, the mirror pass and
+  PCSS.
+
+  The spawn view shows little sky, so the ray-marched clouds hardly
+  register there. A sky-facing HIGH view (`clouds-marched.jpg`) went from
+  5.5 to about 1.7 FPS with them on.
+
+  For trustworthy per-technique costs, run
+  `QUALITY=HIGH node tools/world-cost.mjs` on a desktop GPU, ideally with
+  GPU timer queries (§6).
+- **Earlier attempt (first hand-off):** consecutive 2.5 s windows of the
+  same configuration varied between about 49 and 209 ms, and those numbers
+  were not quoted.
 
 ## 4. Sustained performance (thermal and power limits)
 
@@ -134,10 +245,10 @@ moves an auto-selected MEDIUM to LOW after the warm-up.
 
 ## 6. Not done
 
-- Chunk or zone streaming. The whole world is one scene; vegetation LOD and
-  instancing are the only distance-based systems.
-- KTX2/Basis texture compression and Draco/meshopt geometry compression.
+- Chunked streaming of the city itself. Only the interiors and props
+  stream (see WORLD_ARCHITECTURE).
+- KTX2/Basis texture compression. Meshopt and WebP are done.
 - GPU timer queries (`EXT_disjoint_timer_query_webgl2`), which would give
   per-pass GPU times without frame-rate noise.
-- Long-duration (30 min+) soak test; the longest run was 3 minutes.
+- A long-duration (30 min+) soak test. The longest run was 3 minutes.
 - Measurements on any GPU other than the UHD 620.

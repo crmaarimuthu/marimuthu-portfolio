@@ -95,9 +95,34 @@ All portfolio text comes from `src/content/portfolio/*` and
 world reuses them in the office interior, the NPC dialogue and the HUD
 panels, and nothing in the 3D layer adds content of its own.
 
+## Streaming (`engine/streaming/`)
+
+- **`RegionStreamer`** (pure, 3 unit tests). A region loads when the
+  player comes within `loadRadius` and unloads beyond `unloadRadius`. The
+  gap between the two radii stops it thrashing at the boundary.
+- **`StreamedRegion`** mounts its children only while it is active, in
+  their own Suspense boundary, so downloads never stall the rest of the
+  world. New content stays hidden until `compileAsync` has built its
+  shader programs, and `performanceRuntime.compiling` keeps the quality
+  governor from reacting to the compile.
+- **What streams**: the furniture and exterior props of the three
+  walkable properties (home, cafe, studio), with a load radius of 45 m.
+  The browser check "interior streams in near the house / out when
+  leaving" covers this.
+- **Measured compile time for the first stream-in**: 1.7 s on MEDIUM and
+  11.7 s on HIGH (UHD 620). The compile is asynchronous, so the frame
+  keeps running.
+- Vegetation also has a far cull radius on LOW and MEDIUM.
+
 ## Not present
 
-- No streaming or chunk loading: the whole world is mounted at once.
-- No interiors beyond the office building.
-- No audio. `muted` and `masterVolume` exist in settings, but nothing
-  plays sound yet.
+- **Streaming is partial**:
+  - The city blocks, terrain, ocean, roads and traffic are always
+    mounted. They are instanced and fit in memory, so nothing pages them
+    in and out.
+  - There are no chunked districts and no population ring.
+- **Interiors**: the office building plus the three walkable properties.
+  There are no other enterable buildings.
+- **Audio** is procedural Web Audio (`engine/audio/`): engine, tyres,
+  wind, rain, city ambience, traffic and footsteps, with volume and mute
+  in the pause menu.

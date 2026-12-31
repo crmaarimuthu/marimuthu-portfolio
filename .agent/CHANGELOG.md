@@ -4,6 +4,36 @@ Rolling log of notable changes made across coding-agent sessions. Not a
 replacement for `git log` — this is for the *why*/context behind changes that
 git history alone won't show. Append newest entry at the top.
 
+## 2026-12-31 (later): open-world v2, second pass
+
+This pass closed the gaps from the first hand-off. Details are in
+`docs/FINAL_DELIVERY_REPORT.md`.
+
+- **Assets**
+  - CarConcept (CC-BY): badges removed, 3 LODs. LOW draws only the far mesh.
+  - Renderpeople people share retargeted mocap clips.
+  - 22 Poly Haven props, all meshopt + WebP.
+- **AI and audio**: IDM lane traffic, a pedestrian graph with crossings,
+  procedural Web Audio.
+- **Engine**
+  - streamed interiors (`engine/streaming/`)
+  - quality governor plus AUTO
+  - shader-loading fixes
+- **Rendering**
+  - planar water mirror, volumetric-light approximation, PCSS for three
+    r185, ray-marched clouds, GPU particles
+  - edge bevel, flow map, lacy foam
+  - noon IBL normalisation
+- **Mistakes to avoid**
+  - `shadows={true}` on the R3F Canvas resets the shadow type on every
+    re-render, which compiles every lit shader twice. Use `"percentage"`.
+  - A postprocessing `Effect` method must not be called `update`.
+  - The oblique-clipped mirror camera clips the sky dome, so draw the sky
+    first on its own layer.
+  - Browser checks that hold keys for a fixed wall-clock time on a slow
+    GPU measure the frame rate, not behaviour. Poll for the expected state
+    instead, and drive on open ground (`placeDrivenVehicle`).
+
 ## 2026-12-31: open-world v2 (`feature/aaa-open-world-portfolio-v2`)
 
 The work followed the master prompt: audit, then fix, then upgrade, with
