@@ -1,5 +1,6 @@
 "use client";
 
+import { streamingRuntime } from "@/engine/streaming/StreamedRegion";
 import { useEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import { playerRuntime } from "@/player/PlayerCapsule";
@@ -56,6 +57,7 @@ export function WorldDebugBridge() {
         game: { paused: useGameStore.getState().paused, mapOpen: useGameStore.getState().mapOpen, waypoint: useGameStore.getState().waypoint },
         performance: { ...performanceRuntime, quality: useAppStore.getState().qualityLevel },
         audio: { ...audioRuntime },
+        streaming: { ...streamingRuntime, active: [...streamingRuntime.active] },
         traffic: trafficRuntime.sim ? trafficRuntime.sim.cars.map((c) => ({ id: c.id, seg: c.seg, v: +c.v.toFixed(2), waiting: +c.waiting.toFixed(1) })) : [],
       }),
       renderInfo: () => ({

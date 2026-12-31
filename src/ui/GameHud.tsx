@@ -230,7 +230,7 @@ function CreditsTab() {
     <div className="hud-credits">
       <p><strong>Concept car</strong>: &ldquo;CarConcept&rdquo; by Eric Chadwick / Darmstadt Graphics Group, from a CC0 model by Unity Fan. Khronos glTF Sample Assets, CC-BY 4.0. Logos removed, compressed.</p>
       <p><strong>People</strong>: Renderpeople free models (Nathan, Sophia), Renderpeople terms.</p>
-      <p><strong>Surface scans and props</strong>: Poly Haven, CC0.</p>
+      <p><strong>Surface scans and furniture</strong>: Poly Haven, CC0. Furniture models by Kirill Sannikov, Amin, Aron Łyczek, Gabriel Radić, James Ray Cock, Caspian Fortune, Joe Seabuhr, Dairon Sanchez, Fran Calvente, Ulan Cabanilla, Vibrant Nordic, Arrangemonk, GurJas Studios and Monsta3D.</p>
       <p><strong>Other vehicles</strong>: Kenney Car Kit (CC0), Kenney Starter Kit Racing (MIT).</p>
       <p>Sky: three.js Sky (MIT). Everything else is generated in code.</p>
     </div>

@@ -74,10 +74,17 @@ for (const shot of shots) {
   await page.waitForTimeout(shot.waitMs ?? 2500);
   const perf = await fps(shot.frames ?? 90);
   const info = await page.evaluate(() => window.__WORLD_DEBUG__.renderInfo());
+  const env = await page.evaluate(() => {
+    const st = window.__WORLD_DEBUG__.state();
+    const e = st.environment;
+    return { hours: +e.hours.toFixed(2), fog: +e.fog.toFixed(3), cloudCover: +e.cloudCover.toFixed(3), rain: +e.rain.toFixed(3), exposure: +e.exposure.toFixed(3), streaming: st.streaming };
+  });
   const file = join(outDir, `${shot.name}.jpg`);
   await page.screenshot({ path: file, type: "jpeg", quality: 82 });
-  results.push({ name: shot.name, file, ...perf, calls: info.calls, triangles: info.triangles, programs: info.programs, textures: info.textures });
-  console.log(`${shot.name}: ${perf.fps} fps, p95 ${perf.p95ms} ms, ${info.calls} calls, ${info.triangles} tris, ${info.programs} programs`);
+  // renderer.info's calls/triangles only describe the last composer pass, so
+  // they are not recorded; programs and textures are whole-renderer counts.
+  results.push({ name: shot.name, file, ...perf, programs: info.programs, textures: info.textures, env });
+  console.log(`${shot.name}: ${perf.fps} fps, p95 ${perf.p95ms} ms, ${info.programs} programs, env ${JSON.stringify({ ...env, streaming: undefined })}, streamed [${env.streaming?.active ?? ""}] compile ${env.streaming?.lastCompileMs ?? "-"} ms`);
 }
 const gpu = await page.evaluate(() => {
   const gl = document.createElement("canvas").getContext("webgl2");

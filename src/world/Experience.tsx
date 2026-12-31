@@ -1,5 +1,6 @@
 "use client";
 
+import { streamingRuntime } from "@/engine/streaming/StreamedRegion";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { PlayerCapsule } from "@/player/PlayerCapsule";
@@ -94,6 +95,7 @@ export function Experience({
   const vehicleCollisionWalls = useMemo(() => [...collisionWalls, ...WALKABLE_VEHICLE_BLOCKERS], [collisionWalls]);
   useLightEmitters(CITY_LIGHT_EMITTERS);
   useEffect(() => setMaterialAnisotropy(quality.anisotropy), [quality.anisotropy]);
+  useEffect(() => { streamingRuntime.halfFloat = quality.postProcessingAllowed; }, [quality.postProcessingAllowed]);
   const focusPoint = useRef(new THREE.Vector3());
   const setZone = useOfficeStore((s) => s.setZone);
   const workstationActive = useOfficeStore((s) => s.workstation.mode === "ACTIVE");
@@ -144,7 +146,7 @@ export function Experience({
       <LightPool size={quality.lightPoolSize} />
       <Terrain segments={lowQuality ? 128 : quality.level === "MEDIUM" ? 192 : 256} />
       <Ocean quality={quality.waterQuality} />
-      <Vegetation density={quality.vegetationDensity} nearDistance={lowQuality ? 60 : quality.level === "MEDIUM" ? 85 : 120} shadows={quality.shadows} />
+      <Vegetation density={quality.vegetationDensity} nearDistance={lowQuality ? 60 : quality.level === "MEDIUM" ? 85 : 120} farDistance={lowQuality ? 260 : quality.level === "MEDIUM" ? 380 : Infinity} shadows={quality.shadows} />
       <Rain count={rainCount} splashes={splashCount} />
       <CityEnvironment />
       <WalkableDistrict getPlayerTransform={getPlayerTransform} />

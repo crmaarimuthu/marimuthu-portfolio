@@ -1,0 +1,354 @@
+{
+  "Sofa_01": {
+    "name": "Sofa 01",
+    "source": "https://polyhaven.com/a/Sofa_01",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 4101,
+    "triangles": 4101,
+    "kb": 213,
+    "dimensionsMm": [
+      1571.4675784111023,
+      658.0145359039307,
+      796.515051391907
+    ]
+  },
+  "ArmChair_01": {
+    "name": "Arm Chair 01",
+    "source": "https://polyhaven.com/a/ArmChair_01",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 5626,
+    "triangles": 5626,
+    "kb": 430,
+    "dimensionsMm": [
+      848.4309017658234,
+      765.7602727413177,
+      1065.087635157397
+    ]
+  },
+  "modern_coffee_table_01": {
+    "name": "Modern Coffee Table 01",
+    "source": "https://polyhaven.com/a/modern_coffee_table_01",
+    "authors": [
+      "Amin"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 4504,
+    "triangles": 4504,
+    "kb": 87,
+    "dimensionsMm": [
+      1201.8300294876099,
+      600.0000834465027,
+      389.99998569488525
+    ]
+  },
+  "dining_table": {
+    "name": "Dining Table",
+    "source": "https://polyhaven.com/a/dining_table",
+    "authors": [
+      "Aron Łyczek"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 1048,
+    "triangles": 1048,
+    "kb": 365,
+    "dimensionsMm": [
+      2255.895972251892,
+      1390.2360200881958,
+      876.989221200347
+    ]
+  },
+  "Television_01": {
+    "name": "Television 01",
+    "source": "https://polyhaven.com/a/Television_01",
+    "authors": [
+      "Gabriel Radić"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 1918,
+    "triangles": 1918,
+    "kb": 91,
+    "dimensionsMm": [
+      599.9999642372131,
+      470.8106815814972,
+      456.84892892313655
+    ]
+  },
+  "Shelf_01": {
+    "name": "Shelf 01",
+    "source": "https://polyhaven.com/a/Shelf_01",
+    "authors": [
+      "Gabriel Radić"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 182,
+    "triangles": 182,
+    "kb": 79,
+    "dimensionsMm": [
+      1003.443717956543,
+      256.9795063869833,
+      2080.310344696045
+    ]
+  },
+  "potted_plant_04": {
+    "name": "Potted Plant 04",
+    "source": "https://polyhaven.com/a/potted_plant_04",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 6097,
+    "triangles": 8929,
+    "kb": 198,
+    "dimensionsMm": [
+      170.27407884597778,
+      185.9453096985817,
+      267.5964875961654
+    ]
+  },
+  "Ottoman_01": {
+    "name": "Ottoman 01",
+    "source": "https://polyhaven.com/a/Ottoman_01",
+    "authors": [
+      "Caspian Fortune"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 4240,
+    "triangles": 4240,
+    "kb": 106,
+    "dimensionsMm": [
+      884.5577836036682,
+      621.1484670639038,
+      624.3239195573551
+    ]
+  },
+  "hanging_picture_frame_01": {
+    "name": "Hanging Picture Frame 01",
+    "source": "https://polyhaven.com/a/hanging_picture_frame_01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 2586,
+    "triangles": 2586,
+    "kb": 62,
+    "dimensionsMm": [
+      593.999981880188,
+      15.749315607536118,
+      840.999960899353
+    ]
+  },
+  "CoffeeCart_01": {
+    "name": "Coffee Cart 01",
+    "source": "https://polyhaven.com/a/CoffeeCart_01",
+    "authors": [
+      "Joe Seabuhr"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 27659,
+    "triangles": 10006,
+    "kb": 522,
+    "dimensionsMm": [
+      2167.636811733246,
+      1073.2900500297546,
+      1717.6724136807024
+    ]
+  },
+  "bar_chair_round_01": {
+    "name": "Bar Chair Round 01",
+    "source": "https://polyhaven.com/a/bar_chair_round_01",
+    "authors": [
+      "Dairon Sanchez"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 14373,
+    "triangles": 14372,
+    "kb": 479,
+    "dimensionsMm": [
+      483.1501990556717,
+      485.99570989608765,
+      750.5484623070515
+    ]
+  },
+  "WoodenTable_02": {
+    "name": "Wooden Table 02",
+    "source": "https://polyhaven.com/a/WoodenTable_02",
+    "authors": [
+      "Fran Calvente"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 1514,
+    "triangles": 1514,
+    "kb": 97,
+    "dimensionsMm": [
+      300.67646503448486,
+      300.67646503448486,
+      417.6570537537643
+    ]
+  },
+  "CashRegister_01": {
+    "name": "Cash Register 01",
+    "source": "https://polyhaven.com/a/CashRegister_01",
+    "authors": [
+      "Joe Seabuhr"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 9927,
+    "triangles": 4966,
+    "kb": 191,
+    "dimensionsMm": [
+      600.4907041788101,
+      624.2051124572754,
+      621.3557496666908
+    ]
+  },
+  "ceramic_vase_01": {
+    "name": "Ceramic Vase 01",
+    "source": "https://polyhaven.com/a/ceramic_vase_01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 2548,
+    "triangles": 10296,
+    "kb": 97,
+    "dimensionsMm": [
+      204.87193763256073,
+      206.37669414281845,
+      401.379804010503
+    ]
+  },
+  "metal_office_desk": {
+    "name": "Metal Office Desk",
+    "source": "https://polyhaven.com/a/metal_office_desk",
+    "authors": [
+      "Ulan Cabanilla"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 6898,
+    "triangles": 6898,
+    "kb": 199,
+    "dimensionsMm": [
+      2000.0003576278687,
+      947.2135305404663,
+      787.5000089406967
+    ]
+  },
+  "modern_arm_chair_01": {
+    "name": "Modern Arm Chair 01",
+    "source": "https://polyhaven.com/a/modern_arm_chair_01",
+    "authors": [
+      "Vibrant Nordic"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 8916,
+    "triangles": 5348,
+    "kb": 140,
+    "dimensionsMm": [
+      820.3444182872772,
+      986.5616858005524,
+      1022.8520567470696
+    ]
+  },
+  "classic_laptop": {
+    "name": "Classic Laptop",
+    "source": "https://polyhaven.com/a/classic_laptop",
+    "authors": [
+      "Arrangemonk"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 14450,
+    "triangles": 4397,
+    "kb": 170,
+    "dimensionsMm": [
+      651.9346237182617,
+      485.9423041343689,
+      542.8108091000468
+    ]
+  },
+  "office_notepads": {
+    "name": "Office Notepads",
+    "source": "https://polyhaven.com/a/office_notepads",
+    "authors": [
+      "Ulan Cabanilla"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 666,
+    "triangles": 666,
+    "kb": 14,
+    "dimensionsMm": [
+      1102.7901768684387,
+      659.8375737667084,
+      21.99999988079071
+    ]
+  },
+  "steel_frame_shelves_01": {
+    "name": "Steel Frame Shelves 01",
+    "source": "https://polyhaven.com/a/steel_frame_shelves_01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 4348,
+    "triangles": 4348,
+    "kb": 94,
+    "dimensionsMm": [
+      1097.4148511886597,
+      502.1176338195801,
+      2140.5010361922905
+    ]
+  },
+  "metal_trash_can": {
+    "name": "Metal Trash Can",
+    "source": "https://polyhaven.com/a/metal_trash_can",
+    "authors": [
+      "GurJas Studios"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 13960,
+    "triangles": 4185,
+    "kb": 289,
+    "dimensionsMm": [
+      1846.9352722167969,
+      556.2898814678192,
+      906.1697272554738
+    ]
+  },
+  "planter_box_01": {
+    "name": "Planter Box 01",
+    "source": "https://polyhaven.com/a/planter_box_01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 8094,
+    "triangles": 4856,
+    "kb": 149,
+    "dimensionsMm": [
+      912.6113951206207,
+      413.6679768562317,
+      424.96823612600565
+    ]
+  },
+  "exterior_aircon_unit": {
+    "name": "Exterior Aircon Unit",
+    "source": "https://polyhaven.com/a/exterior_aircon_unit",
+    "authors": [
+      "Monsta3D"
+    ],
+    "licence": "CC0 1.0",
+    "sourceTriangles": 18986,
+    "triangles": 4818,
+    "kb": 409,
+    "dimensionsMm": [
+      1799.971342086792,
+      374.15920197963715,
+      927.8970956802368
+    ]
+  }
+}

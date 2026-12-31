@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeByMaterial } from "@/engine/assets/mergeModel";
 
 /**
  * Runtime preparation of the realistic concept-car GLBs
@@ -22,58 +22,6 @@ export interface CarPrototype {
 
 const WHEEL_RE = /^Wheel(Front|Rear)(L|R)$/;
 const PAINT_RE = /^Paint [12]/;
-
-/** Copies an attribute to plain float32 (meshopt-quantised data is normalised ints). */
-function toFloat(attr: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): THREE.BufferAttribute {
-  const out = new Float32Array(attr.count * attr.itemSize);
-  for (let i = 0; i < attr.count; i++) {
-    for (let c = 0; c < attr.itemSize; c++) out[i * attr.itemSize + c] = attr.getComponent(i, c);
-  }
-  return new THREE.BufferAttribute(out, attr.itemSize);
-}
-
-const KEEP = ["position", "normal", "uv", "uv1", "tangent"] as const;
-
-function bakedGeometry(mesh: THREE.Mesh, toSpace: THREE.Matrix4, keep: readonly string[]): THREE.BufferGeometry {
-  const src = mesh.geometry;
-  const g = new THREE.BufferGeometry();
-  for (const name of keep) {
-    const a = src.getAttribute(name);
-    if (a) g.setAttribute(name, toFloat(a));
-  }
-  // mergeGeometries needs every input indexed or none: index everything.
-  const count = src.getAttribute("position").count;
-  g.setIndex(src.index ? Array.from(src.index.array) : Array.from({ length: count }, (_, i) => i));
-  const m = new THREE.Matrix4().multiplyMatrices(toSpace, mesh.matrixWorld);
-  g.applyMatrix4(m);
-  return g;
-}
-
-/** Merge every mesh under `root` (filter applies) into one mesh per material, expressed in `space`'s frame. */
-function mergeByMaterial(meshes: THREE.Mesh[], space: THREE.Object3D): THREE.Mesh[] {
-  const toSpace = new THREE.Matrix4().copy(space.matrixWorld).invert();
-  const buckets = new Map<THREE.Material, THREE.Mesh[]>();
-  for (const mesh of meshes) {
-    const mat = mesh.material as THREE.Material;
-    if (!buckets.has(mat)) buckets.set(mat, []);
-    buckets.get(mat)!.push(mesh);
-  }
-  const out: THREE.Mesh[] = [];
-  for (const [mat, list] of buckets) {
-    // Attribute sets must match inside a bucket: keep only those every mesh has.
-    const keep = KEEP.filter((n) => list.every((m) => m.geometry.getAttribute(n)));
-    const geoms = list.map((m) => bakedGeometry(m, toSpace, keep));
-    const merged = geoms.length === 1 ? geoms[0] : mergeGeometries(geoms, false);
-    if (!merged) continue;
-    merged.computeBoundingSphere();
-    const mesh = new THREE.Mesh(merged, mat);
-    mesh.name = mat.name;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    out.push(mesh);
-  }
-  return out;
-}
 
 /** Shared glass: reflective tint without the extra transmission render pass. */
 let glass: THREE.MeshPhysicalMaterial | null = null;

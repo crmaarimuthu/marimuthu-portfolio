@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { StreamedRegion } from "@/engine/streaming/StreamedRegion";
+import { Prop } from "@/world/props/Prop";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { PlayerTransform } from "@/player/playerMovement";
@@ -40,38 +42,51 @@ function Piece({
   );
 }
 
+/*
+ * Interiors use Poly Haven CC0 furniture (public/models/props), streamed in
+ * when the player is within 45 m (StreamedRegion). Local frame: the door is
+ * in the -z wall, the back wall at z = +5, side walls at x = +/-5.9.
+ * Poly Haven models face +z, so pieces against the back wall turn by pi.
+ */
 function HomeFurniture() {
   return (
     <>
-      <Piece position={[-3.2, 0.42, 2.6]} size={[2.8, 0.84, 1.3]} color="#456c70" />
-      <Piece position={[-3.2, 1.03, 3.15]} size={[2.8, 1.0, 0.25]} color="#34545a" />
-      <Piece position={[-3.2, 0.36, -0.8]} size={[1.7, 0.72, 0.9]} color="#98765c" />
-      <Piece position={[-3.2, 0.73, -0.8]} size={[1.85, 0.08, 1.0]} color="#d2bd9b" />
-      <Piece position={[3.1, 0.34, 2.5]} size={[2.7, 0.68, 2.6]} color="#92776c" />
-      <Piece position={[3.1, 0.75, 2.5]} size={[2.6, 0.19, 2.6]} color="#d9ded9" />
-      <Piece position={[3.1, 0.88, 3.3]} size={[2.2, 0.1, 0.6]} color="#f9f7f1" />
-      <Piece position={[3.1, 0.65, 1.6]} size={[2.5, 0.07, 0.9]} color="#668e9e" />
-      <Piece position={[0, 0.04, -1.5]} size={[8.8, 0.02, 3]} color="#d0c4ad" />
+      <Piece position={[-1.6, 0.07, 2.4]} size={[5.6, 0.02, 3.6]} color="#b9ab92" />
+      <Prop id="Sofa_01" position={[-2.6, 0.08, 3.9]} rotationY={Math.PI} />
+      <Prop id="modern_coffee_table_01" position={[-2.6, 0.08, 2.5]} />
+      <Prop id="ArmChair_01" position={[-0.6, 0.08, 2.5]} rotationY={-Math.PI / 2} />
+      <Prop id="Ottoman_01" position={[-4.7, 0.08, 2.4]} />
+      <Piece position={[-2.6, 0.3, 0.9]} size={[1.3, 0.48, 0.45]} color="#3c3a37" />
+      <Prop id="Television_01" position={[-2.6, 0.54, 0.9]} />
+      <Prop id="Shelf_01" position={[1.6, 0.06, 4.6]} rotationY={Math.PI} />
+      <Prop id="dining_table" position={[3.4, 0.06, 1.2]} rotationY={Math.PI / 2} />
+      <Prop id="potted_plant_04" position={[3.4, 0.94, 1.2]} shadows={false} />
+      <Prop id="hanging_picture_frame_01" position={[-2.6, 1.45, 4.85]} rotationY={Math.PI} shadows={false} />
+      <Prop id="potted_plant_04" position={[5.3, 0.06, 4.4]} scale={2.4} />
     </>
   );
 }
+
+const CAFE_TABLES: Array<[number, number]> = [[-4, -1.6], [-1.4, -1.6], [1.4, -1.6], [4, -1.6], [1.4, 1.0], [4, 1.0]];
 
 function CafeFurniture() {
   return (
     <>
       <Piece position={[-3.2, 0.55, 2.6]} size={[2.8, 1.1, 1.3]} color="#80604d" />
       <Piece position={[-3.2, 1.14, 2.6]} size={[2.9, 0.12, 1.35]} color="#dfc09c" />
-      <Piece position={[-3.2, 1.62, 3.25]} size={[2.7, 0.8, 0.2]} color="#3f5963" />
-      <Piece position={[-3.65, 1.5, 3.09]} size={[0.4, 0.5, 0.2]} color="#c6c9cb" metalness={0.6} />
-      <Piece position={[3.1, 0.45, 2.5]} size={[2.7, 0.9, 2.6]} color="#76594b" />
-      <Piece position={[3.1, 1.05, 2.5]} size={[2.4, 0.14, 2.2]} color="#d1ad80" />
-      <Piece position={[0, 0.04, -1.8]} size={[8.9, 0.02, 2.8]} color="#a89b88" />
-      {[-4, -2, 2, 4].map((x) => (
-        <group key={x}>
-          <Piece position={[x, 0.46, -1.5]} size={[0.72, 0.12, 0.7]} color="#c2a182" />
-          <Piece position={[x, 0.2, -1.5]} size={[0.12, 0.4, 0.12]} color="#555b5a" metalness={0.7} />
+      <Prop id="CashRegister_01" position={[-2.4, 1.2, 2.6]} rotationY={Math.PI} />
+      <Prop id="CoffeeCart_01" position={[-3.4, 0.06, 4.4]} rotationY={Math.PI} />
+      {CAFE_TABLES.map(([x, z]) => (
+        <group key={`${x}:${z}`}>
+          <Piece position={[x, 0.38, z]} size={[0.08, 0.64, 0.08]} color="#2f2f30" metalness={0.6} />
+          <Piece position={[x, 0.72, z]} size={[0.78, 0.04, 0.78]} color="#e9e3d8" />
+          <Prop id="ceramic_vase_01" position={[x, 0.74, z]} scale={0.6} shadows={false} />
+          <Prop id="bar_chair_round_01" position={[x + 0.6, 0.06, z + 0.2]} rotationY={-1.9} />
+          <Prop id="bar_chair_round_01" position={[x - 0.6, 0.06, z - 0.2]} rotationY={1.2} />
         </group>
       ))}
+      <Prop id="WoodenTable_02" position={[-5.2, 0.06, 0.4]} />
+      <Prop id="potted_plant_04" position={[-5.2, 0.48, 0.4]} shadows={false} />
     </>
   );
 }
@@ -79,20 +94,24 @@ function CafeFurniture() {
 function StudioFurniture() {
   return (
     <>
-      <Piece position={[-3.2, 0.95, 2.6]} size={[2.8, 1.9, 1.3]} color="#303c48" metalness={0.35} />
-      {[-3.7, -2.8].map((x) =>
-        [0.6, 1.1, 1.6].map((y) => (
-          <Piece key={x + "-" + y} position={[x, y, 1.94]} size={[0.65, 0.12, 0.03]} color="#4ce1d0" emissive="#3a978d" />
-        ))
-      )}
-      <Piece position={[3.1, 0.7, 2.5]} size={[2.7, 1.4, 2.6]} color="#656f7e" />
-      <Piece position={[3.1, 1.3, 2.5]} size={[2.6, 0.1, 2.55]} color="#a5b8c5" />
-      <Piece position={[3.1, 1.83, 3.25]} size={[1.45, 0.8, 0.12]} color="#192b39" emissive="#1a536e" />
-      <Piece position={[3.1, 1.48, 3.2]} size={[1.45, 0.09, 0.35]} color="#a8afb7" />
-      <Piece position={[0, 0.04, -1.8]} size={[8.8, 0.02, 3]} color="#89939c" />
+      {[-2.8, 2.4].map((x) => (
+        <group key={x}>
+          <Prop id="metal_office_desk" position={[x, 0.06, 3.8]} rotationY={Math.PI} />
+          <Prop id="classic_laptop" position={[x - 0.3, 0.85, 3.8]} rotationY={Math.PI} scale={0.6} shadows={false} />
+          <Prop id="office_notepads" position={[x + 0.5, 0.85, 3.7]} scale={0.5} shadows={false} />
+          <Prop id="modern_arm_chair_01" position={[x, 0.06, 2.7]} />
+        </group>
+      ))}
+      <Prop id="steel_frame_shelves_01" position={[-5.4, 0.06, 0.2]} rotationY={Math.PI / 2} />
+      <Prop id="potted_plant_04" position={[5.2, 0.06, -3.8]} scale={2.4} />
+      <Prop id="potted_plant_04" position={[5.2, 0.06, 4.4]} scale={2.4} />
+      <Piece position={[3.1, 1.83, 4.82]} size={[1.45, 0.8, 0.06]} color="#192b39" emissive="#1a536e" />
     </>
   );
 }
+
+/** Floor finishes: oak (home), terracotta tile (cafe), sealed concrete (studio). */
+const FLOOR_COLOR: Record<WalkableProperty["kind"], string> = { home: "#7d5f45", cafe: "#8f5a43", studio: "#7b7d7c" };
 
 function PropertyBuilding({ property: p, getPlayerTransform }: {
   property: WalkableProperty;
@@ -120,7 +139,7 @@ function PropertyBuilding({ property: p, getPlayerTransform }: {
   const accent = p.accent;
   return (
     <group position={[p.x, 0, p.z]}>
-      <Piece position={[0, 0, 0]} size={[12, 0.12, 10.3]} color="#c2b7a9" />
+      <Piece position={[0, 0, 0]} size={[12, 0.12, 10.3]} color={FLOOR_COLOR[p.kind]} roughness={p.kind === "studio" ? 0.82 : 0.6} />
       <Piece position={[-5.9, 0.35, 0]} size={[0.5, 0.7, 10.3]} color="#57616d" />
       <Piece position={[5.9, 0.35, 0]} size={[0.5, 0.7, 10.3]} color="#57616d" />
       {/* Side walls have real transparent window openings rather than flat window stickers. */}
@@ -148,7 +167,13 @@ function PropertyBuilding({ property: p, getPlayerTransform }: {
         <Piece position={[0, 1.25, 0]} size={[1.9, 2.5, 0.09]} color="#7bbacb" opacity={0.58} roughness={0.13} />
         <Piece position={[-0.68, 1.18, -0.055]} size={[0.07, 0.55, 0.08]} color="#c6d7dd" metalness={0.7} />
       </group>
-      {p.kind === "home" ? <HomeFurniture /> : p.kind === "cafe" ? <CafeFurniture /> : <StudioFurniture />}
+      <StreamedRegion id={`interior:${p.id}`} x={p.x} z={p.z} loadRadius={45}>
+        {p.kind === "home" ? <HomeFurniture /> : p.kind === "cafe" ? <CafeFurniture /> : <StudioFurniture />}
+        <Prop id="planter_box_01" position={[-3.1, 0.14, -6.25]} />
+        <Prop id="planter_box_01" position={[3.1, 0.14, -6.25]} />
+        <Prop id="exterior_aircon_unit" position={[6.25, 0, 2.6]} rotationY={Math.PI / 2} />
+        <Prop id="metal_trash_can" position={[-3.2, 0, 6.0]} />
+      </StreamedRegion>
       <Piece position={[-5.1, 0.8, -7]} size={[0.85, 1.2, 0.85]} color="#54694f" />
       <Piece position={[5.1, 0.8, -7]} size={[0.85, 1.2, 0.85]} color="#54694f" />
       <mesh position={[-5.1, 1.7, -7]} castShadow><sphereGeometry args={[0.62, 12, 10]} /><meshStandardMaterial color="#427652" roughness={0.85} /></mesh>

@@ -231,7 +231,13 @@ function patchWind(mat: THREE.Material, strength: number, foliage = false): void
 
 interface SpeciesMeshes { near: [THREE.InstancedMesh, THREE.InstancedMesh]; far: THREE.InstancedMesh; trees: TreeInstance[] }
 
-export function Vegetation({ density, nearDistance = 110, shadows = true }: { density: number; nearDistance?: number; shadows?: boolean }) {
+export function Vegetation({ density, nearDistance = 110, farDistance = Infinity, shadows = true }: {
+  density: number;
+  nearDistance?: number;
+  /** Trees beyond this are not drawn at all (distance streaming for low tiers). */
+  farDistance?: number;
+  shadows?: boolean;
+}) {
   const camera = useThree((s) => s.camera);
   const built = useMemo(() => {
     const all = buildTreeInstances(density);
@@ -291,6 +297,7 @@ export function Vegetation({ density, nearDistance = 110, shadows = true }: { de
     timer.current = 0;
     const cx = camera.position.x, cz = camera.position.z;
     const near2 = nearDistance * nearDistance;
+    const far2 = farDistance * farDistance;
     for (const sm of Object.values(built.species)) {
       const { near, far, trees } = sm!;
       let ni = 0, fi = 0;
@@ -301,7 +308,7 @@ export function Vegetation({ density, nearDistance = 110, shadows = true }: { de
           near[0].setMatrixAt(ni, mat);
           near[1].setMatrixAt(ni, mat);
           ni++;
-        } else {
+        } else if (d2 < far2) {
           far.setMatrixAt(fi++, mat);
         }
       }

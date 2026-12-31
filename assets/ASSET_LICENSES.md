@@ -34,6 +34,48 @@ Size on disk: about 6.3 MB for all 11 slots. `ARM` packs ambient
 occlusion (R), roughness (G) and metalness (B). The metalness channel is
 ignored for these dielectric scans.
 
+## Furniture and street props (Poly Haven models, CC0 1.0)
+
+Downloaded from the Poly Haven API (`https://api.polyhaven.com`) by
+`tools/fetch-polyhaven-models.mjs` at the 1k texture resolution, then
+compressed with `tools/compress-models.mjs` (dedup, weld, optional simplify,
+WebP textures, quantisation, meshopt). Output: `public/models/props/*.glb`,
+with a machine-readable record in `public/models/props/manifest.json`.
+CC0 1.0 needs no attribution; authors are listed anyway and in the in-game
+Credits tab. Licence: https://polyhaven.com/license
+
+"Source polycount" is Poly Haven's published figure (it counts quads for some
+models, so it can be lower than the shipped triangle count).
+
+| Model | Author(s) | Source polycount | Shipped triangles | Size |
+|---|---|---|---|---|
+| [Sofa_01](https://polyhaven.com/a/Sofa_01) | Kirill Sannikov | 4101 | 4101 | 213 KB |
+| [ArmChair_01](https://polyhaven.com/a/ArmChair_01) | Kirill Sannikov | 5626 | 5626 | 430 KB |
+| [modern_coffee_table_01](https://polyhaven.com/a/modern_coffee_table_01) | Amin | 4504 | 4504 | 87 KB |
+| [dining_table](https://polyhaven.com/a/dining_table) | Aron Łyczek | 1048 | 1048 | 365 KB |
+| [Television_01](https://polyhaven.com/a/Television_01) | Gabriel Radić | 1918 | 1918 | 91 KB |
+| [Shelf_01](https://polyhaven.com/a/Shelf_01) | Gabriel Radić | 182 | 182 | 79 KB |
+| [potted_plant_04](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | 6097 | 8929 | 198 KB |
+| [Ottoman_01](https://polyhaven.com/a/Ottoman_01) | Caspian Fortune | 4240 | 4240 | 106 KB |
+| [hanging_picture_frame_01](https://polyhaven.com/a/hanging_picture_frame_01) | James Ray Cock | 2586 | 2586 | 62 KB |
+| [CoffeeCart_01](https://polyhaven.com/a/CoffeeCart_01) | Joe Seabuhr | 27659 | 10006 | 522 KB |
+| [bar_chair_round_01](https://polyhaven.com/a/bar_chair_round_01) | Dairon Sanchez | 14373 | 14372 | 479 KB |
+| [WoodenTable_02](https://polyhaven.com/a/WoodenTable_02) | Fran Calvente | 1514 | 1514 | 97 KB |
+| [CashRegister_01](https://polyhaven.com/a/CashRegister_01) | Joe Seabuhr | 9927 | 4966 | 191 KB |
+| [ceramic_vase_01](https://polyhaven.com/a/ceramic_vase_01) | James Ray Cock | 2548 | 10296 | 97 KB |
+| [metal_office_desk](https://polyhaven.com/a/metal_office_desk) | Ulan Cabanilla | 6898 | 6898 | 199 KB |
+| [modern_arm_chair_01](https://polyhaven.com/a/modern_arm_chair_01) | Vibrant Nordic | 8916 | 5348 | 140 KB |
+| [classic_laptop](https://polyhaven.com/a/classic_laptop) | Arrangemonk | 14450 | 4397 | 170 KB |
+| [office_notepads](https://polyhaven.com/a/office_notepads) | Ulan Cabanilla | 666 | 666 | 14 KB |
+| [steel_frame_shelves_01](https://polyhaven.com/a/steel_frame_shelves_01) | James Ray Cock | 4348 | 4348 | 94 KB |
+| [metal_trash_can](https://polyhaven.com/a/metal_trash_can) | GurJas Studios | 13960 | 4185 | 289 KB |
+| [planter_box_01](https://polyhaven.com/a/planter_box_01) | James Ray Cock | 8094 | 4856 | 149 KB |
+| [exterior_aircon_unit](https://polyhaven.com/a/exterior_aircon_unit) | Monsta3D | 18986 | 4818 | 409 KB |
+
+Total: 4.4 MB for 22 models. Used in the three walkable
+properties (`src/world/city/WalkableDistrict.tsx`) through `src/world/props/Prop.tsx`;
+they are streamed (downloaded and compiled) only when the player is within 45 m.
+
 ## Realistic car (Khronos CarConcept, CC-BY 4.0)
 
 | Field | Value |
