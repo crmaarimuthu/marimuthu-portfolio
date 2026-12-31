@@ -200,3 +200,31 @@ describe("motorcycle lean and collision response", () => {
     expect(applyContactResponse(moving, 0, 1)).toBe(moving);
   });
 });
+
+describe("traction control under full throttle", () => {
+  // Mirrors the browser check: hold W, then W+D, then W+A (world-capture.mjs).
+  for (const [name, spec] of [["RWD sports car", SPORTS_CAR_SPEC], ["FWD sedan", CAR_SPEC], ["truck", TRUCK_SPEC]] as const) {
+    it(`${name} turns right then left without spinning or ploughing`, () => {
+      let s = createVehicleState({ x: 0, z: 0, heading: Math.PI / 2 });
+      const run = (t: number, steer: number) => {
+        for (let i = 0; i < t * 60; i++) s = stepVehicle(s, { throttle: 1, steer }, spec, 1 / 60);
+      };
+      run(1.5, 0);
+      const h0 = s.heading;
+      run(0.9, 1);
+      const dRight = s.heading - h0;
+      const h1 = s.heading;
+      run(0.9, -1);
+      const dLeft = s.heading - h1;
+      expect(dRight).toBeLessThan(-0.1); // turned right (heading decreases)
+      expect(dRight).toBeGreaterThan(-1.0); // ...but did not spin
+      expect(dLeft).toBeGreaterThan(0.1); // and the left input recovers
+    });
+  }
+
+  it("still lets the handbrake break the rear loose", () => {
+    let s = { ...createVehicleState({ x: 0, z: 0, heading: 0 }), speed: 15, gear: 2 };
+    for (let i = 0; i < 40; i++) s = stepVehicle(s, { throttle: 0.4, steer: 1, handbrake: true }, SPORTS_CAR_SPEC, 1 / 60);
+    expect(s.tireSlip).toBeGreaterThan(0.8);
+  });
+});

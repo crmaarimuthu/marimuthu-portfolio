@@ -266,6 +266,21 @@ function integrate(st: VehicleState, control: VehicleControlInput, s: VehicleSpe
   const rearMu = handbrake ? s.mu * 0.38 : s.mu;
   let fyFront = tireLateralForce(slipFront, fzFront, s.mu, s.corneringStiffness);
   let fyRear = tireLateralForce(slipRear, fzRear, rearMu, s.corneringStiffness);
+  // Traction / stability control: like a production car's TCS, engine force
+  // on a driven axle is cut so the cornering force that axle is asking for
+  // keeps priority. Without it full throttle in a low gear eats the whole
+  // friction circle: an RWD car spins, an FWD car stops steering. The
+  // handbrake is deliberately exempt so drifts still work.
+  if (fDrive !== 0) {
+    const tcAxle = (load: number, mu: number, fy: number) => {
+      const max = mu * load;
+      return Math.max(max * 0.3, Math.sqrt(Math.max(0, max * max - (0.95 * fy) * (0.95 * fy))));
+    };
+    const tcLimit = s.drive === "rwd" ? tcAxle(fzRear, rearMu, fyRear)
+      : s.drive === "fwd" ? tcAxle(fzFront, s.mu, fyFront)
+      : tcAxle(fzRear, rearMu, fyRear) + tcAxle(fzFront, s.mu, fyFront);
+    fDrive = clamp(fDrive, -tcLimit, tcLimit);
+  }
   // Friction circle on the driven/braked axle(s).
   const rearLong = (s.drive !== "fwd" ? Math.abs(fDrive) : 0) + Math.abs(fHandbrake) + Math.abs(fBrake) * 0.4;
   const frontLong = (s.drive !== "rwd" ? Math.abs(fDrive) : 0) + Math.abs(fBrake) * 0.6;
