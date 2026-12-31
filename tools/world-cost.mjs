@@ -50,6 +50,13 @@ const cases = [
   ["ambient occlusion", "graphics", "ambientOcclusion"],
   ["motion blur", "graphics", "motionBlur"],
   ["depth of field", "graphics", "depthOfField"],
+  ["volumetric light (shafts + in-scatter)", "graphics", "volumetricLight"],
+  ["planar water reflection", "graphics", "reflections"],
+  ["PCSS soft shadows", "graphics", "pcss"],
+  ["ray-marched clouds", "graphics", "volumetricClouds"],
+  ["GPU particles", "graphics", "particles"],
+  ["building edge bevel", "graphics", "edgeBevel"],
+  ["surf-zone flow map", "graphics", "waterFlow"],
 ];
 
 const setCase = (kind, key, on) => page.evaluate(([k, n, v]) => {

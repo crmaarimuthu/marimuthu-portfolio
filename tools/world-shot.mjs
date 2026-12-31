@@ -5,7 +5,10 @@
  *   QUALITY=MEDIUM node tools/world-shot.mjs <out-dir> <shots.json | preset> [url]
  *
  * A shot is { name, time?, weather?, graphics?, teleport?: [x,z,h],
- * camera?: { position:[x,y,z], target:[x,y,z] }, waitMs?, frames? }.
+ * camera?: { position:[x,y,z], target:[x,y,z] }, waitMs?, frames?,
+ * hold?: ["KeyW", ...] keys held down during the wait and the capture,
+ * pan?: [vx, vy, vz] m/s — moves the override camera (and target) every
+ * frame, for checking motion blur }.
  * Each shot also records FPS over `frames` frames and renderer counters,
  * written to <out-dir>/shots.json next to the JPEGs. Presets live in
  * tools/shots/*.json.
@@ -71,6 +74,26 @@ for (const shot of shots) {
     if (s.enter) d.enterNearestVehicle(s.enter);
     d.setCameraOverride(s.camera ? s.camera.position : null, s.camera?.target);
   }, shot);
+  if (shot.pan && shot.camera) {
+    await page.evaluate(({ pan, cam }) => {
+      const d = window.__WORLD_DEBUG__;
+      const p = [...cam.position], t = [...cam.target];
+      let last = performance.now();
+      window.__SHOT_PAN__ = true;
+      const step = (now) => {
+        if (!window.__SHOT_PAN__) return;
+        const dt = Math.min(0.1, (now - last) / 1000); last = now;
+        for (let i = 0; i < 3; i++) { p[i] += pan[i] * dt; t[i] += pan[i] * dt; }
+        d.setCameraOverride(p, t);
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { pan: shot.pan, cam: shot.camera });
+  }
+  if (shot.hold?.length) {
+    await page.mouse.click(800, 450);
+    for (const k of shot.hold) await page.keyboard.down(k);
+  }
   await page.waitForTimeout(shot.waitMs ?? 2500);
   const perf = await fps(shot.frames ?? 90);
   const info = await page.evaluate(() => window.__WORLD_DEBUG__.renderInfo());
@@ -81,6 +104,8 @@ for (const shot of shots) {
   });
   const file = join(outDir, `${shot.name}.jpg`);
   await page.screenshot({ path: file, type: "jpeg", quality: 82 });
+  for (const k of shot.hold ?? []) await page.keyboard.up(k);
+  if (shot.pan) await page.evaluate(() => { window.__SHOT_PAN__ = false; });
   // renderer.info's calls/triangles only describe the last composer pass, so
   // they are not recorded; programs and textures are whole-renderer counts.
   results.push({ name: shot.name, file, ...perf, programs: info.programs, textures: info.textures, env });

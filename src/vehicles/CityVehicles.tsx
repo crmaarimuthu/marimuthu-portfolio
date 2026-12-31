@@ -43,6 +43,8 @@ export const PARKED_VEHICLE_WALLS: CollisionWall[] = PARKED_VEHICLES.map((p) => 
 /** Enter a vehicle programmatically (debug hook / mobile button). */
 export const vehicleCommands = {
   requestEnter: null as string | null,
+  /** Test hook (WorldDebugBridge): move the driven vehicle, at rest, to a pose. */
+  place: null as { x: number; z: number; heading: number } | null,
 };
 
 /**
@@ -114,6 +116,14 @@ export function CityVehicles({
         const control = { throttle, steer: paused ? 0 : input.moveX, handbrake: !paused && input.jumpHeld };
         if (input.headlightsTogglePressed) headlightsRef.current = !headlightsRef.current;
 
+        const place = vehicleCommands.place;
+        if (place) {
+          vehicleCommands.place = null;
+          const placed = createVehicleState(place);
+          statesRef.current.set(drivingId, placed);
+          prevRef.current = placed;
+          stepperRef.current.reset();
+        }
         if (!prevRef.current) prevRef.current = current;
         const alpha = stepperRef.current.advance(dt, (h) => {
           const before = statesRef.current.get(drivingId)!;

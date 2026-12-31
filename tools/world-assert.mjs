@@ -20,6 +20,7 @@ import { join } from "node:path";
 const label = process.argv[2] || "upgraded";
 const r = JSON.parse(readFileSync(join("docs", "testing", "screenshots", label, "metrics.json"), "utf8"));
 const results = [];
+const skipped = [];
 const check = (name, ok, detail) => results.push({ name, ok: Boolean(ok), detail });
 
 const move = (k) => {
@@ -50,7 +51,7 @@ if (v?.vBefore?.vehicle && v.vAfterRight?.vehicle && v.vAfterLeft?.vehicle) {
   check("vehicle entered", r.scenarios.vehicleEntered && v.vBefore.vehicle.drivingId, v.vBefore.vehicle.drivingId);
   check("steer right turns right", dRight < -0.1, `Δheading ${dRight.toFixed(3)} rad`);
   check("steer left turns left", dLeft > 0.1, `Δheading ${dLeft.toFixed(3)} rad`);
-  check("handbrake stops the car", Math.abs(v.afterHandbrake.vehicle.speed) < 1, `speed ${v.afterHandbrake.vehicle.speed.toFixed(2)} m/s`);
+  check("handbrake stops the car", Math.abs(v.afterHandbrake.vehicle.speed) < 1, `speed ${v.afterHandbrake.vehicle.speed.toFixed(2)} m/s${v.handbrakeStopMs ? ` after ${v.handbrakeStopMs} ms` : ""}`);
 } else {
   check("vehicle scenario ran", false, "missing vehicle states");
 }
@@ -66,10 +67,27 @@ if (hud) {
   check("HUD scenario ran", false, "missing");
 }
 
+const sys = r.scenarios?.systems;
+if (sys) {
+  check("audio starts after a user gesture", sys.audio?.state === "running", `state ${sys.audio?.state}, master ${sys.audio?.master}`);
+  check("traffic is moving", sys.trafficCars > 0 && sys.trafficMeanSpeed > 0.5, `${sys.trafficCars} cars, mean ${sys.trafficMeanSpeed?.toFixed(2)} m/s`);
+  check("interior streams in near the house", sys.streamedNearHome.includes("interior:riverside-home"), `active [${sys.streamedNearHome}] loads ${sys.streamLoads}`);
+  check("interior streams out when leaving", !sys.streamedAfterLeaving.includes("interior:riverside-home"), `active [${sys.streamedAfterLeaving}]`);
+  check("realistic licensed car models in the scene", sys.realisticCars > 0, `${sys.realisticCars} LOD cars`);
+  check("PCSS shadow patch installed", sys.rendering?.pcss === true, String(sys.rendering?.pcss));
+  if (r.finalPerformance && sys.rendering?.particles) {
+    // LOW has a particle budget of 0, so the check says nothing there: report it as skipped.
+    if (r.finalPerformance.quality === "LOW") skipped.push({ name: "GPU particles alive (MEDIUM+)", detail: "quality LOW has no particle budget" });
+    else check("GPU particles alive (MEDIUM+)", sys.rendering.particles.alive > 0, JSON.stringify(sys.rendering.particles));
+  }
+} else {
+  check("systems scenario ran", false, "missing");
+}
 check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
 check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);
 
 for (const x of results) console.log(`${x.ok ? "PASS" : "FAIL"}  ${x.name}  (${x.detail})`);
+for (const x of skipped) console.log(`SKIP  ${x.name}  (${x.detail})`);
 const failed = results.filter((x) => !x.ok).length;
-console.log(`\n${results.length - failed}/${results.length} checks passed for "${label}" (${r.quality}, ${r.gpu}).`);
+console.log(`\n${results.length - failed}/${results.length} checks passed${skipped.length ? `, ${skipped.length} skipped` : ""} for "${label}" (${r.quality}, ${r.gpu}).`);
 process.exit(failed ? 1 : 0);

@@ -1,5 +1,6 @@
 "use client";
 
+import * as THREE from "three";
 import { particleStats } from "@/world/effects/WorldParticles";
 import { reflectionStats } from "@/world/environment/Ocean";
 import { pcssInstalled } from "@/engine/rendering/pcss";
@@ -27,9 +28,13 @@ declare global {
       renderInfo: () => unknown;
       /** For materials compiled into more than one program: the cache-key fields that differ. */
       programVariants: () => Record<string, string[][]>;
+      /** Realistic (glTF, LOD) cars currently in the scene. */
+      realisticCars: () => number;
       setTimeOfDay: (hours: number) => void;
       setWeather: (w: WeatherKind) => void;
       enterNearestVehicle: (id: string) => boolean;
+      /** Move the vehicle being driven to a pose, at rest (scripted driving tests). */
+      placeDrivenVehicle: (x: number, z: number, heading?: number) => void;
       setCamera: (mode: "third" | "first") => void;
       setGraphics: (toggles: Partial<GraphicsToggles>) => void;
       setLayerVisible: (name: string, visible: boolean) => boolean;
@@ -63,9 +68,16 @@ export function WorldDebugBridge() {
         performance: { ...performanceRuntime, quality: useAppStore.getState().qualityLevel },
         audio: { ...audioRuntime },
         streaming: { ...streamingRuntime, active: [...streamingRuntime.active] },
-        rendering: { reflectionFrames: reflectionStats.frames, pcss: pcssInstalled(), particles: { ...particleStats } },
+        rendering: { reflectionFrames: reflectionStats.frames, reflectionSkipped: reflectionStats.skipped, pcss: pcssInstalled(), particles: { ...particleStats } },
         traffic: trafficRuntime.sim ? trafficRuntime.sim.cars.map((c) => ({ id: c.id, seg: c.seg, v: +c.v.toFixed(2), waiting: +c.waiting.toFixed(1) })) : [],
       }),
+      realisticCars: () => {
+        let n = 0;
+        scene.traverse((o) => {
+          if ((o as THREE.LOD).isLOD && o.getObjectByName("body")) n++;
+        });
+        return n;
+      },
       programVariants: () => {
         const groups: Record<string, string[][]> = {};
         for (const p of (gl.info.programs ?? []) as { name?: string; cacheKey?: string }[]) {
@@ -101,6 +113,9 @@ export function WorldDebugBridge() {
       enterNearestVehicle: (id) => {
         vehicleCommands.requestEnter = id;
         return true;
+      },
+      placeDrivenVehicle: (x, z, heading = 0) => {
+        vehicleCommands.place = { x, z, heading };
       },
       setCamera: (mode) => useGameStore.setState({ footCamera: mode }),
       // Measurement controls (tools/world-cost.mjs): per-technique frame cost.

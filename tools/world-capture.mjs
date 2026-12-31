@@ -172,9 +172,19 @@ if (hasDebug) {
   // HUD: Esc pauses (menu visible, movement suspended), Esc resumes;
   // M opens the map, a click sets a waypoint, M closes.
   const hud = {};
+  // Input is consumed once per frame and LOW-tier frames can take ~0.5 s,
+  // so wait (up to 3 s) for the expected game state instead of a fixed delay.
+  const gameStateBecomes = async (pred) => {
+    const t0 = Date.now();
+    let game = (await debugState()).game;
+    while (!pred(game) && Date.now() - t0 < 3000) {
+      await page.waitForTimeout(100);
+      game = (await debugState()).game;
+    }
+    return game;
+  };
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(500);
-  hud.pausedAfterEsc = (await debugState()).game.paused;
+  hud.pausedAfterEsc = (await gameStateBecomes((g) => g.paused)).paused;
   hud.pauseMenuVisible = await page.locator('[aria-label="Paused"]').isVisible().catch(() => false);
   const pBefore = (await debugState()).player;
   await hold("KeyW", 500);
@@ -182,44 +192,96 @@ if (hasDebug) {
   hud.movedWhilePaused = Math.hypot(pAfter.x - pBefore.x, pAfter.z - pBefore.z);
   await shot("12-pause-menu");
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(400);
-  hud.pausedAfterSecondEsc = (await debugState()).game.paused;
+  hud.pausedAfterSecondEsc = (await gameStateBecomes((g) => !g.paused)).paused;
   await page.keyboard.press("KeyM");
-  await page.waitForTimeout(500);
-  hud.mapOpen = (await debugState()).game.mapOpen;
+  hud.mapOpen = (await gameStateBecomes((g) => g.mapOpen)).mapOpen;
+  await page.waitForTimeout(300);
   const mapBox = await page.locator(".hud-map-svg").boundingBox().catch(() => null);
   if (mapBox) await page.mouse.click(mapBox.x + mapBox.width * 0.3, mapBox.y + mapBox.height * 0.4);
   await page.waitForTimeout(300);
   hud.waypoint = await page.evaluate(() => window.__WORLD_DEBUG__.state().game.waypoint ?? null);
   await shot("13-map-waypoint");
   await page.keyboard.press("KeyM");
-  await page.waitForTimeout(400);
-  hud.mapClosed = !(await debugState()).game.mapOpen;
+  hud.mapClosed = !(await gameStateBecomes((g) => !g.mapOpen)).mapOpen;
   report.scenarios.hud = hud;
 
   // Enter the player's car and drive: steer right then left.
   const entered = await page.evaluate(() => window.__WORLD_DEBUG__.enterNearestVehicle?.("my-car"));
   report.scenarios.vehicleEntered = entered;
   await page.waitForTimeout(800);
+  // Steer on open ground south of road-south (no colliders within ~30 m):
+  // the parking spot by the office has parked cars and a building within
+  // one full-throttle turn, which made the check measure a crash.
+  await page.evaluate(() => window.__WORLD_DEBUG__.placeDrivenVehicle?.(-20, -80, Math.PI / 2));
+  // The new area streams in and compiles; frames of several hundred ms then
+  // advance the physics by at most 0.1 s each, so wait for it to settle.
+  const settleStart = Date.now();
+  await page.waitForTimeout(600);
+  while (Date.now() - settleStart < 15000 && ((await debugState())?.performance?.compiling ?? 0) > 0) await page.waitForTimeout(250);
+  await page.waitForTimeout(800);
   await page.keyboard.down("KeyW");
   await page.waitForTimeout(1500);
   const vBefore = await debugState();
-  await page.keyboard.down("KeyD");
-  await page.waitForTimeout(900);
-  await page.keyboard.up("KeyD");
+  // Hold each steer until the heading has clearly moved (or 3 s), so the
+  // check measures direction rather than how many frames a slow GPU drew.
+  const steerUntilTurned = async (key) => {
+    const h0 = (await debugState()).vehicle.heading;
+    const t0 = Date.now();
+    await page.keyboard.down(key);
+    while (Date.now() - t0 < 3000) {
+      await page.waitForTimeout(100);
+      const h = (await debugState()).vehicle.heading;
+      if (Math.abs(Math.atan2(Math.sin(h - h0), Math.cos(h - h0))) > 0.3) break;
+    }
+    await page.keyboard.up(key);
+    return Date.now() - t0;
+  };
+  const steerRightMs = await steerUntilTurned("KeyD");
   const vAfterRight = await debugState();
-  await shot("10-drive-steer-right");
-  await page.keyboard.down("KeyA");
-  await page.waitForTimeout(900);
-  await page.keyboard.up("KeyA");
+  // No screenshot here: on slow GPUs a capture takes ~1 s while W is still
+  // held, and the car would run on before the left input is measured.
+  const steerLeftMs = await steerUntilTurned("KeyA");
   const vAfterLeft = await debugState();
   await page.keyboard.up("KeyW");
+  await shot("10-drive-steer-right");
+  // Rear-wheel lock decelerates at ~0.45 g and often spins the car, so from
+  // ~16 m/s the stop takes 3-5 s: hold Space until it stops (max 6 s).
   await page.keyboard.down("Space");
-  await page.waitForTimeout(1500);
+  const handbrakeStart = Date.now();
+  let afterHandbrake = await debugState();
+  while (Date.now() - handbrakeStart < 6000 && Math.abs(afterHandbrake.vehicle.speed) >= 0.5) {
+    await page.waitForTimeout(250);
+    afterHandbrake = await debugState();
+  }
+  const handbrakeStopMs = Date.now() - handbrakeStart;
   await page.keyboard.up("Space");
-  report.scenarios.vehicle = { vBefore, vAfterRight, vAfterLeft, afterHandbrake: await debugState() };
+  report.scenarios.vehicle = { vBefore, vAfterRight, vAfterLeft, afterHandbrake, handbrakeStopMs, steerRightMs, steerLeftMs };
   await shot("11-drive-stop");
   report.driving = await frameStats(120);
+
+  // Systems added in this branch: audio after a user gesture, moving
+  // traffic, distance streaming of an interior, the realistic car model,
+  // GPU particles and the PCSS shadow patch.
+  const systems = {};
+  await page.keyboard.press("KeyE"); // leave the car
+  await page.waitForTimeout(800);
+  const s0 = await debugState();
+  systems.audio = s0.audio;
+  systems.trafficMeanSpeed = s0.traffic.length ? s0.traffic.reduce((a, c) => a + Math.abs(c.v), 0) / s0.traffic.length : 0;
+  systems.trafficCars = s0.traffic.length;
+  systems.realisticCars = await page.evaluate(() => window.__WORLD_DEBUG__.realisticCars?.() ?? 0);
+  systems.streamedBefore = s0.streaming?.active ?? [];
+  await page.evaluate(() => window.__WORLD_DEBUG__.teleport(-24, 92, 0));
+  await page.waitForFunction(() => (window.__WORLD_DEBUG__.state().streaming?.active ?? []).includes("interior:riverside-home"), null, { timeout: 30000 }).catch(() => null);
+  await page.waitForTimeout(1500);
+  const s1 = await debugState();
+  systems.streamedNearHome = s1.streaming?.active ?? [];
+  systems.streamLoads = s1.streaming?.loads ?? 0;
+  systems.rendering = s1.rendering;
+  await page.evaluate(() => window.__WORLD_DEBUG__.teleport(8, -7, 0));
+  await page.waitForTimeout(2500);
+  systems.streamedAfterLeaving = (await debugState()).streaming?.active ?? [];
+  report.scenarios.systems = systems;
 }
 
 report.consoleErrors = consoleErrors.slice(0, 30);
