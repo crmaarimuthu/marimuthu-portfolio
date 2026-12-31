@@ -1,0 +1,12 @@
+[
+  { "name": "godrays-off", "time": 17.6, "weather": "clear", "graphics": { "volumetricLight": false }, "waitMs": 7000, "camera": { "position": [-30, 2.2, -2], "target": [40, 16, -14] } },
+  { "name": "godrays-on", "graphics": { "volumetricLight": true }, "waitMs": 2500, "camera": { "position": [-30, 2.2, -2], "target": [40, 16, -14] } },
+  { "name": "ocean-refl-off", "time": 17.2, "graphics": { "reflections": false }, "waitMs": 3500, "camera": { "position": [-8, 3.0, 104], "target": [26, 0, 150] } },
+  { "name": "ocean-refl-on", "graphics": { "reflections": true }, "waitMs": 2500, "camera": { "position": [-8, 3.0, 104], "target": [26, 0, 150] } },
+  { "name": "clouds-dome", "time": 15, "weather": "cloudy", "graphics": { "volumetricClouds": false }, "waitMs": 10000, "camera": { "position": [0, 2.5, 108], "target": [-40, 70, 300] } },
+  { "name": "clouds-marched", "graphics": { "volumetricClouds": true }, "waitMs": 2500, "camera": { "position": [0, 2.5, 108], "target": [-40, 70, 300] } },
+  { "name": "shadows-pcf", "time": 15.5, "teleport": [2, 100, 0], "weather": "clear", "graphics": { "pcss": false }, "waitMs": 9000, "camera": { "position": [-4, 4.5, 99], "target": [4, 0, 108] } },
+  { "name": "shadows-pcss", "graphics": { "pcss": true }, "waitMs": 2500, "camera": { "position": [-4, 4.5, 99], "target": [4, 0, 108] } },
+  { "name": "shore-particles-off", "time": 16, "graphics": { "particles": false }, "waitMs": 3000, "camera": { "position": [10, 1.8, 108], "target": [24, 0.4, 122] } },
+  { "name": "shore-particles-on", "graphics": { "particles": true }, "waitMs": 6000, "camera": { "position": [10, 1.8, 108], "target": [24, 0.4, 122] } }
+]

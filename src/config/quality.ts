@@ -31,6 +31,16 @@ export interface QualityProfile {
   minRenderScale: number;
   pedestrianCount: number;
   trafficCount: number;
+  /** Screen-space light-shaft samples (0 = volumetric light off). */
+  volumetricLightSamples: number;
+  /** Planar reflection render-target scale (0 = off). */
+  reflectionScale: number;
+  /** Percentage-closer soft shadows (contact-hardening). */
+  pcss: boolean;
+  /** Ray-marched cloud steps (0 = 2.5D dome only). */
+  cloudMarchSteps: number;
+  /** GPU particles for dust, spray and mist (0 = off). */
+  particleBudget: number;
 }
 
 export const QUALITY_PROFILES: Record<QualityLevel, QualityProfile> = {
@@ -55,6 +65,11 @@ export const QUALITY_PROFILES: Record<QualityLevel, QualityProfile> = {
     minRenderScale: 0.6,
     pedestrianCount: 4,
     trafficCount: 3,
+    volumetricLightSamples: 0,
+    reflectionScale: 0,
+    pcss: false,
+    cloudMarchSteps: 0,
+    particleBudget: 0,
   },
   MEDIUM: {
     level: "MEDIUM",
@@ -77,6 +92,11 @@ export const QUALITY_PROFILES: Record<QualityLevel, QualityProfile> = {
     minRenderScale: 0.65,
     pedestrianCount: 8,
     trafficCount: 6,
+    volumetricLightSamples: 0,
+    reflectionScale: 0,
+    pcss: false,
+    cloudMarchSteps: 0,
+    particleBudget: 600,
   },
   HIGH: {
     level: "HIGH",
@@ -99,6 +119,11 @@ export const QUALITY_PROFILES: Record<QualityLevel, QualityProfile> = {
     minRenderScale: 0.75,
     pedestrianCount: 12,
     trafficCount: 9,
+    volumetricLightSamples: 24,
+    reflectionScale: 0.35,
+    pcss: true,
+    cloudMarchSteps: 24,
+    particleBudget: 1500,
   },
   ULTRA: {
     level: "ULTRA",
@@ -121,6 +146,11 @@ export const QUALITY_PROFILES: Record<QualityLevel, QualityProfile> = {
     minRenderScale: 0.85,
     pedestrianCount: 16,
     trafficCount: 12,
+    volumetricLightSamples: 40,
+    reflectionScale: 0.5,
+    pcss: true,
+    cloudMarchSteps: 40,
+    particleBudget: 3000,
   },
 };
 

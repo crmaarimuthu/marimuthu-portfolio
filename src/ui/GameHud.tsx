@@ -192,6 +192,11 @@ const GRAPHICS_LABELS: Record<keyof GraphicsToggles, string> = {
   clouds: "Clouds",
   softShadows: "Soft shadow filtering",
   dynamicResolution: "Dynamic resolution",
+  volumetricLight: "Light shafts and haze (HIGH+)",
+  reflections: "Water reflections (HIGH+)",
+  pcss: "Contact-hardening shadows (HIGH+)",
+  volumetricClouds: "Ray-marched clouds (HIGH+)",
+  particles: "Dust, spray and mist (MEDIUM+)",
 };
 
 type Tab = "graphics" | "controls" | "camera" | "world" | "credits";

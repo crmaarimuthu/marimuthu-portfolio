@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable react-hooks/immutability -- R3F render resources (three.js lights, materials, camera, renderer) are imperative objects owned by this component and mutated in useFrame, outside React rendering; this is the documented react-three-fiber pattern. */
 
+import { REFLECTION_SKY_LAYER } from "./Ocean";
+import { pcssInstalled, pcssShadowRadius } from "@/engine/rendering/pcss";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -46,6 +48,7 @@ export function WorldEnvironment({ quality, getFocus }: {
     // pixels (measured ≈23 ms → see PERFORMANCE_REPORT.md).
     s.renderOrder = 1000;
     s.frustumCulled = false;
+    s.layers.enable(REFLECTION_SKY_LAYER);
     return s;
   }, []);
   const envSky = useMemo(() => {
@@ -54,14 +57,15 @@ export function WorldEnvironment({ quality, getFocus }: {
     return s;
   }, []);
   const domeMat = useMemo(
-    () => createSkyDomeMaterial(quality.cloudSteps > 0 ? 2 + quality.cloudSteps : 0, Math.max(0, quality.cloudSteps - 1) * 2),
-    [quality.cloudSteps],
+    () => createSkyDomeMaterial(quality.cloudSteps > 0 ? 2 + quality.cloudSteps : 0, Math.max(0, quality.cloudSteps - 1) * 2, quality.cloudMarchSteps),
+    [quality.cloudSteps, quality.cloudMarchSteps],
   );
   const dome = useMemo(() => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(SKY_SCALE * 0.9, 48, 24), domeMat);
     m.frustumCulled = false;
     m.renderOrder = -1;
     m.name = "layer:clouds";
+    m.layers.enable(REFLECTION_SKY_LAYER);
     return m;
   }, [domeMat]);
   const envScene = useMemo(() => {
@@ -182,7 +186,10 @@ export function WorldEnvironment({ quality, getFocus }: {
     const moonStrength = night * 0.32 * (1 - 0.7 * overcast);
     sun.intensity = 3.1 * sunStrength + moonStrength;
     // PCF kernel radius (three r185 deprecates PCFSoftShadowMap).
-    sun.shadow.radius = settings.graphics.softShadows ? 3 : 1;
+    // PCSS (HIGH+) selects its branch through the radius uniform (see pcss.ts).
+    sun.shadow.radius = quality.pcss && settings.graphics.pcss && pcssInstalled()
+      ? pcssShadowRadius(sun.shadow.camera)
+      : settings.graphics.softShadows ? 3 : 1;
     sun.color.setRGB(
       THREE.MathUtils.lerp(sc.x, 0.62, night),
       THREE.MathUtils.lerp(sc.y, 0.72, night),
@@ -214,6 +221,7 @@ export function WorldEnvironment({ quality, getFocus }: {
     du.uNight.value = night * (1 - 0.85 * overcast);
     // Settings → Graphics → Clouds off keeps stars/sky gradient, drops the cloud layer.
     du.uCover.value = settings.graphics.clouds ? b.cloudCover : 0;
+    du.uMarch.value = settings.graphics.volumetricClouds && quality.cloudMarchSteps > 0 ? 1 : 0;
     du.uWind.value.set(0.003 + 0.006 * b.wind, 0.0012 + 0.002 * b.wind);
     du.uCloudDark.value.setRGB(0.42 + 0.1 * (1 - overcast), 0.46 + 0.1 * (1 - overcast), 0.52 + 0.1 * (1 - overcast));
 

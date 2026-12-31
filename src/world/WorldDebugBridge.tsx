@@ -1,5 +1,8 @@
 "use client";
 
+import { particleStats } from "@/world/effects/WorldParticles";
+import { reflectionStats } from "@/world/environment/Ocean";
+import { pcssInstalled } from "@/engine/rendering/pcss";
 import { streamingRuntime } from "@/engine/streaming/StreamedRegion";
 import { useEffect } from "react";
 import { useThree } from "@react-three/fiber";
@@ -22,6 +25,8 @@ declare global {
     __WORLD_DEBUG__?: {
       state: () => unknown;
       renderInfo: () => unknown;
+      /** For materials compiled into more than one program: the cache-key fields that differ. */
+      programVariants: () => Record<string, string[][]>;
       setTimeOfDay: (hours: number) => void;
       setWeather: (w: WeatherKind) => void;
       enterNearestVehicle: (id: string) => boolean;
@@ -58,8 +63,25 @@ export function WorldDebugBridge() {
         performance: { ...performanceRuntime, quality: useAppStore.getState().qualityLevel },
         audio: { ...audioRuntime },
         streaming: { ...streamingRuntime, active: [...streamingRuntime.active] },
+        rendering: { reflectionFrames: reflectionStats.frames, pcss: pcssInstalled(), particles: { ...particleStats } },
         traffic: trafficRuntime.sim ? trafficRuntime.sim.cars.map((c) => ({ id: c.id, seg: c.seg, v: +c.v.toFixed(2), waiting: +c.waiting.toFixed(1) })) : [],
       }),
+      programVariants: () => {
+        const groups: Record<string, string[][]> = {};
+        for (const p of (gl.info.programs ?? []) as { name?: string; cacheKey?: string }[]) {
+          const key = p.name || "unnamed";
+          (groups[key] ??= []).push((p.cacheKey ?? "").split(","));
+        }
+        const out: Record<string, string[][]> = {};
+        for (const [name, keys] of Object.entries(groups)) {
+          if (keys.length < 2 || name === "unnamed") continue;
+          const n = Math.max(...keys.map((k) => k.length));
+          const diff: number[] = [];
+          for (let i = 0; i < n; i++) if (new Set(keys.map((k) => k[i])).size > 1) diff.push(i);
+          out[name] = keys.map((k) => diff.map((i) => `${i}=${(k[i] ?? "").slice(0, 40)}`));
+        }
+        return out;
+      },
       renderInfo: () => ({
         calls: gl.info.render.calls,
         triangles: gl.info.render.triangles,

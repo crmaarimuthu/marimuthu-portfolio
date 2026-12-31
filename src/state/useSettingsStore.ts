@@ -18,6 +18,16 @@ export interface GraphicsToggles {
   clouds: boolean;
   softShadows: boolean;
   dynamicResolution: boolean;
+  /** Light shafts + sun in-scattering (HIGH/ULTRA presets). */
+  volumetricLight: boolean;
+  /** Planar water reflections (HIGH/ULTRA presets). */
+  reflections: boolean;
+  /** Contact-hardening soft shadows (HIGH/ULTRA presets). */
+  pcss: boolean;
+  /** Ray-marched volumetric clouds (HIGH/ULTRA presets). */
+  volumetricClouds: boolean;
+  /** Dust, spray and mist particles (MEDIUM and above). */
+  particles: boolean;
 }
 
 export interface PlayerSettings {
@@ -49,6 +59,11 @@ export const DEFAULT_SETTINGS: PlayerSettings = {
     clouds: true,
     softShadows: false,
     dynamicResolution: true,
+    volumetricLight: true,
+    reflections: true,
+    pcss: true,
+    volumetricClouds: true,
+    particles: true,
   },
 };
 

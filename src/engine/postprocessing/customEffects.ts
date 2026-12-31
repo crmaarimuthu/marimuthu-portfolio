@@ -96,3 +96,111 @@ export class CameraMotionBlurEffect extends Effect {
     this.prev.copy(this.current);
   }
 }
+
+/**
+ * Volumetric-light approximation (screen space, not a ray-marched volume):
+ *
+ * 1. Sun in-scattering: every pixel adds sun-coloured light scattered by
+ *    the air between the camera and the surface, `(1 - exp(-d * density))`
+ *    weighted by a Henyey-Greenstein phase function of the angle between
+ *    the view ray and the sun (g = 0.76), so haze glows towards the sun.
+ * 2. Light shafts: a radial march from each pixel towards the sun's screen
+ *    position, accumulating only samples whose depth is sky (unoccluded),
+ *    with exponential decay. Buildings and trees in front of the sun cut
+ *    visible shafts. Fades out as the sun leaves the screen or sets.
+ *
+ * Limitations: shafts only exist while the sun is near the frame; no
+ * shadowed scattering for light behind the camera; no local lights.
+ */
+const volumetricLightFragment = /* glsl */ `
+uniform vec2 sunUv;
+uniform vec3 sunDirView;
+uniform vec3 sunColor;
+uniform float shaftStrength;
+uniform float scatterStrength;
+uniform float density;
+uniform mat4 invProjection;
+#ifndef SHAFT_SAMPLES
+#define SHAFT_SAMPLES 24
+#endif
+float hg(float c, float g) {
+  float g2 = g * g;
+  return (1.0 - g2) / (12.566371 * pow(1.0 + g2 - 2.0 * g * c, 1.5));
+}
+void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) {
+  vec4 ndc = vec4(uv * 2.0 - 1.0, 1.0, 1.0);
+  vec4 viewRay = invProjection * ndc;
+  vec3 dir = normalize(viewRay.xyz / viewRay.w);
+  float cosTheta = dot(dir, sunDirView);
+  bool sky = depth >= 0.9999;
+  float dist = sky ? 3000.0 : -getViewZ(depth) / max(1e-3, -dir.z);
+  float haze = 1.0 - exp(-dist * density);
+  vec3 scatter = sunColor * haze * hg(cosTheta, 0.76) * scatterStrength;
+
+  vec3 shafts = vec3(0.0);
+  if (shaftStrength > 0.0) {
+    vec2 delta = (sunUv - uv) / float(SHAFT_SAMPLES);
+    vec2 p = uv;
+    float decay = 1.0;
+    float acc = 0.0;
+    float dither = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
+    p += delta * dither;
+    for (int i = 0; i < SHAFT_SAMPLES; i++) {
+      p += delta;
+      if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) break;
+      float s = step(0.9999, readDepth(p));
+      acc += s * decay;
+      decay *= 0.955;
+    }
+    acc /= float(SHAFT_SAMPLES);
+    float radial = clamp(1.0 - length((uv - sunUv) * vec2(1.6, 1.0)) * 0.9, 0.0, 1.0);
+    shafts = sunColor * acc * radial * radial * shaftStrength;
+  }
+  outputColor = vec4(inputColor.rgb + scatter + shafts, inputColor.a);
+}`;
+
+export class VolumetricLightEffect extends Effect {
+  private readonly sunWorld = new THREE.Vector3();
+  private readonly tmp = new THREE.Vector3();
+  constructor(samples = 24) {
+    super("VolumetricLightEffect", volumetricLightFragment, {
+      attributes: EffectAttribute.DEPTH,
+      defines: new Map([["SHAFT_SAMPLES", String(samples)]]),
+      uniforms: new Map<string, THREE.Uniform>([
+        ["sunUv", new THREE.Uniform(new THREE.Vector2(0.5, 0.5))],
+        ["sunDirView", new THREE.Uniform(new THREE.Vector3(0, 0, -1))],
+        ["sunColor", new THREE.Uniform(new THREE.Color(1, 0.95, 0.85))],
+        ["shaftStrength", new THREE.Uniform(0)],
+        ["scatterStrength", new THREE.Uniform(0)],
+        ["density", new THREE.Uniform(0.0015)],
+        ["invProjection", new THREE.Uniform(new THREE.Matrix4())],
+      ]),
+    });
+  }
+
+  /**
+   * @param sunDir world-space direction towards the sun (normalised)
+   * @param sunStrength 0..1 (0 at night / under heavy overcast)
+   * @param haze 0..1 extra fog/rain
+   */
+  setSun(camera: THREE.Camera, sunDir: { x: number; y: number; z: number }, color: THREE.Color, sunStrength: number, haze: number): void {
+    camera.updateMatrixWorld();
+    const u = this.uniforms;
+    u.get("invProjection")!.value.copy((camera as THREE.PerspectiveCamera).projectionMatrixInverse);
+    // View-space sun direction.
+    this.tmp.set(sunDir.x, sunDir.y, sunDir.z).transformDirection(camera.matrixWorldInverse);
+    u.get("sunDirView")!.value.copy(this.tmp);
+    // Screen position of a point far along the sun direction.
+    this.sunWorld.set(sunDir.x, sunDir.y, sunDir.z).multiplyScalar(5000).add(camera.position);
+    const facing = this.tmp.z < 0 ? 1 : 0;
+    this.sunWorld.project(camera);
+    u.get("sunUv")!.value.set(this.sunWorld.x * 0.5 + 0.5, this.sunWorld.y * 0.5 + 0.5);
+    const offscreen = Math.max(Math.abs(this.sunWorld.x), Math.abs(this.sunWorld.y));
+    const onScreen = facing * THREE.MathUtils.clamp(1.6 - offscreen, 0, 1);
+    const elevation = THREE.MathUtils.smoothstep(sunDir.y, -0.03, 0.12);
+    u.get("sunColor")!.value.copy(color);
+    u.get("shaftStrength")!.value = 0.55 * sunStrength * elevation * onScreen;
+    u.get("scatterStrength")!.value = (0.9 + 3.0 * haze) * sunStrength * elevation;
+    u.get("density")!.value = 0.0006 + 0.004 * haze;
+  }
+}

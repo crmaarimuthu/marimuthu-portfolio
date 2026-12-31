@@ -7,8 +7,9 @@ import * as THREE from "three";
 import { Bloom, DepthOfField, EffectComposer, N8AO, SMAA, Vignette } from "@react-three/postprocessing";
 import type { QualityProfile } from "@/config/quality";
 import { useSettingsStore } from "@/state/useSettingsStore";
-import { CameraMotionBlurEffect, FilmicToneMapEffect } from "./customEffects";
+import { CameraMotionBlurEffect, FilmicToneMapEffect, VolumetricLightEffect } from "./customEffects";
 import { environmentRuntime } from "@/world/environment/environmentRuntime";
+import { sunColor } from "@/world/environment/solar";
 
 /**
  * HDR post-processing chain (HalfFloat buffers):
@@ -28,11 +29,22 @@ export function PostFX({ quality, getFocusPoint }: {
   const toneMap = useMemo(() => new FilmicToneMapEffect(1), []);
   const motionBlur = useMemo(() => new CameraMotionBlurEffect(0.55), []);
   const focus = useMemo(() => new THREE.Vector3(), []);
+  const shaftSamples = quality.volumetricLightSamples;
+  const volumetric = useMemo(() => (shaftSamples > 0 ? new VolumetricLightEffect(shaftSamples) : null), [shaftSamples]);
+  const sunTint = useMemo(() => new THREE.Color(), []);
 
   useEffect(() => () => { toneMap.dispose(); motionBlur.dispose(); }, [toneMap, motionBlur]);
+  useEffect(() => () => volumetric?.dispose(), [volumetric]);
 
   useFrame(() => {
     toneMap.exposure = environmentRuntime.exposure;
+    if (volumetric && graphics.volumetricLight) {
+      const e = environmentRuntime;
+      const sc = sunColor(e.hours);
+      const overcast = THREE.MathUtils.smoothstep(e.cloudCover, 0.45, 1);
+      sunTint.setRGB(sc.x, sc.y, sc.z);
+      volumetric.setSun(camera, e.sunDirection, sunTint, (1 - e.nightFactor) * (1 - 0.85 * overcast), Math.min(1, e.fog + 0.6 * e.rain));
+    }
     if (graphics.motionBlur) motionBlur.updateCamera(camera);
     focus.copy(getFocusPoint());
   });
@@ -46,6 +58,8 @@ export function PostFX({ quality, getFocusPoint }: {
         intensity={2.4} quality={quality.level === "ULTRA" ? "high" : "medium"} depthAwareUpsampling />,
     );
   }
+  // Volumetric light is added in HDR before bloom so bright shafts bloom.
+  if (volumetric && graphics.volumetricLight) effects.push(<primitive key="vol" object={volumetric} dispose={null} />);
   if (graphics.bloom) {
     effects.push(<Bloom key="bloom" mipmapBlur intensity={0.6} luminanceThreshold={1.0} luminanceSmoothing={0.25} radius={0.72} />);
   }

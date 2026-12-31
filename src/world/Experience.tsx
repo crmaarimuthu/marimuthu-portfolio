@@ -1,5 +1,6 @@
 "use client";
 
+import { WorldParticles } from "@/world/effects/WorldParticles";
 import { streamingRuntime } from "@/engine/streaming/StreamedRegion";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -145,7 +146,8 @@ export function Experience({
       <WorldEnvironment quality={quality} getFocus={getPlayerTransform} />
       <LightPool size={quality.lightPoolSize} />
       <Terrain segments={lowQuality ? 128 : quality.level === "MEDIUM" ? 192 : 256} />
-      <Ocean quality={quality.waterQuality} />
+      <Ocean quality={quality.waterQuality} reflectionScale={quality.reflectionScale} />
+      {quality.particleBudget > 0 && <WorldParticles budget={quality.particleBudget} />}
       <Vegetation density={quality.vegetationDensity} nearDistance={lowQuality ? 60 : quality.level === "MEDIUM" ? 85 : 120} farDistance={lowQuality ? 260 : quality.level === "MEDIUM" ? 380 : Infinity} shadows={quality.shadows} />
       <Rain count={rainCount} splashes={splashCount} />
       <CityEnvironment />

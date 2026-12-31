@@ -77,10 +77,12 @@ function CompileGate({ children }: { children: ReactNode }) {
     if (target) gl.setRenderTarget(target);
     // compile() walks visible objects only, so hide the group after the
     // synchronous part of the call has collected its materials.
+    performanceRuntime.compiling++;
     const pending = gl.compileAsync(g, camera, scene);
     gl.setRenderTarget(previous);
     g.visible = false;
     pending.catch(() => undefined).finally(() => {
+      performanceRuntime.compiling = Math.max(0, performanceRuntime.compiling - 1);
       target?.dispose();
       if (cancelled) return;
       streamingRuntime.lastCompileMs = Math.round(performance.now() - t0);
