@@ -10,7 +10,7 @@ import { useEnvironmentStore, WEATHER_PRESETS, type WeatherKind } from "@/state/
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { useGameStore } from "@/state/useGameStore";
 import { environmentRuntime } from "./environmentRuntime";
-import { goldenHourFactor, nightFactor, sunColor, sunDirection } from "./solar";
+import { goldenHourFactor, nightFactor, sunColor, sunDirection, skyIrradianceScale } from "./solar";
 import { createSkyDomeMaterial } from "./SkyDome";
 import { sharedMaterialUniforms } from "@/engine/materials/materialLibrary";
 
@@ -248,7 +248,7 @@ export function WorldEnvironment({ quality, getFocus }: {
       le.sx = sd.x; le.sy = sd.y; le.sz = sd.z; le.cover = b.cloudCover; le.night = night; le.t = 0;
       const next = pmrem.fromScene(envScene, 0, 0.1, 1000, { size: quality.level === "LOW" ? 64 : 128 });
       scene.environment = next.texture;
-      scene.environmentIntensity = THREE.MathUtils.lerp(0.55, 0.3, night) * (1 - 0.2 * overcast);
+      scene.environmentIntensity = THREE.MathUtils.lerp(0.55, 0.3, night) * (1 - 0.2 * overcast) * skyIrradianceScale(sd.y);
       envTarget.current?.dispose();
       envTarget.current = next;
     }

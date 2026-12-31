@@ -54,3 +54,18 @@ export function sunColor(hours: number): Vec3 {
     z: 0.9 - 0.62 * g,
   };
 }
+
+/**
+ * The Preetham `Sky` shader (three/examples Sky) scales sun radiance by
+ * 1 - exp(-(cutoff - zenithAngle) / steepness), so the sky, and the IBL
+ * baked from it, is ~2.3x brighter at noon than at mid-afternoon. This
+ * returns the factor that brings the baked environment back to the
+ * mid-afternoon level (sun elevation sin = 0.35) when the sun is higher;
+ * lower suns keep their own (dimmer, warmer) sky, so it never exceeds 1.
+ */
+export function skyIrradianceScale(sunY: number): number {
+  const cutoff = 1.6110731556870734;
+  const steepness = 1.5;
+  const term = (y: number) => Math.max(1e-4, 1 - Math.exp(-(cutoff - Math.acos(Math.min(1, Math.max(-1, y)))) / steepness));
+  return Math.min(1, term(0.35) / term(sunY));
+}
