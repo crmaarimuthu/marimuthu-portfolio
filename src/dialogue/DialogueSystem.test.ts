@@ -79,6 +79,10 @@ describe("validateDialogueProfile", () => {
 });
 
 describe("renderDialogueText", () => {
+  it("never shows the raw TODO_USER_INPUT sentinel", () => {
+    expect(renderDialogueText("TODO_USER_INPUT — vision")).toBe("(details pending) — vision");
+  });
+
   it("substitutes {{profileName}} and {{profileTitle}} from profile config", () => {
     const rendered = renderDialogueText("Hi, I'm {{profileName}}, a {{profileTitle}}.");
     expect(rendered).not.toContain("{{");
