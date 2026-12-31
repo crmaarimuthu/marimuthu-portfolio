@@ -13,6 +13,8 @@ import { useSettingsStore, type GraphicsToggles } from "@/state/useSettingsStore
 import { useAppStore } from "@/state/useAppStore";
 import { useCityTravelStore } from "@/state/useCityTravelStore";
 import { performanceRuntime } from "@/engine/performance/DynamicResolution";
+import { audioRuntime } from "@/engine/audio/AudioEngine";
+import { trafficRuntime } from "./city/TrafficVehicles";
 
 declare global {
   interface Window {
@@ -53,6 +55,8 @@ export function WorldDebugBridge() {
         environment: { ...environmentRuntime, sunDirection: { ...environmentRuntime.sunDirection } },
         game: { paused: useGameStore.getState().paused, mapOpen: useGameStore.getState().mapOpen, waypoint: useGameStore.getState().waypoint },
         performance: { ...performanceRuntime, quality: useAppStore.getState().qualityLevel },
+        audio: { ...audioRuntime },
+        traffic: trafficRuntime.sim ? trafficRuntime.sim.cars.map((c) => ({ id: c.id, seg: c.seg, v: +c.v.toFixed(2), waiting: +c.waiting.toFixed(1) })) : [],
       }),
       renderInfo: () => ({
         calls: gl.info.render.calls,

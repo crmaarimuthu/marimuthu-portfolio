@@ -339,6 +339,8 @@ const WEATHER: WeatherKind[] = ["clear", "cloudy", "rain", "fog"];
 function WorldTab() {
   const env = useEnvironmentStore();
   const secondsPerGameHour = useSettingsStore((s) => s.secondsPerGameHour);
+  const masterVolume = useSettingsStore((s) => s.masterVolume);
+  const muted = useSettingsStore((s) => s.muted);
   const update = useSettingsStore((s) => s.update);
   const hh = useMemo(() => {
     const h = Math.floor(env.hours);
@@ -357,6 +359,8 @@ function WorldTab() {
         </select>
       </label>
       <Toggle label="Changing weather" value={env.dynamicWeather} onChange={(v) => env.setDynamicWeather(v)} />
+      <Slider label="Volume" min={0} max={1} step={0.05} value={masterVolume} onChange={(v) => update({ masterVolume: v })} format={(v) => `${Math.round(v * 100)}%`} />
+      <Toggle label="Mute" value={muted} onChange={(v) => update({ muted: v })} />
     </div>
   );
 }

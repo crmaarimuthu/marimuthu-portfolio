@@ -32,6 +32,7 @@ import type { QualityProfile } from "@/config/quality";
 import { useGameStore } from "@/state/useGameStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { WorldDebugBridge } from "./WorldDebugBridge";
+import { WorldAudio } from "@/engine/audio/WorldAudio";
 import * as THREE from "three";
 import type { CollisionWall } from "./office/collision";
 import { WorldEnvironment } from "./environment/WorldEnvironment";
@@ -205,6 +206,7 @@ export function Experience({
       <MouseLookController inputManager={inputManager} enabled={!workstationActive && !dialogueActive && !paused && !mapOpen}
         onUnexpectedUnlock={() => useGameStore.getState().setPaused(true)} />
       <WorldDebugBridge />
+      <WorldAudio />
       <DynamicResolution baseDpr={baseDpr} minScale={quality.minRenderScale} level={quality.level} />
       <PostFX quality={quality} getFocusPoint={getFocusPoint} />
       {/* Last: its effect runs after every sibling has committed. */}
