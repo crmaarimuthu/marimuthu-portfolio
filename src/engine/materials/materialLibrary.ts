@@ -39,8 +39,30 @@ export const sharedMaterialUniforms = {
   uTime: { value: 0 },
 };
 
-const loader = typeof window !== "undefined" ? new THREE.TextureLoader() : null;
+/**
+ * ImageBitmapLoader decodes JPEGs off the main thread (createImageBitmap).
+ * With TextureLoader the decode happened synchronously inside the first
+ * texImage2D: 3.2 s of main-thread time for the 33 surface maps on the
+ * test laptop (startup CPU profile, docs/testing/PERFORMANCE_REPORT.md).
+ * The bitmap is flipped at decode time so UVs match the previous
+ * TextureLoader (flipY) orientation.
+ */
+const bitmapLoader = typeof window !== "undefined" && typeof createImageBitmap === "function"
+  ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: "flipY", premultiplyAlpha: "none" })
+  : null;
+const fallbackLoader = typeof window !== "undefined" ? new THREE.TextureLoader() : null;
 const textureCache = new Map<string, THREE.Texture>();
+const pendingLoads = new Set<Promise<void>>();
+
+/** Resolves when every surface texture requested so far has decoded (or failed). */
+export function surfaceTexturesSettled(): Promise<void> {
+  return Promise.all([...pendingLoads]).then(() => undefined);
+}
+
+/** Every cached surface texture (ShaderWarmup pre-uploads them). */
+export function cachedSurfaceTextures(): THREE.Texture[] {
+  return [...textureCache.values()];
+}
 let maxAnisotropy = 4;
 
 export function setMaterialAnisotropy(value: number): void {
@@ -55,7 +77,22 @@ function loadTexture(url: string, srgb: boolean): THREE.Texture {
   const key = url + (srgb ? "#srgb" : "");
   const cached = textureCache.get(key);
   if (cached) return cached;
-  const tex = loader ? loader.load(url) : new THREE.Texture();
+  let tex: THREE.Texture;
+  if (bitmapLoader) {
+    tex = new THREE.Texture();
+    tex.flipY = false;
+    const p = bitmapLoader.loadAsync(url).then(
+      (bitmap) => {
+        tex.image = bitmap;
+        tex.needsUpdate = true;
+      },
+      () => undefined,
+    );
+    pendingLoads.add(p);
+    void p.finally(() => pendingLoads.delete(p));
+  } else {
+    tex = fallbackLoader ? fallbackLoader.load(url) : new THREE.Texture();
+  }
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   tex.anisotropy = maxAnisotropy;

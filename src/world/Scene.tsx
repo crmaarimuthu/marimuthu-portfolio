@@ -36,6 +36,7 @@ export function Scene() {
   const deviceClass = useDeviceClass();
   const qualityLevel = useAppStore((s) => s.qualityLevel);
   const setQualityLevel = useAppStore((s) => s.setQualityLevel);
+  const warmingUp = useAppStore((s) => s.warmingUp);
   const inputManager = useMemo(() => new InputManager(), []);
   const workstationActive = useOfficeStore((s) => s.workstation.mode === "ACTIVE");
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
@@ -107,7 +108,9 @@ export function Scene() {
           // calls that exponential fog fully absorbs before 2 km; the
           // quality draw distance limits the per-object content instead.
           camera={{ fov: 60, near: 0.1, far: Math.max(profile.drawDistance, 2000) }}
-          frameloop={documentVisible ? "always" : "never"}
+          // ShaderWarmup holds the loop off; a plain prop would otherwise
+          // restart it whenever Scene re-renders (e.g. the auto quality pick).
+          frameloop={documentVisible && !warmingUp ? "always" : "never"}
           resize={{ scroll: false }}
         >
           <Experience

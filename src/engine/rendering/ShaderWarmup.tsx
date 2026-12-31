@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { performanceRuntime } from "@/engine/performance/DynamicResolution";
+import { surfaceTexturesSettled } from "@/engine/materials/materialLibrary";
+import { useAppStore } from "@/state/useAppStore";
 
 /**
  * Compiles every material program in the scene *before* the first
@@ -20,45 +22,91 @@ import { performanceRuntime } from "@/engine/performance/DynamicResolution";
  * reason). We stop the render loop, run renderer.compileAsync, which uses
  * KHR_parallel_shader_compile so the page stays responsive, then resume.
  *
+ * Startup profile (v3): the frame loop used to be paused from a passive
+ * effect, which can run after R3F has already rendered one full frame,
+ * so that frame compiled every program and uploaded every texture
+ * synchronously (3.7 s long task). The pause is now a layout effect, and
+ * before compiling we wait for the off-thread texture decodes and
+ * pre-upload textures in small batches (renderer.initTexture), yielding
+ * to the browser between batches.
+ *
  * Programs are keyed on the output target: with post-processing enabled,
  * the scene renders into a linear HalfFloat buffer, not the sRGB canvas,
  * so we compile against an identical offscreen target. Otherwise every
  * program would compile a second time on the composer's first frame.
  */
 export function ShaderWarmup({ offscreenHalfFloat }: { offscreenHalfFloat: boolean }) {
-  const { gl, scene, camera, setFrameloop } = useThree();
+  const { gl, scene, camera, setFrameloop, get } = useThree();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let cancelled = false;
     performanceRuntime.shadersReady = false;
+    useAppStore.getState().setWarmingUp(true);
     setFrameloop("never");
+    // R3F renders while `internal.frames > 0` even with frameloop "never",
+    // and committing the world just invalidated (frames = 1): without this
+    // the next animation frame renders everything synchronously.
+    const holdFrames = () => { get().internal.frames = 0; };
+    holdFrames();
     const t0 = performance.now();
-    const previous = gl.getRenderTarget();
-    const target = offscreenHalfFloat ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null;
-    if (target) gl.setRenderTarget(target);
-    const pending = gl.compileAsync(scene, camera);
-    // compileAsync captures the target synchronously while it creates programs.
-    gl.setRenderTarget(previous);
     let done = false;
     const finish = () => {
       if (done) return;
       done = true;
-      target?.dispose();
       if (cancelled) return;
       performanceRuntime.shaderWarmupMs = Math.round(performance.now() - t0);
       performanceRuntime.shadersReady = true;
+      useAppStore.getState().setWarmingUp(false);
       setFrameloop("always");
     };
-    pending.catch(() => undefined).finally(finish);
+    const yieldToBrowser = () => new Promise<void>((r) => window.setTimeout(r, 0));
+
+    async function warm() {
+      // 1. Textures: decoded off-thread, then uploaded a few per task.
+      holdFrames();
+      await Promise.race([surfaceTexturesSettled(), new Promise((r) => window.setTimeout(r, 8000))]);
+      const textures = new Set<THREE.Texture>();
+      scene.traverse((o) => {
+        const mats = (o as THREE.Mesh).material;
+        for (const m of Array.isArray(mats) ? mats : mats ? [mats] : []) {
+          for (const v of Object.values(m as unknown as Record<string, unknown>)) {
+            if (v instanceof THREE.Texture && v.image && !(v instanceof THREE.VideoTexture)) textures.add(v);
+          }
+        }
+      });
+      const list = [...textures];
+      performanceRuntime.warmupTextures = list.length;
+      for (let i = 0; i < list.length; i += 4) {
+        if (cancelled) return;
+        for (const t of list.slice(i, i + 4)) gl.initTexture(t);
+        holdFrames();
+        await yieldToBrowser();
+      }
+      const t1 = performance.now();
+      performanceRuntime.textureUploadMs = Math.round(t1 - t0);
+      // 2. Programs, against the target the composer renders into.
+      const previous = gl.getRenderTarget();
+      const target = offscreenHalfFloat ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null;
+      if (target) gl.setRenderTarget(target);
+      const pending = gl.compileAsync(scene, camera);
+      // compileAsync captures the target synchronously while it creates programs.
+      gl.setRenderTarget(previous);
+      await pending.catch(() => undefined);
+      holdFrames();
+      target?.dispose();
+      finish();
+    }
+    void warm();
     // Safety net: never leave the world frozen if a driver never reports
     // completion (remaining programs then compile on first use instead).
     const safety = window.setTimeout(finish, 25000);
     return () => {
       cancelled = true;
       window.clearTimeout(safety);
+      useAppStore.getState().setWarmingUp(false);
       setFrameloop("always");
     };
-  }, [gl, scene, camera, setFrameloop, offscreenHalfFloat]);
+  }, [gl, scene, camera, setFrameloop, get, offscreenHalfFloat]);
 
   return null;
 }

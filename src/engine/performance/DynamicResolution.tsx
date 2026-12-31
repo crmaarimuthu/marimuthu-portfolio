@@ -6,7 +6,7 @@ import { useAppStore } from "@/state/useAppStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import type { QualityLevel } from "@/config/quality";
 
-export const performanceRuntime = { fps: 60, frameMs: 16.7, renderScale: 1, autoDowngrades: 0, shadersReady: true, shaderWarmupMs: 0 };
+export const performanceRuntime = { fps: 60, frameMs: 16.7, renderScale: 1, autoDowngrades: 0, shadersReady: true, shaderWarmupMs: 0, warmupTextures: 0, textureUploadMs: 0 };
 
 const ORDER: QualityLevel[] = ["LOW", "MEDIUM", "HIGH", "ULTRA"];
 
