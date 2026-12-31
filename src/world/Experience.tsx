@@ -153,7 +153,7 @@ export function Experience({
       <OfficeInterior materials={materials} quality={quality} />
       <OfficeNpcPopulation qualityLevel={quality.level} />
       <CityPedestrians walkerCount={quality.pedestrianCount} />
-      <TrafficVehicles count={Math.min(quality.trafficCount, 4)} />
+      <TrafficVehicles count={quality.trafficCount} />
 
       {/* Hidden (not unmounted) while driving so its transform/animation
           state survives the drive and E-to-exit teleports it back out. */}

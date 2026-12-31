@@ -1,108 +1,75 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { PersonAvatar } from "@/characters/avatar/PersonAvatar";
-import { pickTintColor } from "@/characters/avatar/avatarConfig";
-import { advanceAlongLoop, roundLoopCorners, type LoopPoint } from "./pathLoop";
+import { pickTintColor, type AvatarVariant } from "@/characters/avatar/avatarConfig";
+import { PedestrianSim, type PedState } from "./pedestrianAI";
+import { cityAgents, playerAgent } from "./cityAgents";
 
 /**
- * Ambient city pedestrians walking sidewalk loops, using the same
- * licensed Renderpeople avatars as the office NPCs (see
- * docs/ASSET_PIPELINE.md). Walkers all use the "nathan" variant (its
- * one baked clip is a walk cycle); a few stationary "sophia" instances
- * (idle clip) stand at the plaza/bus-stop spots — mixing variants the
- * other way round would visibly glide, see docs/NPC_SYSTEM.md "Avatar
- * variation".
+ * City pedestrians (PedestrianSim, pedestrianAI.ts): sidewalk graph with
+ * zebra crossings, gap acceptance before crossing, and local avoidance of
+ * each other and the player. Both Renderpeople people walk and idle (their
+ * clips are shared, see clipRetarget.ts), so walkers alternate variants.
  */
-
-// Footpaths stay on one side of each roadway instead of cutting
-// through traffic lanes at the corner. Keep clear of parked vehicle bays.
-const MAIN_SIDEWALK_LOOP: LoopPoint[] = roundLoopCorners([
-  { x: -35, z: 8.5 },
-  { x: 35, z: 8.5 },
-  { x: 35, z: 10.95 },
-  { x: -35, z: 10.95 },
-], 0.55, 6);
-
-const NORTH_SIDEWALK_LOOP: LoopPoint[] = roundLoopCorners([
-  { x: -42, z: 56.7 },
-  { x: -12, z: 56.7 },
-  { x: -12, z: 58.3 },
-  { x: -42, z: 58.3 },
-], 0.45, 6);
-
-const WALK_SPEED = 1.5; // m/s, matches a casual walk
-
-interface WalkerDefinition {
-  id: string;
-  loop: LoopPoint[];
-  startOffset: number;
-}
-
-const WALKERS: WalkerDefinition[] = [
-  { id: "ped-0", loop: MAIN_SIDEWALK_LOOP, startOffset: 0 },
-  { id: "ped-1", loop: MAIN_SIDEWALK_LOOP, startOffset: 45 },
-  { id: "ped-2", loop: MAIN_SIDEWALK_LOOP, startOffset: 90 },
-  { id: "ped-3", loop: MAIN_SIDEWALK_LOOP, startOffset: 150 },
-  { id: "ped-4", loop: NORTH_SIDEWALK_LOOP, startOffset: 20 },
-  { id: "ped-5", loop: NORTH_SIDEWALK_LOOP, startOffset: 80 },
-  { id: "ped-6", loop: NORTH_SIDEWALK_LOOP, startOffset: 140 },
-  { id: "ped-7", loop: NORTH_SIDEWALK_LOOP, startOffset: 200 },
+const STANDERS: Array<{ id: string; x: number; z: number; heading: number; variant: AvatarVariant }> = [
+  { id: "stand-0", x: -10, z: -2, heading: Math.PI, variant: "sophia" },
+  { id: "stand-1", x: 24, z: 9.8, heading: 0, variant: "nathan" },
+  { id: "stand-2", x: -34, z: 9.8, heading: Math.PI / 3, variant: "sophia" },
 ];
 
-/** Stationary people (sophia's idle clip) at plaza spots. */
-const STANDERS: Array<{ id: string; x: number; z: number; heading: number }> = [
-  { id: "stand-0", x: -10, z: -2, heading: Math.PI },
-  { id: "stand-1", x: 24, z: 9.8, heading: 0 },
-  { id: "stand-2", x: -34, z: 9.8, heading: Math.PI / 3 },
-];
+export function CityPedestrians({ walkerCount = 8 }: { walkerCount?: number }) {
+  const sim = useMemo(() => new PedestrianSim(walkerCount), [walkerCount]);
+  const groups = useRef<Map<string, THREE.Group>>(new Map());
 
-export function CityPedestrians({ walkerCount = WALKERS.length }: { walkerCount?: number }) {
-  const walkers = WALKERS.slice(0, walkerCount);
+  useFrame((_, frameDt) => {
+    const dt = Math.min(Math.max(frameDt, 0), 0.05);
+    const player = playerAgent();
+    const cars = player.driving ? [...cityAgents.cars, player] : cityAgents.cars;
+    sim.step(dt, cars, player.driving ? null : player);
+    const out = cityAgents.pedestrians;
+    out.length = 0;
+    for (const p of sim.peds) {
+      const pose = sim.pose(p);
+      out.push({ x: pose.x, z: pose.z, vx: Math.sin(pose.heading) * p.speed, vz: Math.cos(pose.heading) * p.speed });
+      const g = groups.current.get(p.id);
+      if (!g) continue;
+      g.position.set(pose.x, 0, pose.z);
+      const delta = Math.atan2(Math.sin(pose.heading - g.rotation.y), Math.cos(pose.heading - g.rotation.y));
+      // Waiting walkers keep their facing; moving ones turn into the path.
+      if (p.speed > 0.1) g.rotation.y += delta * (1 - Math.exp(-8 * dt));
+    }
+  });
+
   return (
     <group>
-      {walkers.map((walker) => (
-        <Walker key={walker.id} definition={walker} />
+      {sim.peds.map((p, i) => (
+        <group key={p.id} ref={(node) => {
+          if (node) groups.current.set(p.id, node);
+          else groups.current.delete(p.id);
+        }}>
+          <Walker ped={p} variant={i % 2 === 0 ? "nathan" : "sophia"} />
+        </group>
       ))}
-      {STANDERS.map((s) => (
+      {STANDERS.map((s, i) => (
         <group key={s.id} position={[s.x, 0, s.z]} rotation={[0, s.heading, 0]}>
-          <PersonAvatar variant="sophia" getIsMoving={() => false} tintColor={pickTintColor(s.id)} />
+          <PersonAvatar variant={s.variant} getIsMoving={() => false} tintColor={pickTintColor(s.id)} idlePhase={i * 0.31} />
         </group>
       ))}
     </group>
   );
 }
 
-function Walker({ definition }: { definition: WalkerDefinition }) {
-  const groupRef = useRef<THREE.Group>(null);
-  const elapsedRef = useRef(0);
-  const initialRef = useRef(false);
-
-  useFrame((_, dt) => {
-    const h = Math.min(Math.max(dt, 0), 0.05);
-    elapsedRef.current += h;
-    const pose = advanceAlongLoop(
-      definition.loop,
-      definition.startOffset + elapsedRef.current * WALK_SPEED,
-    );
-    if (groupRef.current) {
-      groupRef.current.position.set(pose.x, 0, pose.z);
-      if (!initialRef.current) { groupRef.current.rotation.y = pose.heading; initialRef.current = true; }
-      const delta = Math.atan2(Math.sin(pose.heading-groupRef.current.rotation.y),Math.cos(pose.heading-groupRef.current.rotation.y));
-      groupRef.current.rotation.y += delta * (1 - Math.exp(-10*h));
-    }
-  });
-
+function Walker({ ped, variant }: { ped: PedState; variant: AvatarVariant }) {
   return (
-    <group ref={groupRef}>
-      <PersonAvatar
-        variant="nathan"
-        getIsMoving={() => true}
-        getLocomotionSpeed={() => WALK_SPEED}
-        tintColor={pickTintColor(definition.id)}
-      />
-    </group>
+    <PersonAvatar
+      variant={variant}
+      getIsMoving={() => ped.speed > 0.15}
+      getLocomotionSpeed={() => ped.speed}
+      tintColor={pickTintColor(ped.id)}
+      idlePhase={(ped.rng % 97) / 97}
+    />
   );
 }

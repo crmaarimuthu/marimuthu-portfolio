@@ -1,116 +1,112 @@
 "use client";
+/* eslint-disable react-hooks/immutability -- TrafficSim is an imperative simulation object owned by this component and advanced in useFrame, outside React rendering (the R3F pattern used across src/world). */
 
-import { useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { VehicleModel } from "@/vehicles/VehicleModel";
+import { VehicleModel, type VehicleRig } from "@/vehicles/VehicleModel";
 import type { VehicleModelId } from "@/vehicles/vehicleConfig";
 import type { CollisionWall } from "@/world/office/collision";
-import { advanceAlongLoop, loopPerimeter, roundLoopCorners, type LoopPoint } from "./pathLoop";
-import { advanceTrafficMotion, distanceToNextStop, signalAspect, type TrafficMotion } from "./trafficFlow";
+import { TrafficSim, type TrafficObstacle } from "./trafficAI";
+import { cityAgents, playerAgent } from "./cityAgents";
 
-// Two opposing one-way lanes, with radiused 90-degree corners to avoid
-// the instant snap-and-rotate seen in the previous ambient traffic.
-const OUTER_CORNERS: LoopPoint[] = [
-  { x: -50, z: 2 }, { x: 50, z: 2 },
-  { x: 50, z: 54 }, { x: -50, z: 54 },
-];
-const INNER_CORNERS: LoopPoint[] = [
-  { x: -54, z: 6 }, { x: -54, z: 50 },
-  { x: 54, z: 50 }, { x: 54, z: 6 },
-];
-const OUTER_LOOP = roundLoopCorners(OUTER_CORNERS, 3, 8);
-const INNER_LOOP = roundLoopCorners(INNER_CORNERS, 3, 8);
+/**
+ * Ambient traffic driven by TrafficSim (trafficAI.ts): lane graph with
+ * random routes, IDM car following, signals, intersection reservations,
+ * and yielding to pedestrians and the player. Models mix the realistic
+ * concept car (far LOD beyond 28 m) with the Kenney kit for variety.
+ */
+interface TrafficSpec { id: string; model: VehicleModelId; paint?: string; halfLength: number }
 
-/** Distances to physical stop lines, 5.2m before each lane intersection. */
-function stopLinesFor(loop: LoopPoint[], corners: LoopPoint[]): number[] {
-  const length = loopPerimeter(loop);
-  return corners.map((corner) => {
-    let traversed = 0, nearest = Infinity, closest = 0;
-    for (let i = 0; i < loop.length; i++) {
-      const a = loop[i], b = loop[(i + 1) % loop.length];
-      const dx = b.x - a.x, dz = b.z - a.z;
-      const segment = Math.hypot(dx, dz);
-      if (segment < 1e-8) continue;
-      const t = Math.max(0, Math.min(1, ((corner.x-a.x)*dx+(corner.z-a.z)*dz)/(segment*segment)));
-      const px = a.x + dx*t, pz = a.z + dz*t;
-      const squared = (corner.x-px)**2+(corner.z-pz)**2;
-      if (squared < nearest) { nearest = squared; closest = traversed + segment*t; }
-      traversed += segment;
-    }
-    return ((closest - 5.2) % length + length) % length;
-  });
-}
-
-interface TrafficCar {
-  id: string;
-  model: VehicleModelId;
-  loop: LoopPoint[];
-  stops: number[];
-  perimeter: number;
-  cruiseSpeed: number;
-  startOffset: number;
-}
-const OUTER_STOPS = stopLinesFor(OUTER_LOOP, OUTER_CORNERS);
-const INNER_STOPS = stopLinesFor(INNER_LOOP, INNER_CORNERS);
-const TRAFFIC_CARS: TrafficCar[] = [
-  { id: "traffic-sedan", model: "sedan", loop: OUTER_LOOP, stops: OUTER_STOPS, perimeter: loopPerimeter(OUTER_LOOP), cruiseSpeed: 8, startOffset: 8 },
-  { id: "traffic-taxi", model: "taxi", loop: OUTER_LOOP, stops: OUTER_STOPS, perimeter: loopPerimeter(OUTER_LOOP), cruiseSpeed: 7.5, startOffset: 130 },
-  { id: "traffic-suv", model: "suv", loop: INNER_LOOP, stops: INNER_STOPS, perimeter: loopPerimeter(INNER_LOOP), cruiseSpeed: 7, startOffset: 48 },
-  { id: "traffic-van", model: "van", loop: INNER_LOOP, stops: INNER_STOPS, perimeter: loopPerimeter(INNER_LOOP), cruiseSpeed: 6.5, startOffset: 190 },
+const TRAFFIC_SPECS: TrafficSpec[] = [
+  { id: "traffic-0", model: "concept", paint: "#1f3a5f", halfLength: 2.3 },
+  { id: "traffic-1", model: "taxi", halfLength: 2.3 },
+  { id: "traffic-2", model: "concept", paint: "#c9c9c4", halfLength: 2.3 },
+  { id: "traffic-3", model: "suv", halfLength: 2.4 },
+  { id: "traffic-4", model: "concept", paint: "#3b3f45", halfLength: 2.3 },
+  { id: "traffic-5", model: "van", halfLength: 2.5 },
+  { id: "traffic-6", model: "sedan", halfLength: 2.3 },
+  { id: "traffic-7", model: "concept", paint: "#6b1d1d", halfLength: 2.3 },
+  { id: "traffic-8", model: "delivery", halfLength: 2.8 },
+  { id: "traffic-9", model: "police", halfLength: 2.3 },
+  { id: "traffic-10", model: "concept", paint: "#e7e3da", halfLength: 2.3 },
+  { id: "traffic-11", model: "truck", halfLength: 2.9 },
 ];
 
-/** Shared per-car collision AABBs; disabled for traffic hidden on LOW. */
-export const TRAFFIC_COLLISION_WALLS: CollisionWall[] = TRAFFIC_CARS.map((car) => ({
+/** Per-car collision AABBs for the player; inactive for cars not spawned. */
+export const TRAFFIC_COLLISION_WALLS: CollisionWall[] = TRAFFIC_SPECS.map((car) => ({
   id: car.id,
   active: false,
   bounds: { minX: -999, maxX: -999, minZ: -999, maxZ: -999 },
 }));
 
-export function TrafficVehicles({ count = TRAFFIC_CARS.length }: { count?: number }) {
-  const active = TRAFFIC_CARS.slice(0, count);
-  const elapsedRef = useRef(0);
-  const carsRef = useRef<Map<string, TrafficMotion>>(new Map(
-    TRAFFIC_CARS.map((car) => [car.id, { distance: car.startOffset, speed: car.cruiseSpeed * 0.6 }]),
-  ));
-  const groupsRef = useRef<Map<string, THREE.Group>>(new Map());
+/** Read-only view for the HUD/debug bridge and tests. */
+export const trafficRuntime = { sim: null as TrafficSim | null };
 
-  useFrame((_, frameDt) => {
-    const dt = Math.min(Math.max(frameDt, 0), 0.05);
-    elapsedRef.current += dt;
-    for (const wall of TRAFFIC_COLLISION_WALLS) wall.active = false;
-    for (const car of active) {
-      const motion = carsRef.current.get(car.id);
-      const group = groupsRef.current.get(car.id);
-      if (!motion || !group) continue;
-      const currentPose = advanceAlongLoop(car.loop, motion.distance);
-      const axis = Math.abs(Math.sin(currentPose.heading)) > Math.abs(Math.cos(currentPose.heading))
-        ? "horizontal" : "vertical";
-      const mustStop = signalAspect(elapsedRef.current, axis) !== "GREEN";
-      const nextMotion = advanceTrafficMotion(
-        motion, dt, car.cruiseSpeed,
-        distanceToNextStop(motion.distance, car.stops, car.perimeter),
-        mustStop,
-      );
-      carsRef.current.set(car.id, nextMotion);
-      const pose = advanceAlongLoop(car.loop, nextMotion.distance);
-      group.position.set(pose.x, 0, pose.z);
-      const delta = Math.atan2(Math.sin(pose.heading - group.rotation.y), Math.cos(pose.heading - group.rotation.y));
-      group.rotation.y += delta * (1 - Math.exp(-9 * dt));
-      const collider = TRAFFIC_COLLISION_WALLS.find((wall) => wall.id === car.id)!;
-      collider.active = true;
-      const radius = 1.35;
-      collider.bounds.minX = pose.x - radius;
-      collider.bounds.maxX = pose.x + radius;
-      collider.bounds.minZ = pose.z - radius;
-      collider.bounds.maxZ = pose.z + radius;
+const SUBSTEP = 1 / 60;
+
+export function TrafficVehicles({ count = TRAFFIC_SPECS.length }: { count?: number }) {
+  const active = useMemo(() => TRAFFIC_SPECS.slice(0, Math.min(count, TRAFFIC_SPECS.length)), [count]);
+  const sim = useMemo(() => new TrafficSim(active.map((a) => ({ id: a.id, halfLength: a.halfLength }))), [active]);
+  useEffect(() => {
+    trafficRuntime.sim = sim;
+    return () => {
+      if (trafficRuntime.sim === sim) trafficRuntime.sim = null;
+    };
+  }, [sim]);
+  const groupsRef = useRef<Map<string, THREE.Group>>(new Map());
+  const rigsRef = useRef<Map<string, VehicleRig>>(new Map());
+  const spinRef = useRef<Map<string, number>>(new Map());
+  const accRef = useRef(0);
+
+  useFrame((state, frameDt) => {
+    const dt = Math.min(Math.max(frameDt, 0), 0.1);
+    const player = playerAgent();
+    const external: TrafficObstacle[] = [
+      { ...player, radius: player.driving ? 2.2 : 0.45, kind: "player" },
+      ...cityAgents.pedestrians.map((p) => ({ ...p, radius: 0.4, kind: "pedestrian" as const })),
+    ];
+    // Same clock as the signal lamps (StreetLife), so cars obey what is shown.
+    sim.time = state.clock.elapsedTime - dt;
+    accRef.current += dt;
+    while (accRef.current >= SUBSTEP) {
+      sim.step(SUBSTEP, external);
+      accRef.current -= SUBSTEP;
     }
+
+    const agents = cityAgents.cars;
+    agents.length = 0;
+    for (const wall of TRAFFIC_COLLISION_WALLS) wall.active = false;
+    sim.cars.forEach((car, i) => {
+      const pose = sim.pose(car);
+      agents.push({ x: pose.x, z: pose.z, vx: Math.sin(pose.heading) * car.v, vz: Math.cos(pose.heading) * car.v });
+      const group = groupsRef.current.get(car.id);
+      if (group) {
+        group.position.set(pose.x, 0, pose.z);
+        const delta = Math.atan2(Math.sin(pose.heading - group.rotation.y), Math.cos(pose.heading - group.rotation.y));
+        group.rotation.y += delta * (1 - Math.exp(-14 * dt));
+      }
+      const rig = rigsRef.current.get(car.id);
+      if (rig) {
+        const spin = (spinRef.current.get(car.id) ?? 0) + (car.v * dt) / 0.34;
+        spinRef.current.set(car.id, spin);
+        for (const w of [...rig.frontWheels, ...rig.rearWheels]) w.rotation.x = -spin;
+      }
+      const wall = TRAFFIC_COLLISION_WALLS[i];
+      wall.active = true;
+      const r = active[i].halfLength * 0.6;
+      wall.bounds.minX = pose.x - r;
+      wall.bounds.maxX = pose.x + r;
+      wall.bounds.minZ = pose.z - r;
+      wall.bounds.maxZ = pose.z + r;
+    });
   });
 
   return (
     <group>
       {active.map((car) => {
-        const pose = advanceAlongLoop(car.loop, car.startOffset);
+        const c = sim.cars.find((x) => x.id === car.id)!;
+        const pose = sim.pose(c);
         return (
           <group
             key={car.id}
@@ -121,7 +117,11 @@ export function TrafficVehicles({ count = TRAFFIC_CARS.length }: { count?: numbe
               else groupsRef.current.delete(car.id);
             }}
           >
-            <VehicleModel model={car.model} />
+            <VehicleModel model={car.model} paint={car.paint}
+              onRig={(rig) => {
+                if (rig) rigsRef.current.set(car.id, rig);
+                else rigsRef.current.delete(car.id);
+              }} />
           </group>
         );
       })}
