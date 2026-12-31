@@ -32,6 +32,7 @@ const oceanUniforms = {
   uReflection: { value: null as THREE.Texture | null },
   uReflMatrix: { value: new THREE.Matrix4() },
   uReflStrength: { value: 0 },
+  uFlow: { value: 1 },
 };
 
 /** Grid dense near the shoreline (z = BEACH_START_Z) and the centre. */
@@ -141,6 +142,7 @@ function buildOceanMaterial(withWaves: boolean, planar: boolean): THREE.MeshStan
           vec2 u = f * f * (3.0 - 2.0 * f);
           return mix(mix(oHash(i), oHash(i + vec2(1, 0)), u.x), mix(oHash(i + vec2(0, 1)), oHash(i + vec2(1, 1)), u.x), u.y);
         }
+        uniform float uFlow;
         float oFbm(vec2 p) { return oNoise(p) * 0.5 + oNoise(p * 2.1 + 3.7) * 0.3 + oNoise(p * 4.3 - 1.3) * 0.2; }
         float oceanFoam = 0.0;`)
       .replace("#include <color_fragment>", `#include <color_fragment>
@@ -167,6 +169,24 @@ function buildOceanMaterial(withWaves: boolean, planar: boolean): THREE.MeshStan
           float h0 = oFbm(p1) + 0.5 * oFbm(p2);
           float hx = oFbm(p1 + vec2(e, 0.0)) + 0.5 * oFbm(p2 + vec2(e, 0.0));
           float hz = oFbm(p1 + vec2(0.0, e)) + 0.5 * oFbm(p2 + vec2(0.0, e));
+          // Flow map (two-phase advection) in the surf zone: a procedural
+          // flow field of backwash toward the sea plus a longshore current
+          // whose strength varies along the beach, advecting the detail.
+          float flowMask = uFlow * (1.0 - smoothstep(0.4, 3.5, oceanDepth(vOceanPos.z)));
+          if (flowMask > 0.01) {
+            vec2 flowDir = vec2(0.55 * (oNoise(vOceanPos.xz * 0.03) * 2.0 - 1.0) + 0.25, 0.7 + 0.3 * oNoise(vOceanPos.xz * 0.05 + 7.0));
+            float ph0 = fract(uTime * 0.18);
+            float ph1 = fract(uTime * 0.18 + 0.5);
+            float wFlow = abs(ph0 * 2.0 - 1.0);
+            vec2 q0 = vOceanPos.xz * 0.9 - flowDir * ph0 * 2.2;
+            vec2 q1 = vOceanPos.xz * 0.9 - flowDir * ph1 * 2.2 + 0.37;
+            float f0 = mix(oFbm(q0), oFbm(q1), wFlow);
+            float fx = mix(oFbm(q0 + vec2(e, 0.0)), oFbm(q1 + vec2(e, 0.0)), wFlow);
+            float fz = mix(oFbm(q0 + vec2(0.0, e)), oFbm(q1 + vec2(0.0, e)), wFlow);
+            h0 = mix(h0, f0 * 1.5, flowMask);
+            hx = mix(hx, fx * 1.5, flowMask);
+            hz = mix(hz, fz * 1.5, flowMask);
+          }
           float strength = (0.18 + 0.25 * uWind) * (1.0 - oceanFoam);
           vec3 wn = normalize(vec3(-(hx - h0) / e * strength, 1.0, -(hz - h0) / e * strength));
           vec3 viewTilt = (viewMatrix * vec4(wn - vec3(0.0, 1.0, 0.0), 0.0)).xyz;
@@ -280,9 +300,18 @@ export function Ocean({ quality, reflectionScale = 0 }: { quality: "flat" | "wav
     const wind = environmentRuntime.wind;
     oceanUniforms.uWind.value = wind;
     oceanUniforms.uWaveScale.value = 0.55 + wind * 1.1;
+    oceanUniforms.uFlow.value = useSettingsStore.getState().graphics.waterFlow ? 1 : 0;
     const enabled = mirror && useSettingsStore.getState().graphics.reflections;
     oceanUniforms.uReflStrength.value = enabled ? 1 : 0;
     if (!enabled || !mesh.current) return;
+    // Skip the mirror pass when no water is in view (e.g. looking inland).
+    camera.updateMatrixWorld();
+    viewProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    frustum.setFromProjectionMatrix(viewProj);
+    if (!frustum.intersectsBox(WATER_BOX)) {
+      reflectionStats.skipped++;
+      return;
+    }
     if (!mirror.update(camera as THREE.PerspectiveCamera)) {
       oceanUniforms.uReflStrength.value = 0;
       return;
@@ -327,4 +356,8 @@ export function Ocean({ quality, reflectionScale = 0 }: { quality: "flat" | "wav
 export const REFLECTION_SKY_LAYER = 5;
 
 /** Read by the debug bridge / browser checks. */
-export const reflectionStats = { frames: 0 };
+export const reflectionStats = { frames: 0, skipped: 0 };
+
+const WATER_BOX = new THREE.Box3(new THREE.Vector3(-1800, WATER_LEVEL - 2, BEACH_START_Z - 4), new THREE.Vector3(1800, WATER_LEVEL + 2, BEACH_START_Z + 1700));
+const frustum = new THREE.Frustum();
+const viewProj = new THREE.Matrix4();

@@ -28,6 +28,10 @@ export interface GraphicsToggles {
   volumetricClouds: boolean;
   /** Dust, spray and mist particles (MEDIUM and above). */
   particles: boolean;
+  /** Shader-bevelled building edges (all presets). */
+  edgeBevel: boolean;
+  /** Flow-mapped surf-zone water (all presets with waves). */
+  waterFlow: boolean;
 }
 
 export interface PlayerSettings {
@@ -64,6 +68,8 @@ export const DEFAULT_SETTINGS: PlayerSettings = {
     pcss: true,
     volumetricClouds: true,
     particles: true,
+    edgeBevel: true,
+    waterFlow: true,
   },
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSettingsStore } from "@/state/useSettingsStore";
 import { useEffect, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -22,7 +23,7 @@ import { environmentRuntime } from "@/world/environment/environmentRuntime";
  *  - night: a deterministic random subset of windows lit (HDR emissive,
  *    feeds bloom), more lit in the evening than late at night.
  */
-const facadeUniforms = { uNight: { value: 0 }, uLitFraction: { value: 0 } };
+const facadeUniforms = { uNight: { value: 0 }, uLitFraction: { value: 0 }, uBevel: { value: 1 } };
 
 const STYLE_CONFIG: Record<FacadeStyle, { slot: SurfaceSlot; tile: number; tint: string; bay: number; winX: [number, number]; winY: [number, number] }> = {
   glass: { slot: "concrete", tile: 3, tint: "#c8ccd0", bay: 1.5, winX: [0.06, 0.94], winY: [0.08, 0.94] },
@@ -36,6 +37,7 @@ function applyFacadePatch(mat: THREE.MeshStandardMaterial, style: FacadeStyle): 
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uNight = facadeUniforms.uNight;
     shader.uniforms.uLitFraction = facadeUniforms.uLitFraction;
+    shader.uniforms.uBevel = facadeUniforms.uBevel;
     // Style parameters are uniforms: all four facade styles share one program.
     shader.uniforms.uBay = { value: c.bay };
     shader.uniforms.uWin = { value: new THREE.Vector4(c.winX[0], c.winX[1], c.winY[0], c.winY[1]) };
@@ -46,7 +48,8 @@ function applyFacadePatch(mat: THREE.MeshStandardMaterial, style: FacadeStyle): 
         varying vec2 vFacadeUv;
         varying vec2 vFacadeSize;
         varying float vFacadeRoof;
-        varying vec4 vFacadeData;`)
+        varying vec4 vFacadeData;
+        varying vec3 vFacadeTangent;`)
       .replace("#include <worldpos_vertex>", `#include <worldpos_vertex>
         vec3 fs = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
         vec3 fl = position * fs;
@@ -54,11 +57,15 @@ function applyFacadePatch(mat: THREE.MeshStandardMaterial, style: FacadeStyle): 
         vFacadeRoof = step(0.5, fn.y);
         if (abs(fn.x) > 0.5) { vFacadeUv = vec2(fl.z * sign(fn.x) + fs.z * 0.5, fl.y + fs.y * 0.5); vFacadeSize = vec2(fs.z, fs.y); }
         else { vFacadeUv = vec2(-fl.x * sign(fn.z) + fs.x * 0.5, fl.y + fs.y * 0.5); vFacadeSize = vec2(fs.x, fs.y); }
-        vFacadeData = aFacade;`);
+        vFacadeData = aFacade;
+        // World direction of increasing facade u (for the edge bevel).
+        vec3 localT = abs(fn.x) > 0.5 ? vec3(0.0, 0.0, sign(fn.x)) : vec3(-sign(fn.z), 0.0, 0.0);
+        vFacadeTangent = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * localT);`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
         uniform float uNight;
         uniform float uLitFraction;
+        uniform float uBevel;
         uniform float uBay;
         uniform vec4 uWin;
         uniform float uCurtainWall;
@@ -66,6 +73,7 @@ function applyFacadePatch(mat: THREE.MeshStandardMaterial, style: FacadeStyle): 
         varying vec2 vFacadeSize;
         varying float vFacadeRoof;
         varying vec4 vFacadeData;
+        varying vec3 vFacadeTangent;
         float fHash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 45.164))) * 43758.5453); }
         float facadeGlass = 0.0;
         float facadeFrame = 0.0;
@@ -137,7 +145,23 @@ function applyFacadePatch(mat: THREE.MeshStandardMaterial, style: FacadeStyle): 
           vec3 lamp = mix(vec3(1.0, 0.74, 0.45), vec3(0.85, 0.92, 1.0), step(0.7, facadeWarm));
           totalEmissiveRadiance += lamp * facadeLit * uNight * 1.2;
         }
-        totalEmissiveRadiance += facadeSignColor * facadeSign * (0.15 + 1.35 * uNight);`);
+        totalEmissiveRadiance += facadeSignColor * facadeSign * (0.15 + 1.35 * uNight);`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+        // Bevelled edges (shader bevel, no extra geometry): within 12 cm of
+        // a vertical corner or the parapet the normal turns up to 45° toward
+        // the neighbouring face, so corners catch light like a chamfer.
+        if (vFacadeRoof < 0.5 && uBevel > 0.5) {
+          const float BEVEL = 0.12;
+          float eL = vFacadeUv.x, eR = vFacadeSize.x - vFacadeUv.x, eT = vFacadeSize.y - vFacadeUv.y;
+          vec3 tView = normalize((viewMatrix * vec4(vFacadeTangent, 0.0)).xyz);
+          vec3 upView = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+          float wL = 1.0 - smoothstep(0.0, BEVEL, eL);
+          float wR = 1.0 - smoothstep(0.0, BEVEL, eR);
+          float wT = 1.0 - smoothstep(0.0, BEVEL, eT);
+          normal = normalize(normal - tView * wL + tView * wR + upView * wT);
+          // Slight wear: exposed edges read a touch lighter.
+          diffuseColor.rgb *= 1.0 + 0.16 * max(max(wL, wR), wT) * (1.0 - facadeGlass);
+        }`);
   };
 }
 
@@ -248,6 +272,7 @@ export function ProceduralBuildings() {
     const h = environmentRuntime.hours;
     const evening = h >= 17 || h < 1 ? 0.55 : h >= 1 && h < 5 ? 0.18 : 0.35;
     facadeUniforms.uLitFraction.value = evening;
+    facadeUniforms.uBevel.value = useSettingsStore.getState().graphics.edgeBevel ? 1 : 0;
   });
 
   return (

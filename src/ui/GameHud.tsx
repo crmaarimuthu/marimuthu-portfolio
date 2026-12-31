@@ -197,6 +197,8 @@ const GRAPHICS_LABELS: Record<keyof GraphicsToggles, string> = {
   pcss: "Contact-hardening shadows (HIGH+)",
   volumetricClouds: "Ray-marched clouds (HIGH+)",
   particles: "Dust, spray and mist (MEDIUM+)",
+  edgeBevel: "Bevelled building edges",
+  waterFlow: "Surf-zone water flow",
 };
 
 type Tab = "graphics" | "controls" | "camera" | "world" | "credits";
