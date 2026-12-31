@@ -91,15 +91,17 @@ export function Scene() {
     <div style={{ position: "fixed", inset: 0, background: "#0b0d10" }}>
       <Suspense fallback={<LoadingScreen />}>
         <Canvas
-          shadows={profile.shadows}
+          // "percentage" = PCFShadowMap. A boolean makes R3F reset the type to
+          // the deprecated PCFSoftShadowMap on every Canvas re-render (e.g.
+          // the warm-up frameloop switch), which compiled every lit shader
+          // twice: once per shadow-map type.
+          shadows={profile.shadows ? "percentage" : false}
           dpr={[1, dprCap]}
           gl={{ antialias: profile.antialias, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
             gl.outputColorSpace = THREE.SRGBColorSpace;
             gl.toneMapping = THREE.ACESFilmicToneMapping;
             // Exposure is driven every frame by WorldEnvironment (auto exposure).
-            // PCFSoftShadowMap is deprecated in three r185; PCF + shadow.radius instead.
-            gl.shadowMap.type = THREE.PCFShadowMap;
             // getProgramInfoLog/LINK_STATUS queries force a synchronous wait on
             // every shader link; keep them for development only.
             gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
