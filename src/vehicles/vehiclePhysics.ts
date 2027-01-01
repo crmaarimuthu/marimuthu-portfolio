@@ -126,6 +126,9 @@ export const TRUCK_SPEC: VehicleSpec = spec({
   maxForwardSpeed: 27, maxReverseSpeed: 5,
 });
 
+/** Push-back acceleration (m/s²) for a vehicle without a reverse gear. */
+const RIDER_PUSH_ACCEL = 1.0;
+
 export const MOTORCYCLE_SPEC: VehicleSpec = spec({
   mass: 270, wheelbase: 1.45, cgToFront: 0.72, cgHeight: 0.62,
   maxSteer: 0.5, steerSpeed: 3.2, mu: 1.1, corneringStiffness: 11, drive: "rwd",
@@ -240,7 +243,11 @@ function integrate(st: VehicleState, control: VehicleControlInput, s: VehicleSpe
   // --- Longitudinal forces.
   let fDrive = 0;
   if (driveCommand !== 0) {
-    const wheelForce = (engineTorque(rpm, s) * ratio * s.finalDrive * DRIVETRAIN_EFFICIENCY) / s.wheelRadius;
+    // No reverse gear (the motorcycle): the rider paddles it back with
+    // their feet, ~1 m/s² up to maxReverseSpeed. It used to creep at 0.22 m/s.
+    const wheelForce = gear < 0 && ratio === 0
+      ? s.mass * RIDER_PUSH_ACCEL
+      : (engineTorque(rpm, s) * ratio * s.finalDrive * DRIVETRAIN_EFFICIENCY) / s.wheelRadius;
     fDrive = wheelForce * driveCommand * limiter * shifting;
     // Governors: city top speed and reverse speed.
     if (fDrive > 0) fDrive *= clamp((s.maxForwardSpeed - u) / 3, 0, 1);

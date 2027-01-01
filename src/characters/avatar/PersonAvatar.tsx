@@ -222,8 +222,11 @@ export function PersonAvatar({
       root.position.z = 0;
       // Seated (car) or astride (motorcycle): hips to the seat, then IK.
       const seat = getSeatPose?.();
-      if (seat && seat.weight > 0.001 && seatBonesRef.current) applySeatPose(root, seatBonesRef.current, seat);
-      if (debugKey) avatarRuntime[debugKey].seat = seat ? +seat.weight.toFixed(3) : 0;
+      const reach = seat && seat.weight > 0.001 && seatBonesRef.current ? applySeatPose(root, seatBonesRef.current, seat) : null;
+      if (debugKey) {
+        avatarRuntime[debugKey].seat = seat ? +seat.weight.toFixed(3) : 0;
+        avatarRuntime[debugKey].seatError = reach;
+      }
     }
   });
 
@@ -233,7 +236,14 @@ export function PersonAvatar({
 type GltfLike = { scene: THREE.Object3D; animations: THREE.AnimationClip[] };
 
 /** Debug view of avatars that set `debugKey` (read by WorldDebugBridge). */
-export const avatarRuntime: Record<string, { mocap: boolean; speed: number; weights: Record<string, number>; jumpPhase: string | null; seat?: number }> = {};
+export const avatarRuntime: Record<string, { mocap: boolean; speed: number; weights: Record<string, number>; jumpPhase: string | null; seat?: number; seatError?: SeatReachError | null }> = {};
+
+/** After the seat IK: how far (m) each hand and foot ended from its target. */
+export interface SeatReachError {
+  handL: number; handR: number; footL: number; footR: number;
+  /** Shoulder → hand target distance and the arm's length (upper + fore), m. */
+  shoulderL: number; shoulderR: number; arm: number;
+}
 
 /**
  * World-space targets for a seated driver or a rider. `weight` blends
@@ -260,10 +270,18 @@ interface SeatBones {
   hip: THREE.Bone;
   spine: THREE.Bone | null;
   spine2: THREE.Bone | null;
+  neck: THREE.Bone | null;
   legL: [THREE.Bone, THREE.Bone, THREE.Bone];
   legR: [THREE.Bone, THREE.Bone, THREE.Bone];
   armL: [THREE.Bone, THREE.Bone, THREE.Bone];
   armR: [THREE.Bone, THREE.Bone, THREE.Bone];
+  /**
+   * Pelvis, spine, neck and clavicles with their bind-pose local rotations.
+   * The idle capture stands arms-crossed with a turned torso; solved from
+   * that pose the right shoulder was 0.70 m from the wheel rim with a
+   * 0.525 m arm (measured), so the hand stopped 15-17 cm short.
+   */
+  posture: { bone: THREE.Bone; rest: THREE.Quaternion }[];
 }
 
 /** Renderpeople names end in _hip, _spine_01, _upperleg_l, _lowerleg_l, _foot_l, _upperarm_l, _lowerarm_l, _hand_l. */
@@ -271,7 +289,7 @@ function findSeatBones(root: THREE.Object3D): SeatBones | null {
   const byEnd = new Map<string, THREE.Bone>();
   root.traverse((o) => {
     if (!(o as THREE.Bone).isBone) return;
-    const m = /_(hip|spine_01|spine_02|upperleg_[lr]|lowerleg_[lr]|foot_[lr]|upperarm_[lr]|lowerarm_[lr]|hand_[lr])$/.exec(o.name);
+    const m = /_(hip|spine_01|spine_02|spine_03|neck|head|shoulder_[lr]|upperleg_[lr]|lowerleg_[lr]|foot_[lr]|upperarm_[lr]|lowerarm_[lr]|hand_[lr])$/.exec(o.name);
     if (m && !byEnd.has(m[1])) byEnd.set(m[1], o as THREE.Bone);
   });
   const g = (k: string) => byEnd.get(k);
@@ -283,14 +301,45 @@ function findSeatBones(root: THREE.Object3D): SeatBones | null {
   const legL = chain("upperleg_l", "lowerleg_l", "foot_l"), legR = chain("upperleg_r", "lowerleg_r", "foot_r");
   const armL = chain("upperarm_l", "lowerarm_l", "hand_l"), armR = chain("upperarm_r", "lowerarm_r", "hand_r");
   if (!hip || !legL || !legR || !armL || !armR) return null;
-  return { hip, spine: g("spine_01") ?? null, spine2: g("spine_02") ?? null, legL, legR, armL, armR };
+  const posture = bindPosture(root, ["hip", "spine_01", "spine_02", "spine_03", "neck", "head", "shoulder_l", "shoulder_r"].map(g));
+  return { hip, spine: g("spine_01") ?? null, spine2: g("spine_02") ?? null, neck: g("neck") ?? null, legL, legR, armL, armR, posture };
 }
+
+/** Bind-pose local rotations of `bones`, from the skeleton's inverse bind matrices. */
+function bindPosture(root: THREE.Object3D, bones: (THREE.Bone | undefined)[]): { bone: THREE.Bone; rest: THREE.Quaternion }[] {
+  let sk: THREE.Skeleton | null = null;
+  root.traverse((o) => {
+    if (!sk && (o as THREE.SkinnedMesh).isSkinnedMesh) sk = (o as THREE.SkinnedMesh).skeleton;
+  });
+  const skeleton = sk as THREE.Skeleton | null;
+  if (!skeleton) return [];
+  const bindWorld = (b: THREE.Object3D) => {
+    const i = skeleton.bones.indexOf(b as THREE.Bone);
+    return i >= 0 ? skeleton.boneInverses[i].clone().invert() : null;
+  };
+  const out: { bone: THREE.Bone; rest: THREE.Quaternion }[] = [];
+  const pos = new THREE.Vector3(), scl = new THREE.Vector3();
+  for (const bone of bones) {
+    if (!bone || !bone.parent) continue;
+    const self = bindWorld(bone), parent = bindWorld(bone.parent);
+    if (!self || !parent) continue;
+    const rest = new THREE.Quaternion();
+    parent.invert().multiply(self).decompose(pos, rest, scl);
+    out.push({ bone, rest });
+  }
+  return out;
+}
+
+/** Most extra forward lean (rad) the seat pose may add to reach the wheel or grips. */
+const MAX_REACH_LEAN = 0.6;
 
 const seatTmp = { hip: new THREE.Vector3(), goal: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(), pole: new THREE.Vector3(), side: new THREE.Vector3(), shoulder: new THREE.Vector3() };
 
-function applySeatPose(root: THREE.Group, bones: SeatBones, seat: SeatPose): void {
+function applySeatPose(root: THREE.Group, bones: SeatBones, seat: SeatPose): SeatReachError {
   const w = Math.min(1, seat.weight);
   const t = seatTmp;
+  // 0. Square the pelvis and torso (bind pose) before leaning and reaching.
+  for (const { bone, rest } of bones.posture) bone.quaternion.slerp(rest, w);
   root.updateMatrixWorld(true);
   // 1. Hips onto the seat: shift the visual root by the world offset.
   bones.hip.getWorldPosition(t.hip);
@@ -305,10 +354,36 @@ function applySeatPose(root: THREE.Group, bones: SeatBones, seat: SeatPose): voi
   t.side.crossVectors(seat.up, seat.forward).normalize(); // vehicle left
   // Spread over two vertebrae so the back curves instead of hinging.
   const spines = [bones.spine, bones.spine2].filter((b): b is THREE.Bone => b !== null);
-  for (const sp of spines) {
-    rotateBoneWorld(sp, t.side, (seat.pitch * w) / spines.length);
-    rotateBoneWorld(sp, seat.forward, (seat.roll * w) / spines.length);
+  const rest = spines.map((sp) => sp.quaternion.clone());
+  const lean = (pitch: number) => {
+    spines.forEach((sp, i) => sp.quaternion.copy(rest[i]));
+    for (const sp of spines) rotateBoneWorld(sp, t.side, (pitch * w) / spines.length);
+  };
+  // Lean further forward only as much as it takes to bring the grips within
+  // reach (88 % of the arm, elbows bent): bodies and seats differ per model.
+  const arm = bones.armL[0].getWorldPosition(t.a).distanceTo(bones.armL[1].getWorldPosition(t.b))
+    + bones.armL[1].getWorldPosition(t.a).distanceTo(bones.armL[2].getWorldPosition(t.b));
+  t.goal.addVectors(seat.handL, seat.handR).multiplyScalar(0.5);
+  const shortfall = () => {
+    bones.armL[0].getWorldPosition(t.a);
+    bones.armR[0].getWorldPosition(t.b);
+    return t.a.add(t.b).multiplyScalar(0.5).distanceTo(t.goal) - 0.88 * arm;
+  };
+  let pitch = seat.pitch;
+  lean(pitch);
+  if (shortfall() > 0) {
+    let lo = seat.pitch, hi = seat.pitch + MAX_REACH_LEAN;
+    for (let i = 0; i < 6; i++) {
+      const mid = (lo + hi) / 2;
+      lean(mid);
+      if (shortfall() > 0) lo = mid; else hi = mid;
+    }
+    pitch = hi;
+    lean(pitch);
   }
+  // Keep the gaze roughly level: the neck takes back most of the lean.
+  if (bones.neck) rotateBoneWorld(bones.neck, t.side, -0.6 * pitch * w);
+  for (const sp of spines) rotateBoneWorld(sp, seat.forward, (seat.roll * w) / spines.length);
   // 3. Legs: knees point forward and up.
   for (const [leg, foot] of [[bones.legL, seat.footL], [bones.legR, seat.footR]] as const) {
     leg[0].getWorldPosition(t.a);
@@ -321,6 +396,12 @@ function applySeatPose(root: THREE.Group, bones: SeatBones, seat: SeatPose): voi
     t.pole.copy(t.shoulder).addScaledVector(t.side, 0.55 * sign).addScaledVector(seat.up, -0.6).addScaledVector(seat.forward, -0.15);
     solveTwoBoneIK(arm[0], arm[1], arm[2], hand, t.pole, w);
   }
+  // 5. Residual reach error, for the browser checks.
+  const gap = (bone: THREE.Bone, target: THREE.Vector3) => +bone.getWorldPosition(t.a).distanceTo(target).toFixed(3);
+  return {
+    handL: gap(bones.armL[2], seat.handL), handR: gap(bones.armR[2], seat.handR), footL: gap(bones.legL[2], seat.footL), footR: gap(bones.legR[2], seat.footR),
+    shoulderL: gap(bones.armL[0], seat.handL), shoulderR: gap(bones.armR[0], seat.handR), arm: +arm.toFixed(3),
+  };
 }
 
 interface Actions {

@@ -100,6 +100,14 @@ describe("longitudinal dynamics", () => {
     expect(s.z).toBeLessThan(0);
   });
 
+  // Regression (live audit): the bike has no reverse gear and crept back at 0.22 m/s.
+  it("a motorcycle is paddled backwards, up to its reverse speed", () => {
+    const s = run(AT_REST, { throttle: -1, steer: 0 }, 4, MOTORCYCLE_SPEC);
+    expect(s.speed).toBeLessThan(-1.5);
+    expect(s.speed).toBeGreaterThanOrEqual(-MOTORCYCLE_SPEC.maxReverseSpeed - 0.1);
+    expect(s.z).toBeLessThan(-2);
+  });
+
   it("braking transfers weight forward (negative accel) while accelerating transfers it back", () => {
     const moving = run(AT_REST, { throttle: 1, steer: 0 }, 3);
     expect(moving.accel).toBeGreaterThan(0);

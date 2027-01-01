@@ -60,7 +60,8 @@ export function currentSeatPose(): SeatPose | null {
   // Riders tuck toward the bars (and lean a little further into turns than
   // the bike); drivers recline against the seat back. + pitch = forward.
   const bike = r.anchors.kind === "bike";
-  pose.pitch = (bike ? 0.7 : -0.24) + 0.12 * r.braking;
+  // Sport-bike tuck (~46°) keeps the grips within reach; cars recline.
+  pose.pitch = (bike ? 0.8 : -0.24) + 0.12 * r.braking;
   pose.roll = bike ? r.lean * 0.35 : 0;
   return pose;
 }

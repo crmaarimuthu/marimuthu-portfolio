@@ -88,7 +88,10 @@ for (const [id, file] of Object.entries(FILES)) {
     entry.gripL = r3([half, gripY, gripZ]);
     entry.gripR = r3([-half, gripY, gripZ]);
     // Seat: over the rear of the tank, the hull's top behind the fork.
-    entry.hip = r3([0, hull.max[1] - 0.12, gripZ - 0.62]);
+    // 0.5 m behind the grips: at 0.62 m the shoulders were 0.67 m from the
+    // grips with a 0.525 m arm (measured in the browser); the seat pose
+    // also leans further forward as needed (PersonAvatar applySeatPose).
+    entry.hip = r3([0, hull.max[1] - 0.12, gripZ - 0.5]);
     const pegY = (rear.max[1] - rear.min[1]) * 0.42;
     entry.footL = r3([0.19, pegY, entry.hip[2] + 0.16]);
     entry.footR = r3([-0.19, pegY, entry.hip[2] + 0.16]);
@@ -113,7 +116,9 @@ for (const [id, file] of Object.entries(FILES)) {
     const seat = seatNodes.length ? xfBox(boxOfNode(seatNodes[0])) : null;
     if (seat) entry.seatBox = { min: r3(seat.min), max: r3(seat.max) };
     // Sports-car H-point sits about 10 cm above the cushion's underside.
-    const hip = seat ? [c[0], seat.min[1] + 0.1, c[2] - 0.5] : [c[0], c[1] - 0.33, c[2] - 0.5];
+    // 0.45 m behind the wheel centre: at 0.5 m the shoulders were 0.61 m from
+    // the rim with a 0.525 m arm (measured in the browser).
+    const hip = seat ? [c[0], seat.min[1] + 0.1, c[2] - 0.45] : [c[0], c[1] - 0.33, c[2] - 0.45];
     entry.hip = r3(hip);
     entry.footL = r3([c[0] + 0.12, Math.max(0.15, hip[1] - 0.38), c[2] + 0.3]);
     entry.footR = r3([c[0] - 0.12, Math.max(0.15, hip[1] - 0.38), c[2] + 0.3]);
