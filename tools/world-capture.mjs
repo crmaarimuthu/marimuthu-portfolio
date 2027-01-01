@@ -259,6 +259,23 @@ if (hasDebug) {
   await shot("11-drive-stop");
   report.driving = await frameStats(120);
 
+  // Horn: park the driven car 5 m from a pedestrian, hold H, and check the
+  // horn sounded and walkers nearby reacted (AI startle).
+  const ped = await page.evaluate(() => window.__WORLD_DEBUG__.state().pedestrians?.[0] ?? null);
+  const hornBefore = await debugState();
+  if (ped) await page.evaluate(({ x, z }) => window.__WORLD_DEBUG__.placeDrivenVehicle(x + 5, z, 0), ped);
+  await page.waitForTimeout(300);
+  await page.keyboard.down("KeyH");
+  await page.waitForTimeout(600);
+  const hornDuring = await debugState();
+  await page.keyboard.up("KeyH");
+  report.scenarios.horn = {
+    pedestrian: ped,
+    hornsBefore: hornBefore.audio?.horns ?? null, hornsAfter: hornDuring.audio?.horns ?? null,
+    startlesBefore: hornBefore.ai?.startles ?? null, startlesAfter: hornDuring.ai?.startles ?? null,
+    alarmedDuring: hornDuring.ai?.alarmed ?? null,
+  };
+
   // Systems added in this branch: audio after a user gesture, moving
   // traffic, distance streaming of an interior, the realistic car model,
   // GPU particles and the PCSS shadow patch.

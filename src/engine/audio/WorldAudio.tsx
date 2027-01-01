@@ -11,7 +11,14 @@ import { useGameStore } from "@/state/useGameStore";
 import { useOfficeStore } from "@/state/useOfficeStore";
 import { useCityTravelStore } from "@/state/useCityTravelStore";
 import { computeMix, masterGain } from "./audioMix";
-import { applyMix, ensureStarted, stopAudio } from "./AudioEngine";
+import { applyMix, ensureStarted, playTrafficHorn, setPlayerHorn, stopAudio } from "./AudioEngine";
+import { worldEvents } from "@/engine/core/worldEvents";
+
+function listenerPosition(): { x: number; z: number } {
+  if (vehicleRuntime.drivingId) return { x: vehicleRuntime.x, z: vehicleRuntime.z };
+  const l = playerRuntime.locomotion;
+  return { x: l.x, z: l.z };
+}
 
 /**
  * Feeds world state into the procedural audio engine at ~30 Hz. The audio
@@ -23,9 +30,16 @@ export function WorldAudio() {
     const start = () => ensureStarted();
     window.addEventListener("pointerdown", start);
     window.addEventListener("keydown", start);
+    const offHorn = worldEvents.on("horn", ({ active }) => setPlayerHorn(active));
+    const offTrafficHorn = worldEvents.on("traffic-horn", ({ x, z }) => {
+      const l = listenerPosition();
+      playTrafficHorn(Math.hypot(x - l.x, z - l.z));
+    });
     return () => {
       window.removeEventListener("pointerdown", start);
       window.removeEventListener("keydown", start);
+      offHorn();
+      offTrafficHorn();
       stopAudio();
     };
   }, []);

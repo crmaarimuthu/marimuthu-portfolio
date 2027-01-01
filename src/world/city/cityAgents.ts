@@ -11,6 +11,8 @@ export interface AgentPoint { x: number; z: number; vx: number; vz: number }
 export const cityAgents = {
   cars: [] as AgentPoint[],
   pedestrians: [] as AgentPoint[],
+  /** AI reaction counters for the debug bridge and browser checks. */
+  stats: { honks: 0, startles: 0, alarmed: 0 },
 };
 
 /** The player as one moving point: the driven vehicle, or the person on foot. */

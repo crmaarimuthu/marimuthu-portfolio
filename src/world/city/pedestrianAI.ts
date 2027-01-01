@@ -11,6 +11,13 @@
  * - Avoidance: neighbours and the player within PERSONAL_SPACE ahead push
  *   the walker sideways (bounded to the sidewalk width) and slow it; a
  *   blocked walker waits instead of walking through.
+ * - Vehicle threat: each car's closest approach is predicted over the
+ *   next THREAT_HORIZON_S seconds. A walker the car would pass within
+ *   THREAT_RADIUS_M of becomes alarmed: on a crossing it hurries to the
+ *   far kerb; on a sidewalk (someone driving on the pavement) it steps to
+ *   the side away from the car's path and hesitates.
+ * - Startle: a horn nearby alarms walkers within its radius for a moment
+ *   (they speed up and keep clear of the kerb).
  */
 export interface Vec2 { x: number; z: number }
 
@@ -100,12 +107,46 @@ export interface PedState {
   lateral: number;
   /** Waiting at a kerb for a gap. */
   waitingToCross: boolean;
+  /** Seconds of alarm left (vehicle threat or horn). */
+  alarm: number;
+  /** Lateral direction (+1 right, -1 left) to keep while alarmed. */
+  evadeSide: number;
   rng: number;
 }
 
 export interface MovingThing { x: number; z: number; vx: number; vz: number }
 
 export const CROSS_GAP_M = 22;
+export const THREAT_HORIZON_S = 1.8;
+export const THREAT_RADIUS_M = 2.4;
+/** Slower vehicles are walking-pace manoeuvres, not a threat. */
+const THREAT_MIN_SPEED = 2;
+const ALARM_HOLD_S = 1.4;
+
+/**
+ * Closest approach of a vehicle to a walker: time until it (t, s), the
+ * miss distance, and the unit direction that leads away from the
+ * vehicle's path. Null when the vehicle is slow, receding, too far in
+ * time, or passes wide.
+ */
+export function vehicleThreat(pos: Vec2, c: MovingThing): { t: number; miss: number; away: Vec2 } | null {
+  const v2 = c.vx * c.vx + c.vz * c.vz;
+  if (v2 < THREAT_MIN_SPEED * THREAT_MIN_SPEED) return null;
+  const rx = pos.x - c.x;
+  const rz = pos.z - c.z;
+  const t = (rx * c.vx + rz * c.vz) / v2;
+  if (t < 0 || t > THREAT_HORIZON_S) return null;
+  // Walker relative to the point where the vehicle passes closest.
+  const cx = rx - c.vx * t;
+  const cz = rz - c.vz * t;
+  const miss = Math.hypot(cx, cz);
+  if (miss > THREAT_RADIUS_M) return null;
+  const vl = Math.sqrt(v2);
+  let ax = -c.vz / vl;
+  let az = c.vx / vl;
+  if (ax * cx + az * cz < 0) { ax = -ax; az = -az; }
+  return { t, miss, away: { x: ax, z: az } };
+}
 const PERSONAL_SPACE = 1.4;
 
 function rand(p: PedState): number {
@@ -148,6 +189,8 @@ export class PedestrianSim {
         baseSpeed: 1.25 + ((i * 13) % 7) * 0.06,
         lateral: ((i % 3) - 1) * 0.35,
         waitingToCross: false,
+        alarm: 0,
+        evadeSide: 1,
         rng: seed * 977 + i * 131,
       });
     }
@@ -165,6 +208,27 @@ export class PedestrianSim {
     p.s = 0;
   }
 
+  /** A horn (or similar) at x, z: walkers within radius metres are alarmed. */
+  startle(x: number, z: number, radius: number): number {
+    let n = 0;
+    for (const p of this.peds) {
+      const here = this.pose(p);
+      if (Math.hypot(here.x - x, here.z - z) > radius) continue;
+      // Keep to the side of the walkway away from the noise.
+      const rx = -Math.cos(here.heading);
+      const rz = Math.sin(here.heading);
+      p.evadeSide = (here.x - x) * rx + (here.z - z) * rz >= 0 ? 1 : -1;
+      p.alarm = Math.max(p.alarm, ALARM_HOLD_S);
+      n++;
+    }
+    return n;
+  }
+
+  /** Walkers currently alarmed (debug bridge / browser checks). */
+  alarmedCount(): number {
+    return this.peds.reduce((n, p) => n + (p.alarm > 0 ? 1 : 0), 0);
+  }
+
   step(dt: number, cars: MovingThing[], player: Vec2 | null): void {
     if (!(dt > 0)) return;
     const poses = this.peds.map((p) => this.pose(p));
@@ -174,9 +238,28 @@ export class PedestrianSim {
       const here = poses[k];
       const fx = Math.sin(here.heading);
       const fz = Math.cos(here.heading);
+      // Right of travel, the +lateral direction (poseOnEdge).
+      const rx = -fz;
+      const rz = fx;
+
+      // Vehicle threat: the most urgent predicted near miss.
+      let threat: ReturnType<typeof vehicleThreat> = null;
+      for (const c of cars) {
+        const th = vehicleThreat(here, c);
+        if (th && (!threat || th.t < threat.t)) threat = th;
+      }
+      if (threat) {
+        const side = threat.away.x * rx + threat.away.z * rz;
+        // Along the walker's own line (head-on or from behind): keep the side it is on.
+        p.evadeSide = Math.abs(side) > 0.2 ? Math.sign(side) : p.lateral >= 0 ? 1 : -1;
+        p.alarm = ALARM_HOLD_S;
+      } else {
+        p.alarm = Math.max(0, p.alarm - dt);
+      }
+      const alarmed = p.alarm > 0;
 
       if (edge.crossing && p.s < 0.05) {
-        p.waitingToCross = !crossingClear(edge, cars);
+        p.waitingToCross = alarmed || !crossingClear(edge, cars);
         if (p.waitingToCross) {
           p.speed = 0;
           continue;
@@ -202,13 +285,18 @@ export class PedestrianSim {
         push += (side >= 0 ? -1 : 1) * (1 - dist / (PERSONAL_SPACE * 1.6));
         if (ahead > 0 && Math.abs(side) < 0.55) slow = Math.min(slow, Math.max(0, (ahead - 0.6) / PERSONAL_SPACE));
       }
+      // Alarmed on a walkway: side-step to the edge away from the danger.
+      if (alarmed && !edge.crossing) push += p.evadeSide * 2;
       const targetLateral = Math.max(-edge.halfWidth, Math.min(edge.halfWidth, p.lateral + push * 0.8));
-      p.lateral += (targetLateral - p.lateral) * Math.min(1, dt * 3);
+      p.lateral += (targetLateral - p.lateral) * Math.min(1, dt * (alarmed ? 6 : 3));
       // Drift back toward a personal lane when unobstructed.
       if (push === 0) p.lateral += (((k % 3) - 1) * 0.35 - p.lateral) * Math.min(1, dt * 0.5);
 
-      const targetSpeed = p.baseSpeed * slow * (edge.crossing ? 1.15 : 1);
-      p.speed += (targetSpeed - p.speed) * Math.min(1, dt * 4);
+      // Alarmed: hurry across a road (jog, about 2.6 m/s); on a walkway a
+      // car in the way means hesitate while stepping aside.
+      const alarmFactor = !alarmed ? 1 : edge.crossing ? 2.1 : threat ? 0.35 : 1.3;
+      const targetSpeed = p.baseSpeed * slow * (edge.crossing ? 1.15 : 1) * alarmFactor;
+      p.speed += (targetSpeed - p.speed) * Math.min(1, dt * (alarmed ? 8 : 4));
       p.s += p.speed * dt;
       if (p.s >= edge.length) {
         const atNode = p.from === edge.a ? edge.b : edge.a;

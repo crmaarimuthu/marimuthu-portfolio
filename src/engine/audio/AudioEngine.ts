@@ -12,12 +12,17 @@ import type { AudioMix } from "./audioMix";
  *   city:    brown noise → low-pass 420 Hz (distant city bed)
  *   traffic: sawtooth hum → low-pass, gain by distance to the nearest car
  *   steps:   short filtered noise bursts scheduled at the step rate
+ *   horns:   two detuned square waves a major third apart (≈ 415 / 523 Hz,
+ *            the usual dual-tone car horn) → band-pass; one-shot for
+ *            traffic, sustained while the player holds H
  */
 export const audioRuntime = {
   state: "idle" as "idle" | "running" | "suspended" | "unsupported",
   master: 0,
   engineGain: 0,
   steps: 0,
+  /** Horns played (traffic one-shots + player presses). */
+  horns: 0,
 };
 
 type Ctx = AudioContext;
@@ -55,6 +60,7 @@ class Graph {
   private trafficGain: GainNode;
   private white: AudioBuffer;
   private stepPhase = 0;
+  private playerHorn: GainNode | null = null;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
@@ -135,6 +141,57 @@ class Graph {
     audioRuntime.steps++;
   }
 
+  /** Dual-tone horn voice into `out`; returns the oscillators to stop later. */
+  private hornVoice(out: GainNode, pitch = 1): OscillatorNode[] {
+    const band = this.ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 900;
+    band.Q.value = 0.7;
+    band.connect(out);
+    return [415, 523].map((f) => {
+      const o = this.ctx.createOscillator();
+      o.type = "square";
+      o.frequency.value = f * pitch;
+      o.connect(band);
+      o.start();
+      return o;
+    });
+  }
+
+  /** A short double beep from a traffic car, already distance-attenuated. */
+  trafficHorn(gain: number): void {
+    const t = this.ctx.currentTime;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    // beep (0.22 s), gap, beep (0.35 s)
+    g.gain.linearRampToValueAtTime(gain, t + 0.02);
+    g.gain.setValueAtTime(gain, t + 0.22);
+    g.gain.linearRampToValueAtTime(0, t + 0.25);
+    g.gain.setValueAtTime(0, t + 0.36);
+    g.gain.linearRampToValueAtTime(gain, t + 0.38);
+    g.gain.setValueAtTime(gain, t + 0.7);
+    g.gain.linearRampToValueAtTime(0, t + 0.75);
+    g.connect(this.master);
+    // Slight per-car pitch variety.
+    const oscs = this.hornVoice(g, 0.92 + Math.random() * 0.16);
+    for (const o of oscs) o.stop(t + 0.8);
+    oscs[0].onended = () => g.disconnect();
+    audioRuntime.horns++;
+  }
+
+  /** The player's horn: on while H is held. */
+  setPlayerHorn(on: boolean): void {
+    const t = this.ctx.currentTime;
+    if (!this.playerHorn) {
+      this.playerHorn = this.ctx.createGain();
+      this.playerHorn.gain.value = 0;
+      this.playerHorn.connect(this.master);
+      this.hornVoice(this.playerHorn);
+    }
+    this.playerHorn.gain.setTargetAtTime(on ? 0.32 : 0, t, on ? 0.01 : 0.03);
+    if (on) audioRuntime.horns++;
+  }
+
   apply(mix: AudioMix, master: number, dt: number): void {
     const t = this.ctx.currentTime;
     const k = 0.06; // smoothing time constant, s
@@ -182,6 +239,21 @@ export function applyMix(mix: AudioMix, master: number, dt: number): void {
   if (!graph) return;
   audioRuntime.state = graph.ctx.state === "running" ? "running" : "suspended";
   graph.apply(mix, master, dt);
+}
+
+/** Distance falloff for a horn heard `distance` metres away (0 beyond 70 m). */
+export function hornGain(distance: number): number {
+  const k = Math.max(0, 1 - distance / 70);
+  return 0.4 * k * k;
+}
+
+export function playTrafficHorn(distance: number): void {
+  const g = hornGain(distance);
+  if (graph && g > 0.005) graph.trafficHorn(g);
+}
+
+export function setPlayerHorn(on: boolean): void {
+  graph?.setPlayerHorn(on);
 }
 
 export function stopAudio(): void {

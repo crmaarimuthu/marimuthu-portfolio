@@ -18,7 +18,15 @@ import { buildConflicts, buildTrafficNetwork, poseOnSegment, type TrafficNetwork
  * 4. Intelligent Driver Model acceleration, integrated with a fixed step.
  *
  * Routes are random at every node (seeded, deterministic) without U-turns.
+ *
+ * Impatience: a car held up by the player (standing in the lane or parked
+ * across it) for HONK_AFTER_S seconds sounds its horn, then again every
+ * HONK_REPEAT_S while still blocked. Traffic and pedestrians never cause
+ * a honk; queues at lights are normal.
  */
+export const HONK_AFTER_S = 2.5;
+export const HONK_REPEAT_S = 6;
+export interface TrafficHonk { id: string; x: number; z: number }
 export interface IdmParams {
   /** Desired time headway, s. */
   T: number;
@@ -74,6 +82,10 @@ export interface TrafficCarState {
   accel: number;
   /** Seconds spent stopped (for the debug/telemetry hooks). */
   waiting: number;
+  /** Seconds the player has kept this car stopped. */
+  blockedByPlayer: number;
+  /** Time (sim seconds) of this car's last horn. */
+  lastHonk: number;
   rng: number;
 }
 
@@ -94,6 +106,10 @@ export class TrafficSim {
   /** Active turn reservations: turn id → car id. */
   readonly reservations = new Map<string, string>();
   time = 0;
+  /** Horns sounded during the last step (drained by the renderer for audio). */
+  honks: TrafficHonk[] = [];
+  /** Total horns since start (debug bridge / browser checks). */
+  honkCount = 0;
 
   constructor(specs: Array<{ id: string; halfLength: number; temper?: number }>, seed = 7, net = buildTrafficNetwork()) {
     this.net = net;
@@ -114,6 +130,8 @@ export class TrafficSim {
         reserved: null,
         accel: 0,
         waiting: 0,
+        blockedByPlayer: 0,
+        lastHonk: -Infinity,
         rng: seed * 1013 + i * 7919,
       };
       car.plannedTurn = this.pickTurn(car, lane);
@@ -197,6 +215,7 @@ export class TrafficSim {
   step(dt: number, external: TrafficObstacle[] = []): void {
     if (!(dt > 0)) return;
     this.time += dt;
+    this.honks = [];
     const carObstacles: TrafficObstacle[] = this.cars.map((c) => {
       const p = this.pose(c);
       return { id: c.id, x: p.x, z: p.z, vx: Math.sin(p.heading) * c.v, vz: Math.cos(p.heading) * c.v, radius: c.halfLength * 0.9, kind: "car" as const };
@@ -238,6 +257,13 @@ export class TrafficSim {
       const advance = Math.min(car.v * dt, Math.max(0, gap - 0.4));
       if (advance < car.v * dt) car.v = Math.min(car.v, advance / dt);
       car.waiting = car.v < 0.2 ? car.waiting + dt : 0;
+      car.blockedByPlayer = car.v < 1.5 && lead.kind === "player" && lead.gap < 8 ? car.blockedByPlayer + dt : 0;
+      if (car.blockedByPlayer >= HONK_AFTER_S && this.time - car.lastHonk >= HONK_REPEAT_S) {
+        car.lastHonk = this.time;
+        const p = this.pose(car);
+        this.honks.push({ id: car.id, x: p.x, z: p.z });
+        this.honkCount++;
+      }
       car.s += advance;
 
       // Segment transitions.

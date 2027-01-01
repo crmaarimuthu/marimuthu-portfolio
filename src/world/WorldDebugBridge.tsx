@@ -20,6 +20,7 @@ import { useCityTravelStore } from "@/state/useCityTravelStore";
 import { performanceRuntime } from "@/engine/performance/DynamicResolution";
 import { audioRuntime } from "@/engine/audio/AudioEngine";
 import { trafficRuntime } from "./city/TrafficVehicles";
+import { cityAgents } from "./city/cityAgents";
 import { avatarRuntime } from "@/characters/avatar/PersonAvatar";
 
 declare global {
@@ -74,6 +75,8 @@ export function WorldDebugBridge() {
         audio: { ...audioRuntime },
         streaming: { ...streamingRuntime, active: [...streamingRuntime.active] },
         rendering: { reflectionFrames: reflectionStats.frames, reflectionSkipped: reflectionStats.skipped, pcss: pcssInstalled(), particles: { ...particleStats } },
+        ai: { ...cityAgents.stats },
+        pedestrians: cityAgents.pedestrians.slice(0, 12).map((p) => ({ x: +p.x.toFixed(2), z: +p.z.toFixed(2) })),
         traffic: trafficRuntime.sim ? trafficRuntime.sim.cars.map((c) => ({ id: c.id, seg: c.seg, v: +c.v.toFixed(2), waiting: +c.waiting.toFixed(1) })) : [],
       }),
       playerAnimation: () => (avatarRuntime.player ? JSON.parse(JSON.stringify(avatarRuntime.player)) : null),

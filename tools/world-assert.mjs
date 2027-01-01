@@ -67,6 +67,11 @@ if (hud) {
   check("HUD scenario ran", false, "missing");
 }
 
+const horn = r.scenarios?.horn;
+if (horn) {
+  check("H sounds the horn while driving", horn.hornsAfter > horn.hornsBefore, `audio horns ${horn.hornsBefore} -> ${horn.hornsAfter}`);
+  check("a horn startles nearby pedestrians", horn.startlesAfter > horn.startlesBefore && horn.alarmedDuring > 0, `startles ${horn.startlesBefore} -> ${horn.startlesAfter}, alarmed ${horn.alarmedDuring}`);
+}
 const sys = r.scenarios?.systems;
 if (sys) {
   check("audio starts after a user gesture", sys.audio?.state === "running", `state ${sys.audio?.state}, master ${sys.audio?.master}`);

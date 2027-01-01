@@ -11,7 +11,10 @@ export interface WorldEventMap {
   "vehicle-enter": { id: string };
   "vehicle-exit": { id: string };
   "door": { open: boolean; x: number; z: number };
-  "horn": { active: boolean };
+  /** The player's horn (H while driving), pressed or released. */
+  "horn": { active: boolean; x: number; z: number };
+  /** An ambient traffic car honks (held up by the player). */
+  "traffic-horn": { x: number; z: number };
 }
 
 type Handler<T> = (payload: T) => void;

@@ -85,6 +85,7 @@ export function CityVehicles({
   const stepperRef = useRef(new FixedStepper(1 / 120, 12));
   const telemetryClock = useRef(0);
   const headlightsRef = useRef(false);
+  const hornRef = useRef(false);
 
   useFrame((_, frameDt) => {
     const dt = Math.min(Math.max(frameDt, 0), 0.1);
@@ -92,6 +93,12 @@ export function CityVehicles({
     const input = getInputState();
     const drivingId = store.drivingVehicleId;
     const paused = useGameStore.getState().paused;
+    // Horn (H): audio and startled pedestrians subscribe to the event.
+    const horn = Boolean(drivingId) && !paused && input.hornHeld;
+    if (horn !== hornRef.current) {
+      hornRef.current = horn;
+      worldEvents.emit("horn", { active: horn, x: vehicleRuntime.x, z: vehicleRuntime.z });
+    }
 
     // Keep parked AABBs on their vehicles; the driven car must not collide with itself.
     for (let i = 0; i < PARKED_VEHICLES.length; i++) {

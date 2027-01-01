@@ -9,6 +9,7 @@ import type { VehicleModelId } from "@/vehicles/vehicleConfig";
 import type { CollisionWall } from "@/world/office/collision";
 import { TrafficSim, type TrafficObstacle } from "./trafficAI";
 import { cityAgents, playerAgent } from "./cityAgents";
+import { worldEvents } from "@/engine/core/worldEvents";
 
 /**
  * Ambient traffic driven by TrafficSim (trafficAI.ts): lane graph with
@@ -71,8 +72,10 @@ export function TrafficVehicles({ count = TRAFFIC_SPECS.length, lowDetail = fals
     accRef.current += dt;
     while (accRef.current >= SUBSTEP) {
       sim.step(SUBSTEP, external);
+      for (const h of sim.honks) worldEvents.emit("traffic-horn", { x: h.x, z: h.z });
       accRef.current -= SUBSTEP;
     }
+    cityAgents.stats.honks = sim.honkCount;
 
     const agents = cityAgents.cars;
     agents.length = 0;

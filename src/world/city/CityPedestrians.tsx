@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { PersonAvatar } from "@/characters/avatar/PersonAvatar";
 import { pickTintColor, type AvatarVariant } from "@/characters/avatar/avatarConfig";
 import { PedestrianSim, type PedState } from "./pedestrianAI";
 import { cityAgents, playerAgent } from "./cityAgents";
+import { worldEvents } from "@/engine/core/worldEvents";
 
 /**
  * City pedestrians (PedestrianSim, pedestrianAI.ts): sidewalk graph with
@@ -23,12 +24,23 @@ const STANDERS: Array<{ id: string; x: number; z: number; heading: number; varia
 export function CityPedestrians({ walkerCount = 8 }: { walkerCount?: number }) {
   const sim = useMemo(() => new PedestrianSim(walkerCount), [walkerCount]);
   const groups = useRef<Map<string, THREE.Group>>(new Map());
+  // Horns startle nearby walkers (the player's is louder, so it reaches further).
+  useEffect(() => {
+    const offPlayer = worldEvents.on("horn", ({ active, x, z }) => {
+      if (active) cityAgents.stats.startles += sim.startle(x, z, 14);
+    });
+    const offTraffic = worldEvents.on("traffic-horn", ({ x, z }) => {
+      cityAgents.stats.startles += sim.startle(x, z, 9);
+    });
+    return () => { offPlayer(); offTraffic(); };
+  }, [sim]);
 
   useFrame((_, frameDt) => {
     const dt = Math.min(Math.max(frameDt, 0), 0.05);
     const player = playerAgent();
     const cars = player.driving ? [...cityAgents.cars, player] : cityAgents.cars;
     sim.step(dt, cars, player.driving ? null : player);
+    cityAgents.stats.alarmed = sim.alarmedCount();
     const out = cityAgents.pedestrians;
     out.length = 0;
     for (const p of sim.peds) {

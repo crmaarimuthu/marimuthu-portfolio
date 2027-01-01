@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_IDM, TrafficSim, idmAcceleration } from "./trafficAI";
+import { DEFAULT_IDM, TrafficSim, idmAcceleration, HONK_AFTER_S, HONK_REPEAT_S } from "./trafficAI";
 import { buildConflicts, buildTrafficNetwork, poseOnSegment, turnsConflict } from "./trafficNetwork";
 import { CITY_ROADS } from "./cityLayout";
 
@@ -123,6 +123,33 @@ describe("traffic simulation", () => {
     blocked = false;
     for (let t = 0; t < 5; t += 1 / 60) sim.step(1 / 60, []);
     expect(sim.pose(car).x).toBeGreaterThan(12);
+  });
+
+  it("honks after the player blocks it for a while, but never at a pedestrian", () => {
+    const run = (kind: "player" | "pedestrian", seconds: number) => {
+      const sim = new TrafficSim([{ id: "a", halfLength: 2.3 }]);
+      const car = sim.cars[0];
+      car.seg = "w>e";
+      car.s = 10;
+      car.v = 8;
+      car.plannedTurn = sim.segment("w>e").next[0];
+      const blocker = { x: 10, z: 6, vx: 0, vz: 0, radius: 0.45, kind };
+      const times: number[] = [];
+      for (let t = 0; t < seconds; t += 1 / 60) {
+        sim.step(1 / 60, [blocker]);
+        if (sim.honks.length) times.push(+sim.time.toFixed(2));
+      }
+      return { sim, times };
+    };
+    // The car starts 48 m back at 8 m/s: about 7 s to slow down behind the player.
+    const player = run("player", 18);
+    expect(player.times.length, JSON.stringify(player.times)).toBe(2);
+    // First horn HONK_AFTER_S after it is held below walking pace; the next HONK_REPEAT_S later.
+    expect(player.times[0]).toBeGreaterThan(6 + HONK_AFTER_S);
+    expect(player.times[0]).toBeLessThan(8 + HONK_AFTER_S);
+    expect(player.times[1] - player.times[0]).toBeCloseTo(HONK_REPEAT_S, 1);
+    expect(player.sim.honkCount).toBe(2);
+    expect(run("pedestrian", 18).times).toEqual([]);
   });
 
   it("waits at a red signal", () => {
