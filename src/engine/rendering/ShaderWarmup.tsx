@@ -25,10 +25,11 @@ import { useAppStore } from "@/state/useAppStore";
  * Startup profile (v3): the frame loop used to be paused from a passive
  * effect, which can run after R3F has already rendered one full frame,
  * so that frame compiled every program and uploaded every texture
- * synchronously (3.7 s long task). The pause is now a layout effect, and
- * before compiling we wait for the off-thread texture decodes and
- * pre-upload textures in small batches (renderer.initTexture), yielding
- * to the browser between batches.
+ * synchronously (3.7 s long task). The pause is now a layout effect.
+ * Textures decode off-thread and are pre-uploaded in small batches
+ * (renderer.initTexture), yielding to the browser between batches, while
+ * the driver compiles the programs in parallel (v5: the two phases used
+ * to run one after the other).
  *
  * Programs are keyed on the output target: with post-processing enabled,
  * the scene renders into a linear HalfFloat buffer, not the sRGB canvas,
@@ -62,8 +63,23 @@ export function ShaderWarmup({ offscreenHalfFloat }: { offscreenHalfFloat: boole
     const yieldToBrowser = () => new Promise<void>((r) => window.setTimeout(r, 0));
 
     async function warm() {
-      // 1. Textures: decoded off-thread, then uploaded a few per task.
+      // 1. Programs first. compileAsync issues every compile/link at once
+      // and, with KHR_parallel_shader_compile, the driver builds them on
+      // its own threads, so the texture uploads below overlap with the
+      // compile instead of running before it (v5 startup profile: 2.0 s of
+      // uploads followed by 3.5 s of compiling on UHD 620). Program keys
+      // depend on which maps a material has, not on their pixels, so
+      // compiling before the uploads produces the same programs.
       holdFrames();
+      const previous = gl.getRenderTarget();
+      const target = offscreenHalfFloat ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null;
+      if (target) gl.setRenderTarget(target);
+      // Programs are keyed on the target the composer renders into.
+      const pending = gl.compileAsync(scene, camera).catch(() => undefined);
+      // compileAsync captures the target synchronously while it creates programs.
+      gl.setRenderTarget(previous);
+      performanceRuntime.compileIssuedMs = Math.round(performance.now() - t0);
+      // 2. Textures: decoded off-thread, then uploaded a few per task.
       await Promise.race([surfaceTexturesSettled(), new Promise((r) => window.setTimeout(r, 8000))]);
       const textures = new Set<THREE.Texture>();
       scene.traverse((o) => {
@@ -84,14 +100,8 @@ export function ShaderWarmup({ offscreenHalfFloat }: { offscreenHalfFloat: boole
       }
       const t1 = performance.now();
       performanceRuntime.textureUploadMs = Math.round(t1 - t0);
-      // 2. Programs, against the target the composer renders into.
-      const previous = gl.getRenderTarget();
-      const target = offscreenHalfFloat ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null;
-      if (target) gl.setRenderTarget(target);
-      const pending = gl.compileAsync(scene, camera);
-      // compileAsync captures the target synchronously while it creates programs.
-      gl.setRenderTarget(previous);
-      await pending.catch(() => undefined);
+      // 3. Wait for whatever is still compiling.
+      await pending;
       holdFrames();
       target?.dispose();
       finish();

@@ -9,7 +9,7 @@ import { QualityGovernor, governorCeiling } from "./qualityGovernor";
 
 export const performanceRuntime = {
   fps: 60, frameMs: 16.7, renderScale: 1, autoDowngrades: 0, autoUpgrades: 0, qualityCeiling: "" as QualityLevel | "",
-  shadersReady: true, shaderWarmupMs: 0, warmupTextures: 0, textureUploadMs: 0,
+  shadersReady: true, shaderWarmupMs: 0, warmupTextures: 0, textureUploadMs: 0, compileIssuedMs: 0,
   /** Streamed regions currently compiling (set by StreamedRegion); holds the governor. */
   compiling: 0,
 };
