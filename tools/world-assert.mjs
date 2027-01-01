@@ -70,7 +70,7 @@ if (hud) {
 const sys = r.scenarios?.systems;
 if (sys) {
   check("audio starts after a user gesture", sys.audio?.state === "running", `state ${sys.audio?.state}, master ${sys.audio?.master}`);
-  check("traffic is moving", sys.trafficCars > 0 && sys.trafficMeanSpeed > 0.5, `${sys.trafficCars} cars, mean ${sys.trafficMeanSpeed?.toFixed(2)} m/s`);
+  check("traffic is moving", sys.trafficCars > 0 && sys.trafficMeanSpeed > 0.5, `${sys.trafficCars} cars, mean ${sys.trafficMeanSpeed?.toFixed(2)} m/s over 3 s [${sys.trafficSpeedSamples ?? ""}]`);
   check("interior streams in near the house", sys.streamedNearHome.includes("interior:riverside-home"), `active [${sys.streamedNearHome}] loads ${sys.streamLoads}`);
   check("interior streams out when leaving", !sys.streamedAfterLeaving.includes("interior:riverside-home"), `active [${sys.streamedAfterLeaving}]`);
   check("realistic licensed car models in the scene", sys.realisticCars > 0, `${sys.realisticCars} LOD cars`);
@@ -82,6 +82,27 @@ if (sys) {
   }
 } else {
   check("systems scenario ran", false, "missing");
+}
+
+if (sys?.vehicleModels) {
+  // Every vehicle type is a realistic licensed model (no Kenney low-poly left).
+  const expected = ["concept", "delivery", "motorcycle", "police", "suv", "taxi", "truck", "van", "sedan"];
+  const missing = expected.filter((m) => !sys.vehicleModels.includes(m));
+  check("all vehicle types use realistic models", missing.length === 0, `mounted [${sys.vehicleModels}]${missing.length ? `, missing [${missing}]` : ""}`);
+}
+
+const anim = r.scenarios?.animation;
+if (anim) {
+  const w = (name, clip) => anim.samples[name]?.weights?.[clip] ?? 0;
+  check("mocap clips loaded", anim.samples.idle?.mocap === true, JSON.stringify(anim.samples.idle?.weights ?? null));
+  check("idle clip at rest", w("idle", "idle") > 0.8, `idle ${w("idle", "idle")}`);
+  check("run mocap drives running", w("run", "run") > 0.8, `run ${w("run", "run")} at ${anim.samples.run?.speed} m/s`);
+  check("crouch idle mocap when crouched", w("crouchIdle", "crouchIdle") > 0.8, `crouchIdle ${w("crouchIdle", "crouchIdle")}`);
+  check("crouch walk mocap when crouch-walking", w("crouchWalk", "crouchWalk") > 0.8, `crouchWalk ${w("crouchWalk", "crouchWalk")} at ${anim.samples.crouchWalk?.speed} m/s`);
+  check("jump mocap through the flight", anim.jumpMaxWeight > 0.8 && anim.jumpPhases.includes("air") && anim.jumpPhases.includes("landed"),
+    `max weight ${anim.jumpMaxWeight}, phases [${anim.jumpPhases}]`);
+} else {
+  check("animation scenario ran", false, "missing");
 }
 check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
 check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);

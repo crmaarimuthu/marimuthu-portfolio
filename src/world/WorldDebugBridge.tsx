@@ -20,6 +20,7 @@ import { useCityTravelStore } from "@/state/useCityTravelStore";
 import { performanceRuntime } from "@/engine/performance/DynamicResolution";
 import { audioRuntime } from "@/engine/audio/AudioEngine";
 import { trafficRuntime } from "./city/TrafficVehicles";
+import { avatarRuntime } from "@/characters/avatar/PersonAvatar";
 
 declare global {
   interface Window {
@@ -30,6 +31,10 @@ declare global {
       programVariants: () => Record<string, string[][]>;
       /** Realistic (glTF, LOD) cars currently in the scene. */
       realisticCars: () => number;
+      /** Player avatar clip weights (run/jump/crouch mocap verification). */
+      playerAnimation: () => (typeof avatarRuntime)[string] | null;
+      /** Vehicle model ids in the scene whose realistic LOD is mounted. */
+      vehicleModels: () => string[];
       setTimeOfDay: (hours: number) => void;
       setWeather: (w: WeatherKind) => void;
       enterNearestVehicle: (id: string) => boolean;
@@ -71,6 +76,15 @@ export function WorldDebugBridge() {
         rendering: { reflectionFrames: reflectionStats.frames, reflectionSkipped: reflectionStats.skipped, pcss: pcssInstalled(), particles: { ...particleStats } },
         traffic: trafficRuntime.sim ? trafficRuntime.sim.cars.map((c) => ({ id: c.id, seg: c.seg, v: +c.v.toFixed(2), waiting: +c.waiting.toFixed(1) })) : [],
       }),
+      playerAnimation: () => (avatarRuntime.player ? JSON.parse(JSON.stringify(avatarRuntime.player)) : null),
+      vehicleModels: () => {
+        const urls = new Set<string>();
+        scene.traverse((o) => {
+          const src = (o.userData as { vehicleModel?: string }).vehicleModel;
+          if (src) urls.add(src);
+        });
+        return [...urls].sort();
+      },
       realisticCars: () => {
         let n = 0;
         scene.traverse((o) => {

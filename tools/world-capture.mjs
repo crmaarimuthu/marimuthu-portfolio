@@ -267,7 +267,16 @@ if (hasDebug) {
   await page.waitForTimeout(800);
   const s0 = await debugState();
   systems.audio = s0.audio;
-  systems.trafficMeanSpeed = s0.traffic.length ? s0.traffic.reduce((a, c) => a + Math.abs(c.v), 0) / s0.traffic.length : 0;
+  // Mean traffic speed over 3 s: a single instant can catch every car at a
+  // red light or yielding to the player who has just stepped out.
+  const speeds = [];
+  for (let i = 0; i < 6; i++) {
+    const t = (await debugState()).traffic;
+    speeds.push(t.length ? t.reduce((a, c) => a + Math.abs(c.v), 0) / t.length : 0);
+    await page.waitForTimeout(500);
+  }
+  systems.trafficSpeedSamples = speeds.map((v) => +v.toFixed(2));
+  systems.trafficMeanSpeed = speeds.reduce((a, b) => a + b, 0) / speeds.length;
   systems.trafficCars = s0.traffic.length;
   systems.realisticCars = await page.evaluate(() => window.__WORLD_DEBUG__.realisticCars?.() ?? 0);
   systems.streamedBefore = s0.streaming?.active ?? [];
@@ -281,7 +290,49 @@ if (hasDebug) {
   await page.evaluate(() => window.__WORLD_DEBUG__.teleport(8, -7, 0));
   await page.waitForTimeout(2500);
   systems.streamedAfterLeaving = (await debugState()).streaming?.active ?? [];
+  systems.vehicleModels = await page.evaluate(() => window.__WORLD_DEBUG__.vehicleModels?.() ?? []);
   report.scenarios.systems = systems;
+
+  // Motion capture: which clips actually drive the player in each gait.
+  // Open ground (the driving test area) so nothing blocks the movement.
+  const anim = { samples: {} };
+  const animState = () => page.evaluate(() => window.__WORLD_DEBUG__.playerAnimation?.() ?? null);
+  await page.evaluate(() => window.__WORLD_DEBUG__.teleport(-20, -80, Math.PI / 2));
+  await page.waitForTimeout(2500);
+  anim.samples.idle = await animState();
+  await shot("12-anim-idle");
+  await page.keyboard.down("KeyW");
+  await page.waitForTimeout(1800);
+  anim.samples.run = await animState();
+  await shot("13-anim-run");
+  await page.keyboard.up("KeyW");
+  await page.waitForTimeout(1200);
+  await page.keyboard.press("KeyC");
+  await page.waitForTimeout(1200);
+  anim.samples.crouchIdle = await animState();
+  await shot("14-anim-crouch");
+  await page.keyboard.down("KeyW");
+  await page.waitForTimeout(1500);
+  anim.samples.crouchWalk = await animState();
+  await shot("15-anim-crouch-walk");
+  await page.keyboard.up("KeyW");
+  await page.keyboard.press("KeyC");
+  await page.waitForTimeout(1500);
+  // Jump: poll the clip weights through the flight.
+  await page.keyboard.press("Space");
+  const jumpTrace = [];
+  const jumpStart = Date.now();
+  let jumpShot = false;
+  while (Date.now() - jumpStart < 1600) {
+    const a = await animState();
+    if (a) jumpTrace.push({ t: Date.now() - jumpStart, jump: a.weights.jump ?? 0, phase: a.jumpPhase });
+    if (!jumpShot && a?.jumpPhase === "air" && (a.weights.jump ?? 0) > 0.6) { await shot("16-anim-jump"); jumpShot = true; }
+    await page.waitForTimeout(40);
+  }
+  anim.jumpTrace = jumpTrace;
+  anim.jumpMaxWeight = Math.max(0, ...jumpTrace.map((s) => s.jump));
+  anim.jumpPhases = [...new Set(jumpTrace.map((s) => s.phase))];
+  report.scenarios.animation = anim;
 }
 
 report.consoleErrors = consoleErrors.slice(0, 30);
