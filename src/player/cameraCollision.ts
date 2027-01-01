@@ -108,3 +108,37 @@ export function clearestBoomYaw(
   }
   return best;
 }
+
+/**
+ * Where the lens goes when walls shorten the boom. It stays at the
+ * collision-safe point horizontally (never through the wall), and when that
+ * is shorter than `minBoom` it rises by `(minBoom − reach) × lift`, looking
+ * down at the target instead of sitting inside it.
+ *
+ * Measured before this (live audit, after-fix run): the old rule pushed the
+ * lens out to `minBoom` *through* the wall, so a van reversed against a
+ * building put the camera inside the building and the van (10 samples), and
+ * on a tight sidewalk the foot camera sat in the player's shoulder with the
+ * full shoulder offset (5 samples, player off screen).
+ *
+ * `maxRise` caps the rise (on foot indoors the ceiling is 2.7–3 m up).
+ * Returns the lens and `focus`, the 0..1 weight of the shoulder offset to
+ * keep in the look-at point (1 at a 3 m boom or longer), so a squeezed
+ * camera centres the player.
+ */
+export function squeezeBoom(
+  pivot: { x: number; y: number; z: number },
+  desired: { x: number; y: number; z: number },
+  safe: number,
+  minBoom: number,
+  lift: number,
+  maxRise = Infinity,
+): { x: number; y: number; z: number; focus: number } {
+  const s = Math.min(1, Math.max(0, Number.isFinite(safe) ? safe : 1));
+  const x = pivot.x + (desired.x - pivot.x) * s;
+  const z = pivot.z + (desired.z - pivot.z) * s;
+  let y = pivot.y + (desired.y - pivot.y) * s;
+  const reach = Math.hypot(x - pivot.x, y - pivot.y, z - pivot.z);
+  if (reach < minBoom) y += Math.min(maxRise, (minBoom - reach) * lift);
+  return { x, y, z, focus: Math.min(1, reach / 3) };
+}

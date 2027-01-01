@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { setOrientedWall, type CollisionWall } from "@/world/office/collision";
-import { clearestBoomYaw, safeCameraFraction } from "./cameraCollision";
+import { clearestBoomYaw, safeCameraFraction, squeezeBoom } from "./cameraCollision";
 
 const wall: CollisionWall = { id: "wall", active: true, bounds: { minX: 2, maxX: 3, minZ: -1, maxZ: 1 } };
 describe("safeCameraFraction", () => {
@@ -106,5 +106,39 @@ describe("safeCameraFraction with an oriented wall", () => {
     // Along the car's length axis: 4.24 m to the centre, the nose (2.3 + 0.18 radius) at t ≈ 0.207, minus the 0.12 m margin.
     const fraction = safeCameraFraction({ x: 3, y: 1.0, z: 3 }, { x: -3, y: 1.0, z: -3 }, [car]);
     expect(fraction).toBeCloseTo(0.207 - 0.12 / Math.hypot(6, 6), 2);
+  });
+});
+
+// Regression (after-fix audit): the minimum boom pushed the lens through a
+// building behind a van reversed against it (camera inside building and van).
+describe("squeezeBoom", () => {
+  const pivot = { x: 0, y: 1.6, z: 0 };
+  const desired = { x: 0, y: 2.9, z: -6.5 };
+  it("leaves a clear boom alone", () => {
+    const lens = squeezeBoom(pivot, desired, 1, 3.6, 1.2);
+    expect(lens).toMatchObject({ x: 0, z: -6.5, focus: 1 });
+    expect(lens.y).toBeCloseTo(2.9, 9);
+  });
+  it("never passes the wall horizontally", () => {
+    const lens = squeezeBoom(pivot, desired, 0.15, 3.6, 1.2);
+    expect(lens.z).toBeCloseTo(-6.5 * 0.15, 9);
+    expect(lens.x).toBe(0);
+  });
+  it("rises by the shortfall instead, above a van's roof", () => {
+    const lens = squeezeBoom(pivot, desired, 0.15, 3.6, 1.2);
+    const reach = Math.hypot(6.5 * 0.15, 1.3 * 0.15);
+    expect(lens.y).toBeCloseTo(1.6 + 1.3 * 0.15 + (3.6 - reach) * 1.2, 9);
+    expect(lens.y).toBeGreaterThan(2.73 + 0.5); // van roof 2.73 m (measured)
+  });
+  it("fades the shoulder offset out of the look-at point as the boom shortens", () => {
+    expect(squeezeBoom(pivot, desired, 0.2, 1.5, 0.9).focus).toBeLessThan(0.5);
+    expect(squeezeBoom(pivot, desired, 0.9, 1.5, 0.9).focus).toBe(1);
+  });
+  it("caps the rise (interior ceilings)", () => {
+    const lens = squeezeBoom({ x: 0, y: 1.45, z: 0 }, { x: 0, y: 2.6, z: -4 }, 0.02, 1.5, 0.9, 0.8);
+    expect(lens.y).toBeLessThanOrEqual(1.45 + 1.15 * 0.02 + 0.8 + 1e-9);
+  });
+  it("treats a non-finite fraction as clear", () => {
+    expect(squeezeBoom(pivot, desired, Number.NaN, 3.6, 1.2).z).toBeCloseTo(-6.5, 9);
   });
 });

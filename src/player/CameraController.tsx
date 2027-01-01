@@ -11,7 +11,7 @@ import { useVehicleStore } from "@/state/useVehicleStore";
 import { useGameStore } from "@/state/useGameStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import type { CollisionWall } from "@/world/office/collision";
-import { clearestBoomYaw, safeCameraFraction } from "./cameraCollision";
+import { clearestBoomYaw, safeCameraFraction, squeezeBoom } from "./cameraCollision";
 import { isInsideWalkableInterior } from "@/world/city/walkableLayout";
 import { angleDelta, forwardVector } from "./cameraBasis";
 import { applyZoom, orbitPosition, smoothDamp, speedFov } from "./cameraRig";
@@ -38,10 +38,19 @@ const VEHICLE_RIGS = {
   hood: { distance: 0, height: 1.22, pitch: THREE.MathUtils.degToRad(2) },
 } as const;
 const CINEMATIC_IDLE_SEC = 45;
-/** Shortest chase boom while driving: outside the longest body (box truck half-length ≈ 3.4 m) from its centre. */
+/**
+ * Booms shorter than these are lifted rather than left at head or body
+ * height: the box truck's half-length is 3.3 m, and below 1.5 m on foot the
+ * lens would sit in the shoulders.
+ */
 export const MIN_VEHICLE_BOOM = 3.6;
-/** Shortest on-foot boom: the lens stays out of the head and shoulders. */
-export const MIN_FOOT_BOOM = 0.85;
+export const MIN_FOOT_BOOM = 1.5;
+/** Metres of rise per metre the boom is short of the minimum. */
+const VEHICLE_LIFT = 1.2;
+const FOOT_LIFT = 0.9;
+/** Highest rise (m): on foot it stays under a 2.7 m interior ceiling. */
+const VEHICLE_MAX_RISE = 4;
+const FOOT_MAX_RISE = 0.8;
 
 export interface CameraRuntime {
   yaw: number;
@@ -224,16 +233,16 @@ export function CameraController({
       b.pivot.x = pivot.x; b.pivot.y = pivot.y; b.pivot.z = pivot.z;
       b.desired.x = desired.x; b.desired.y = desired.y; b.desired.z = desired.z;
       b.safe = safe; b.walls = collisionWalls;
+      let focusWeight = 1;
       if (safe < 1) {
-        // Never pull the lens inside the car body or the player's head: from
-        // in there both are culled and vanish. A wall that is closer than
-        // this is seen from inside (also culled), so the target stays in view.
-        const boom = Math.max(1e-3, distanceRef.current);
-        const minBoom = driving ? MIN_VEHICLE_BOOM : MIN_FOOT_BOOM;
-        desired.lerpVectors(pivot, desired, Math.max(Math.min(1, minBoom / boom), safe));
+        // Stay on the near side of the wall; if that is too close, rise and
+        // look down rather than sit in the car body or the player's head.
+        const lens = squeezeBoom(pivot, desired, safe, driving ? MIN_VEHICLE_BOOM : MIN_FOOT_BOOM, driving ? VEHICLE_LIFT : FOOT_LIFT, driving ? VEHICLE_MAX_RISE : FOOT_MAX_RISE);
+        desired.set(lens.x, lens.y, lens.z);
+        focusWeight = lens.focus;
       }
       pos = { x: desired.x, y: Math.max(0.3, desired.y), z: desired.z };
-      lookAt.current.set(focus.x, focus.y, focus.z);
+      lookAt.current.set(pivot.x + (focus.x - pivot.x) * focusWeight, focus.y, pivot.z + (focus.z - pivot.z) * focusWeight);
     }
 
     // --- Shake (landings, crashes).
