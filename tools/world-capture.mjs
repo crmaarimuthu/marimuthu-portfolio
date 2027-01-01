@@ -357,6 +357,13 @@ if (hasDebug) {
   report.scenarios.animation = anim;
 }
 
+// Sustained frame rate at the end of the run, after the scripted input and
+// screenshots (which stall rendering) have stopped. Every teleport is
+// followed by 8-10 s of slow frames on the UHD 620 (pre-existing: the same
+// in the 96d322b build; dynamic resolution drops to its floor meanwhile),
+// so wait that out before measuring.
+await page.waitForTimeout(14000);
+report.settled = await frameStats(180);
 report.consoleErrors = consoleErrors.slice(0, 30);
 report.finalPerformance = await page.evaluate(() => window.__WORLD_DEBUG__?.state?.().performance ?? null);
 writeFileSync(join(outDir, "metrics.json"), JSON.stringify(report, null, 2));

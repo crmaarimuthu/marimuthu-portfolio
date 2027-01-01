@@ -113,6 +113,9 @@ if (anim) {
 } else {
   check("animation scenario ran", false, "missing");
 }
+if (r.settled && (r.finalPerformance?.quality === "LOW")) {
+  check("LOW sustains 30+ FPS once settled", r.settled.fps >= 30, `${r.settled.fps} FPS over ${r.settled.frames} frames, p95 ${r.settled.frameP95Ms} ms`);
+}
 check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
 check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);
 
