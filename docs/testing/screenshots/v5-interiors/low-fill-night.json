@@ -1,0 +1,119 @@
+{
+  "when": "2027-01-01T13:41:20.637Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "LOW",
+  "readyMs": 9901,
+  "errors": [],
+  "results": [
+    {
+      "name": "cafe-night-warm",
+      "file": "after-low-fill-cafe-night-warm.jpg",
+      "fps": 22.5,
+      "p95ms": 50.1,
+      "programs": 64,
+      "textures": 104,
+      "env": {
+        "hours": 21.74,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 1.9,
+        "streaming": {
+          "active": [
+            "interior-shell:riverside-home",
+            "interior-shell:corner-cafe",
+            "interior:corner-cafe",
+            "interior-shell:makers-studio",
+            "interior:makers-studio"
+          ],
+          "loads": 5,
+          "unloads": 0,
+          "lastCompileMs": 2203,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "cafe-night",
+      "file": "after-low-fill-cafe-night.jpg",
+      "fps": 21.6,
+      "p95ms": 50.2,
+      "programs": 64,
+      "textures": 104,
+      "env": {
+        "hours": 21.61,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 1.9,
+        "streaming": {
+          "active": [
+            "interior-shell:riverside-home",
+            "interior-shell:corner-cafe",
+            "interior:corner-cafe",
+            "interior-shell:makers-studio",
+            "interior:makers-studio"
+          ],
+          "loads": 5,
+          "unloads": 0,
+          "lastCompileMs": 2203,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "home-night",
+      "file": "after-low-fill-home-night.jpg",
+      "fps": 37,
+      "p95ms": 33.5,
+      "programs": 66,
+      "textures": 146,
+      "env": {
+        "hours": 21.63,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 1.9,
+        "streaming": {
+          "active": [
+            "interior-shell:riverside-home",
+            "interior-shell:corner-cafe",
+            "interior:corner-cafe",
+            "interior:riverside-home"
+          ],
+          "loads": 6,
+          "unloads": 2,
+          "lastCompileMs": 1409,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,24 +1,29 @@
 # Status
 
-_Last synced: 2026-12-31, branch `feature/aaa-open-world-portfolio-v2`
-(pushed, PR open against `main`, not merged; based on `main@54d2925`)._
+_Last synced: 2027-01-01, branch `feature/aaa-open-world-portfolio-v2`
+(pushed, PR #16 open against `main`, not merged; based on `main@54d2925`)._
 
-## Quality gate (2026-12-31, PR head)
+## Quality gate (2027-01-01, PR head, third pass)
 
-- `npm run lint`, `npm run typecheck`, `npm run build`: **passing**.
-- `npm run test`: **440/440 tests passing, 56 files**.
+- `npm run lint` (0 warnings), `npm run typecheck`, `npm run build`: **passing**.
+- `npm run test`: **473/473 tests passing, 60 files**.
 - `npm run test:world` (start `npx next start -p 3100` first; real Chrome
   on the UHD 620):
-  - auto → LOW: **21/21 pass, 1 skipped** (particles; LOW has no budget)
-  - `QUALITY=MEDIUM`: **22/22 pass**
-  - Coverage: movement, steering, handbrake, pause, map, audio, traffic,
-    interior streaming in and out, the realistic car, PCSS, particles,
-    console errors and shader warm-up.
-- Graphics: the 38-technique matrix is in
-  `docs/architecture/RENDERING_PIPELINE.md` (31 V, 5 P, 1 I, 1 N).
+  - auto → LOW, final run: **31/33, 1 skipped**. Fails: "LOW sustains 30+
+    FPS once settled" (18.7 FPS at the end of the run, unexplained) and the
+    jump-mocap weight (0.777; passed in the 3 earlier runs).
+  - `QUALITY=MEDIUM`: **33/33** (one earlier run 32/33, KeyS, not reproduced).
+  - Coverage adds: all vehicle types realistic, six mocap checks, interior
+    shell and furniture streaming, horn and pedestrian startle, settled FPS.
+- Third pass done: vinish.dev vehicles for every type, CMU run/jump/crouch
+  mocap, PBR interiors with ceilings, lights and accessible entrances,
+  shader compile overlapped with uploads (LOW ready 8–9 s clean),
+  pedestrian threat evasion, traffic honks, working horn.
+- Not done: city chunk streaming; no new rendering technique (the matrix is
+  still 31 V, 5 P, 1 I, 1 N in `docs/architecture/RENDERING_PIPELINE.md`).
 - Evidence: `docs/testing/{TEST_REPORT,PERFORMANCE_REPORT,VISUAL_COMPARISON}.md`
-  and `docs/testing/screenshots/v3*/`. Per-requirement status:
-  `docs/implementation/IMPLEMENTATION_STATUS.md`. Summary:
+  ("Third pass" sections) and `docs/testing/screenshots/v5*/`. Per-requirement
+  status: `docs/implementation/IMPLEMENTATION_STATUS.md`. Summary:
   `docs/FINAL_DELIVERY_REPORT.md`.
 
 ## Older status (before this branch, kept for history)

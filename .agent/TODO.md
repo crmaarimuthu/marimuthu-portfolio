@@ -1,14 +1,15 @@
 # TODO
 
-## Open-world v2 next steps (after the second pass)
+## Open-world v2 next steps (after the third pass)
 
-1. Licensed realistic models for the taxi, SUV, police car, van, trucks and motorcycle (still Kenney).
-2. Run, jump and crouch mocap clips (run and sprint currently time-scale the walk).
-3. Textured interior shells with ceilings.
-4. GPU-timer per-technique costs on a desktop GPU (laptop noise is about ±40 ms).
-5. KTX2, once a Basis encoder can be added.
-6. Chunked streaming of the outer districts; a traffic despawn ring.
-7. Not implemented: FFT ocean, CSM, SSR, probes, GTAO, auto exposure, MSAA/TAA.
+1. Find the LOW end-of-run slowdown (the settled check: 18.7–20.8 FPS). Log the GPU clock and render scale next to it.
+2. Chunked streaming of the city blocks, terrain and traffic; a traffic despawn ring; lane changes.
+3. Attribute the roughly 4 late shader programs on MEDIUM (250–430 ms hitch).
+4. A browser scenario with a traffic car queued behind the player (honking end to end).
+5. LOW cafe at night: 21.6–22.5 FPS in the final capture, against 35.3 in an earlier probe.
+6. GPU-timer per-technique costs on a desktop GPU (laptop noise is about ±40 ms).
+7. KTX2, once a Basis encoder can be added.
+8. Not implemented: FFT ocean, CSM, SSR, probes, GTAO, auto exposure, MSAA/TAA.
 
 ## Unstarted milestones (see docs/ROADMAP.md)
 

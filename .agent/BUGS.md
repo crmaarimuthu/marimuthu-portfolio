@@ -34,15 +34,32 @@ reference.
   (`vehiclePhysics.test.ts`, `cityLayout.test.ts`, `pathLoop.test.ts`) not
   reflected in that count. Run `npm run test` for the real number.
 
+## Open issues (2027-01-01, open-world v2, after the third pass)
+
+- **LOW settled FPS** is 18.7–20.8 at the end of the full browser run
+  (`tools/world-assert.mjs`, "LOW sustains 30+ FPS once settled", fails).
+  16 s after a single teleport it recovers to 38–39. Every teleport is
+  followed by 8–10 s of slow frames, the same in `96d322b`. Thermal limits
+  are suspected, not shown.
+- **Jump mocap check** sampled a max weight of 0.777 once, when frames were
+  slow. The 40 ms sampling can miss the peak.
+- **MEDIUM KeyS** moved 0.33 m in one run and was not reproduced.
+- **MEDIUM late compile**: about 4 programs after ready, a 250–430 ms hitch.
+- **Time to playable**: LOW 8–9 s clean and 10–12 s in the suite; MEDIUM 13–23 s.
+
+Fixed in the third pass: transmission glass on props (a second scene
+render), the Suspense waterfall for room models, the coffee cart through
+the back wall, the H horn having no listener, and the LOW interiors being
+black at night.
+
 ## Open issues (2026-12-31, open-world v2, after the second pass)
 
 - **Time to playable** is 12–25 s on the UHD 620 (GPU shader compile).
   The main-thread freezes were cut to 1.7–2.0 s.
 - **Thermal throttling** on the test laptop makes per-technique costs
   noisy (see PERFORMANCE_REPORT §3).
-- **Most vehicle types are still Kenney low-poly models.**
-- **Interiors** are bare rooms: untextured, no ceilings, hazy white walls
-  at midday.
+- ~~Most vehicle types are still Kenney low-poly models.~~ Fixed in the third pass.
+- ~~Interiors are bare rooms.~~ Fixed in the third pass.
 - **Water flow map** has no visual verification (animated water).
 - **Not run:** `tools/city-browser-smoke.mjs` in CI, and HIGH/ULTRA on
   suitable hardware.

@@ -11,7 +11,7 @@ Final run, on the PR head, after the last code change:
 |---|---|
 | `npm run lint` | pass (0 errors, 0 warnings) |
 | `npm run typecheck` | pass |
-| `npm run test` (Vitest) | **440 / 440 pass, 56 files**. The first hand-off had 392 / 47; the baseline had 318. |
+| `npm run test` (Vitest) | **473 / 473 pass, 60 files** (third pass). The second pass had 440 / 56, the first hand-off 392 / 47 and the baseline 318. |
 | `npm run build` | pass; `/` and `/city` static |
 
 ## 2. Unit tests added or rewritten
@@ -170,6 +170,34 @@ PASS  shaders compiled before play  (warm-up 14387 ms)
   frame rate.
 - The Linux CI smoke (`tools/city-browser-smoke.mjs`, SwiftShader) was
   not run.
+
+### Third pass (PR #16 follow-up), `screenshots/v5/` and `screenshots/v5-medium/`
+
+Production build of the PR head, same laptop. The suite now has 34
+checks; new in this pass:
+
+- all vehicle types use realistic models
+- six motion-capture checks: clips loaded, idle, run, crouch idle, crouch walk, jump through the flight
+- interior shell and furniture mounted; the shell streams as its own region
+- H sounds the horn while driving; a horn startles nearby pedestrians
+- LOW sustains 30+ FPS once settled (after a 14 s wait at the end of the run)
+- "traffic is moving" now averages six samples over 3 s (one snapshot had caught all cars at a light)
+
+| Run | Result |
+|---|---|
+| auto → LOW, final run | **31 / 33 pass, 1 skipped.** Failed: "LOW sustains 30+ FPS once settled" (18.7 FPS, p95 67 ms) and "jump mocap through the flight" (max weight 0.777; it passed with weight 1 in the three earlier runs of this pass, and the 40 ms sampling missed the peak while frames were slow). |
+| auto → LOW, the three earlier runs of this pass | 30/30, 32/32 and 32/32 with 1 skipped. The settled check did not exist yet in these. |
+| MEDIUM, final run | **33 / 33 pass** (ready 23034 ms). |
+| MEDIUM, first run | 32 / 33: "KeyS moves player camera-relative" moved 0.33 m instead of about 2.7 m (alignment 1.000). It passed in the re-run; not reproduced. |
+
+Recorded in `v5/metrics.json`: ready 11498 ms, idle 45.9 FPS,
+driving 45 FPS, settled 18.7 FPS, warm-up
+4894 ms, 0 console errors.
+
+Other scripted views: `tools/shots/interiors.json` (8 views, LOW and
+MEDIUM, before and after; `screenshots/v5-interiors/`) and
+`tools/shots/vehicles.json` (7 views, LOW and MEDIUM;
+`screenshots/v5-vehicles/`).
 
 ## 4. Long-duration
 

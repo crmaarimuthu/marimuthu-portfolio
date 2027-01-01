@@ -60,6 +60,40 @@ PERFORMANCE_REPORT §3.
 | `ibl-noon-clear`, `ibl-noon-again`, `ibl-late-clear` | Noon lighting after the sky IBL was normalised. Before the fix, noon was veiled and about 2.3× too bright in the environment light. |
 | `foam-before-*` / `foam-after-*` (MEDIUM) | Surf foam before and after the lace mask. Before, the foam was a smooth white band that read as fog lying on the water; after, it is broken into a lacy pattern with solid cores. The "after" images also show the HUD fix: the location card no longer overlaps the four-line hint box. |
 
+## Third pass (PR #16 follow-up)
+
+### Interiors, `v5-interiors/` (before = `before-medium-*`, after = `after-medium-*` and `after-low-*`)
+
+Same scripted views (`tools/shots/interiors.json`) on the build before and after the interior work.
+
+| View | Before | After |
+|---|---|---|
+| `home-interior`, `home-ceiling` | Flat beige floor, white untextured walls, open sky above the room | Oak boards, plaster walls, skirting, a plaster ceiling with two glowing pendant globes, a bookshelf, dining chairs, a side table and frame |
+| `cafe-interior`, `cafe-night` | Box tables, flat terracotta floor; at night a dark room lit only by the pooled lights | Brick pavers, round wooden tables, an oak-and-concrete counter, industrial pendants over every table; at night the pendants glow and light the room (MEDIUM) |
+| `studio-interior`, `studio-lounge` | White floor and walls, furniture only | Sealed screed floor, LED ceiling panels, a drawer cabinet, lounge chair, side table, desk lamps, a wall clock |
+| `entrance-access` | A raised 14 cm entrance pad | A flush approach, threshold plate, yellow contrast strip and white manifestation bands on the glass doors |
+| `home-exterior` | unchanged | unchanged (the shell and roof are the same) |
+
+**Limits seen in these images:**
+- On LOW at 6 s (`after-low-cafe-interior`), the furniture has not finished streaming in yet; only the shell shows.
+- On LOW at night before the fallback fill light was added, the cafe was black apart from the lamp shades (`after-low-cafe-night.jpg` was taken on that build).
+- `after-low-fill-cafe-night.jpg`, `after-low-fill-cafe-night-warm.jpg` and `after-low-fill-home-night.jpg` show the same night views on LOW with the fallback. It warms the hemisphere light while the player is inside and the light pool is empty. Both rooms are readable and warm. The cafe is still dim, and the fill light casts no pools under the pendants because it is ambient. On the UHD 620 the cafe ran at 21.6–22.5 FPS and the home at 37 FPS (`low-fill-night.json`).
+- Plaster shows some scan blotching; the ceiling reads as concrete from some angles.
+- The furniture is placed by hand; some items float or sink by about 1 cm.
+
+### Vehicles, `v5-vehicles/` (MEDIUM and LOW)
+
+Taxi and SUV, police car, van, motorcycle, pickup, box delivery truck, and
+traffic, all vinish.dev models (CC BY 4.0). MEDIUM draws the close mesh,
+LOW the far mesh (no cabin interior, baked materials). No Kenney vehicle
+remains in the world.
+
+### Motion capture, `v5/12…16-anim-*.jpg`
+
+The player in idle, run, crouch idle, crouch walk and mid-jump, each driven
+by its CMU clip (the browser checks record the clip weights at the same
+moments).
+
 ## Honest assessment
 
 - **Better than the first hand-off:**
@@ -72,10 +106,9 @@ PERFORMANCE_REPORT §3.
   - correct noon exposure
   - lacy surf foam
 - **Still clearly not photoreal:**
-  - Most vehicle types are still Kenney low-poly models.
   - Facades are boxes with painted-on depth. The bevel is a shading
     effect, and there are no window recesses or balconies.
-  - The interiors are bare rooms: untextured, no ceilings.
+  - The interiors are textured and lit now, but furnished by hand with a few dozen props; no clutter, no decals, no baked light.
   - The leaf-card canopy is stylised.
   - Glass and puddles reflect only the sky IBL.
   - The ocean is Gerstner, not FFT.

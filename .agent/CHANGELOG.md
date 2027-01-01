@@ -4,6 +4,33 @@ Rolling log of notable changes made across coding-agent sessions. Not a
 replacement for `git log` — this is for the *why*/context behind changes that
 git history alone won't show. Append newest entry at the top.
 
+## 2027-01-01: open-world v2, third pass (PR #16 review)
+
+Details are in `docs/FINAL_DELIVERY_REPORT.md` under "Third pass".
+
+- **Assets**
+  - vinish.dev CC BY vehicles for every type (`tools/prepare-vehicle-models.mjs`).
+  - CMU mocap retargeted (`tools/retarget-mocap.mjs`).
+  - 11 more Poly Haven props (33 in all).
+- **Interiors**
+  - `WalkableDistrict.tsx` has merged PBR boxes, ceilings and pendants.
+  - Footprints in `walkableLayout.ts` drive the collision walls and the accessibility test.
+  - Shell and furniture stream as separate regions.
+- **Startup**: `ShaderWarmup` issues `compileAsync` before the texture uploads.
+- **AI**
+  - `pedestrianAI` has `vehicleThreat`, evade, alarm and `startle`.
+  - `trafficAI` honks at a player who blocks it.
+  - horn events go through `worldEvents` to `AudioEngine`.
+- **Mistakes to avoid**
+  - Working copies are CRLF. A Node `replace` patch must normalise `\r\n`
+    first, or it silently does nothing.
+  - `KHR_materials_transmission` on any visible prop adds a full second
+    scene render. `propMaterials.ts` swaps it for alpha glass.
+  - React 19 renders suspended siblings one after another, so `useGLTF` in a
+    room is a waterfall. Call `preloadProps`/`useGLTF.preload` first.
+  - Importing drei in a Vitest test crashes on canvas. Keep pure helpers in
+    their own module.
+
 ## 2026-12-31 (later): open-world v2, second pass
 
 This pass closed the gaps from the first hand-off. Details are in

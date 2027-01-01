@@ -1,0 +1,170 @@
+{
+  "before-medium": {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "MEDIUM",
+    "readyMs": 18734,
+    "errors": 0,
+    "shots": [
+      {
+        "name": "home-interior",
+        "fps": 21.4,
+        "p95ms": 66.8,
+        "programs": 60
+      },
+      {
+        "name": "cafe-interior",
+        "fps": 20.8,
+        "p95ms": 66.8,
+        "programs": 63
+      },
+      {
+        "name": "studio-interior",
+        "fps": 19.9,
+        "p95ms": 66.8,
+        "programs": 63
+      },
+      {
+        "name": "home-exterior",
+        "fps": 15.9,
+        "p95ms": 83.5,
+        "programs": 63
+      },
+      {
+        "name": "home-ceiling",
+        "fps": 18.2,
+        "p95ms": 67.1,
+        "programs": 64
+      },
+      {
+        "name": "cafe-night",
+        "fps": 19.3,
+        "p95ms": 66.8,
+        "programs": 64
+      },
+      {
+        "name": "studio-lounge",
+        "fps": 15.3,
+        "p95ms": 83.5,
+        "programs": 64
+      },
+      {
+        "name": "entrance-access",
+        "fps": 14.9,
+        "p95ms": 83.4,
+        "programs": 64
+      }
+    ]
+  },
+  "after-medium": {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "MEDIUM",
+    "readyMs": 34632,
+    "errors": 0,
+    "shots": [
+      {
+        "name": "home-interior",
+        "fps": 14.4,
+        "p95ms": 133.5,
+        "programs": 64
+      },
+      {
+        "name": "cafe-interior",
+        "fps": 11.2,
+        "p95ms": 100,
+        "programs": 71
+      },
+      {
+        "name": "studio-interior",
+        "fps": 14.8,
+        "p95ms": 83.5,
+        "programs": 71
+      },
+      {
+        "name": "home-exterior",
+        "fps": 16.1,
+        "p95ms": 83.4,
+        "programs": 72
+      },
+      {
+        "name": "home-ceiling",
+        "fps": 16.2,
+        "p95ms": 66.9,
+        "programs": 72
+      },
+      {
+        "name": "cafe-night",
+        "fps": 13.3,
+        "p95ms": 83.6,
+        "programs": 72
+      },
+      {
+        "name": "studio-lounge",
+        "fps": 14.9,
+        "p95ms": 83.5,
+        "programs": 72
+      },
+      {
+        "name": "entrance-access",
+        "fps": 14.5,
+        "p95ms": 83.7,
+        "programs": 72
+      }
+    ]
+  },
+  "after-low": {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "LOW",
+    "readyMs": 15562,
+    "errors": 0,
+    "shots": [
+      {
+        "name": "home-interior",
+        "fps": 36.2,
+        "p95ms": 33.5,
+        "programs": 41
+      },
+      {
+        "name": "cafe-interior",
+        "fps": 36.7,
+        "p95ms": 34,
+        "programs": 41
+      },
+      {
+        "name": "studio-interior",
+        "fps": 37.7,
+        "p95ms": 33.6,
+        "programs": 48
+      },
+      {
+        "name": "home-exterior",
+        "fps": 40.3,
+        "p95ms": 33.6,
+        "programs": 48
+      },
+      {
+        "name": "home-ceiling",
+        "fps": 36.7,
+        "p95ms": 33.5,
+        "programs": 48
+      },
+      {
+        "name": "cafe-night",
+        "fps": 27.8,
+        "p95ms": 50.3,
+        "programs": 48
+      },
+      {
+        "name": "studio-lounge",
+        "fps": 37.5,
+        "p95ms": 33.5,
+        "programs": 48
+      },
+      {
+        "name": "entrance-access",
+        "fps": 33.9,
+        "p95ms": 33.7,
+        "programs": 48
+      }
+    ]
+  }
+}

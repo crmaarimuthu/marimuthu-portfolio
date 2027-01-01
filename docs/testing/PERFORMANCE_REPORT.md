@@ -208,6 +208,64 @@ manual pick. No browser run lasted long enough to show a governor step.
   same configuration varied between about 49 and 209 ms, and those numbers
   were not quoted.
 
+### Third pass (PR #16 follow-up)
+
+All numbers are from the production build on the Intel UHD 620. A
+Chrome tab the user had open used up to 3.4 CPU cores during part of the
+session, so absolute FPS numbers vary more than usual; every comparison
+below was measured within one session.
+
+**Startup (time to `shadersReady`, LOW, 3 clean runs each)**
+
+| | Warm-up | Time to playable |
+|---|---|---|
+| Before (`b1359d7`, textures then compile) | 5.0–6.0 s | 9.0–11.1 s |
+| After (`05e86d8`, compile issued first, uploads overlap it) | 3.1–3.7 s | **8.0–9.0 s** |
+
+MEDIUM: 13.3 s in a clean run (v4 capture: 19.4 s), 14.1–23.0 s in the
+browser suite. LOW showed no program compiled after ready (52 → 52, worst
+frame 33 ms). MEDIUM compiled about 4 more programs in the first frames
+(250–430 ms hitch); not yet attributed.
+
+**Interior regressions found and fixed (LOW, cafe at night, one probe)**
+
+| Change | FPS |
+|---|---|
+| New interiors, first build | 21.7 (whole building hidden: 47.0; pendants hidden: 27.6) |
+| Transmission glass replaced by alpha-blended glass | 35.3 |
+
+The wall clock and the cafe pendants used `KHR_materials_transmission`,
+which makes three.js render the opaque scene a second time into a
+transmission target on every frame one of them is visible.
+
+Room models also loaded as a Suspense waterfall (each `useGLTF` suspends
+in turn): the home's furniture took 6 s on localhost and over 30 s under
+CPU load. Parallel preloading brings it to 4 s.
+
+**Interior views** (`v5-interiors/shots.json`): LOW 33.9–40.3 FPS in seven
+of eight views; cafe at night 27.8 right after the time change. MEDIUM
+11–16 FPS, the same range as the street on MEDIUM on this laptop.
+A later LOW capture with the night fill fallback in the final build
+(`v5-interiors/low-fill-night.json`) measured cafe at night 21.6–22.5 FPS
+and home at night 37.0. The same view measured 35.3 in the probe above, so
+night-time cafe performance on LOW varies between runs and is below 30 in
+this one. It is not explained yet.
+
+**Sustained LOW frame rate**
+
+| Where | FPS |
+|---|---|
+| Spawn, idle (browser suite, 3 runs) | 45.9–48.6 |
+| Driving (browser suite) | 45.0–50.7 |
+| 16 s after a teleport to (−20, −80), 2 probes | 37.9, 39.2 (render scale 1) |
+| Same spot, first 8 s after the teleport | 19–22, **and 19–24 in the pre-session build `96d322b`** |
+| End of the full browser run, 14 s settle | 18.7–20.8 (render scale 0.6) |
+
+The slow phase after a teleport is pre-existing. The end-of-run figure
+fails the new "LOW sustains 30+ FPS once settled" check and is not
+explained yet. It fits the power-budget drop described in §4 below, but
+that was not measured for this run.
+
 ## 4. Sustained performance (thermal and power limits)
 
 Three-minute runs of the unchanged scene, dynamic resolution off, DPR 1:
