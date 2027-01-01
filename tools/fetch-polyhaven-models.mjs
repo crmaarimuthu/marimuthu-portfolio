@@ -41,6 +41,18 @@ export const PROPS = {
   metal_trash_can: [0.3, 512],
   planter_box_01: [0.6, 512],
   exterior_aircon_unit: [0.25, 512],
+  // Interior detail pass: lighting fixtures, storage and seating.
+  modern_ceiling_lamp_01: [0.5, 256],
+  hanging_industrial_lamp: [0.4, 256],
+  side_table_01: [1, 256],
+  wooden_bookshelf_worn: [0.4, 512],
+  drawer_cabinet: [0.2, 512],
+  wall_clock: [1, 256],
+  desk_lamp_arm_01: [0.15, 256],
+  mid_century_lounge_chair: [0.7, 512],
+  round_wooden_table_02: [0.6, 512],
+  painted_wooden_chair_02: [1, 256],
+  standing_picture_frame_01: [1, 256],
 };
 
 const [, , scratch, ...only] = process.argv;

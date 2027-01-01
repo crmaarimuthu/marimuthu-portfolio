@@ -287,6 +287,11 @@ if (hasDebug) {
   systems.streamedNearHome = s1.streaming?.active ?? [];
   systems.streamLoads = s1.streaming?.loads ?? 0;
   systems.rendering = s1.rendering;
+  await page.waitForFunction(() => window.__WORLD_DEBUG__.setLayerVisible("riverside-home:furniture", true), null, { timeout: 30000 }).catch(() => null);
+  // Interior parts by object name (WalkableDistrict): setLayerVisible(name, true)
+  // is a no-op that reports whether the object exists in the scene.
+  systems.interiorParts = await page.evaluate(() => Object.fromEntries(["floor", "walls", "ceiling", "furniture", "pendants"]
+    .map((part) => [part, window.__WORLD_DEBUG__.setLayerVisible("riverside-home:" + part, true)])));
   await page.evaluate(() => window.__WORLD_DEBUG__.teleport(8, -7, 0));
   await page.waitForTimeout(2500);
   systems.streamedAfterLeaving = (await debugState()).streaming?.active ?? [];

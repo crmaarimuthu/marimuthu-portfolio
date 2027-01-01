@@ -1,6 +1,6 @@
 import { alwaysOn, nightActivation, type LightEmitter } from "@/engine/rendering/LightPool";
 import { CITY_STREETLIGHTS, STREETLIGHT_ARM_REACH, streetlightArmYaw } from "./cityLayout";
-import { WALKABLE_PROPERTIES } from "./walkableLayout";
+import { CEILING_FIXTURES, WALKABLE_PROPERTIES } from "./walkableLayout";
 
 /**
  * Every light source in the city as pooled emitter data (see LightPool).
@@ -18,10 +18,14 @@ export const CITY_LIGHT_EMITTERS: LightEmitter[] = [
   })),
   // Interior ceiling lights of the walkable properties: always on, so the
   // interiors read as lit even in daytime (sun only enters via the door).
-  ...WALKABLE_PROPERTIES.flatMap((p) => [
-    { id: p.id + "-ceiling-main", x: p.x, y: 2.9, z: p.z - 1, color: "#ffe0b0", intensity: 9, distance: 11, activation: alwaysOn },
-    { id: p.id + "-ceiling-back", x: p.x - 3.2, y: 2.9, z: p.z + 2.2, color: "#ffe8c9", intensity: 6, distance: 8, activation: alwaysOn },
-  ]),
+  // They sit at the first two visible fixtures: warm 2700 K pendants in the
+  // home and cafe, neutral 4000 K panels in the studio.
+  ...WALKABLE_PROPERTIES.flatMap((p) => CEILING_FIXTURES[p.kind].slice(0, 2).map((f, i) => ({
+    id: p.id + (i === 0 ? "-ceiling-main" : "-ceiling-back"),
+    x: p.x + f.x, y: p.kind === "studio" ? 2.95 : 2.25, z: p.z + f.z,
+    color: p.kind === "studio" ? "#fff1dc" : "#ffd9a6",
+    intensity: i === 0 ? 9 : 7, distance: 10, activation: alwaysOn,
+  }))),
   // Bus shelters.
   { id: "shelter-west", x: -44, y: 2.3, z: -8, color: "#d9f9ff", intensity: 5, distance: 7, activation: nightActivation },
   { id: "shelter-east", x: 44, y: 2.3, z: -8, color: "#d9f9ff", intensity: 5, distance: 7, activation: nightActivation },

@@ -2,5 +2,9 @@
   { "name": "home-interior", "time": 13, "weather": "clear", "teleport": [-24, 98.5, 0], "waitMs": 6000, "camera": { "position": [-20.5, 2.5, 97.2], "target": [-26.2, 0.6, 104] } },
   { "name": "cafe-interior", "time": 13, "teleport": [24, 98.5, 0], "waitMs": 6000, "camera": { "position": [28.8, 2.5, 97.0], "target": [21.4, 0.6, 104] } },
   { "name": "studio-interior", "time": 13, "teleport": [56, 98.5, 0], "waitMs": 6000, "camera": { "position": [59.8, 2.5, 97.2], "target": [54.5, 0.6, 104.5] } },
-  { "name": "home-exterior", "time": 13, "teleport": [-24, 88, 0], "waitMs": 3000, "camera": { "position": [-14, 3.2, 88], "target": [-24, 1.2, 98] } }
+  { "name": "home-exterior", "time": 13, "teleport": [-24, 88, 0], "waitMs": 3000, "camera": { "position": [-14, 3.2, 88], "target": [-24, 1.2, 98] } },
+  { "name": "home-ceiling", "time": 13, "teleport": [-24, 98.5, 0], "waitMs": 4000, "camera": { "position": [-19.4, 1.6, 97.0], "target": [-25.5, 2.4, 103.0] } },
+  { "name": "cafe-night", "time": 21.5, "teleport": [24, 98.5, 0], "waitMs": 5000, "camera": { "position": [28.8, 1.9, 97.0], "target": [21.0, 1.4, 104] } },
+  { "name": "studio-lounge", "time": 13, "teleport": [56, 98.5, 0], "waitMs": 4000, "camera": { "position": [54.4, 1.7, 97.0], "target": [60.0, 1.0, 100.5] } },
+  { "name": "entrance-access", "time": 13, "teleport": [24, 90, 0], "waitMs": 3000, "camera": { "position": [25.6, 1.7, 91.8], "target": [24, 0.4, 96.5] } }
 ]

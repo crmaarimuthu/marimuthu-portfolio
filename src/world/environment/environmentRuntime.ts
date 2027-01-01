@@ -24,4 +24,11 @@ export const environmentRuntime = {
   exposure: 1,
   /** Elapsed shader time (s). */
   time: 0,
+  /**
+   * 1 while the player is indoors and the light pool has no lights to
+   * spare (LOW preset): the hemisphere light then stands in for the
+   * ceiling fittings after dark. Set by Experience, smoothed by
+   * WorldEnvironment.
+   */
+  interiorFill: 0,
 };

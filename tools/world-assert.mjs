@@ -73,6 +73,10 @@ if (sys) {
   check("traffic is moving", sys.trafficCars > 0 && sys.trafficMeanSpeed > 0.5, `${sys.trafficCars} cars, mean ${sys.trafficMeanSpeed?.toFixed(2)} m/s over 3 s [${sys.trafficSpeedSamples ?? ""}]`);
   check("interior streams in near the house", sys.streamedNearHome.includes("interior:riverside-home"), `active [${sys.streamedNearHome}] loads ${sys.streamLoads}`);
   check("interior streams out when leaving", !sys.streamedAfterLeaving.includes("interior:riverside-home"), `active [${sys.streamedAfterLeaving}]`);
+  if (sys.interiorParts) {
+    check("interior shell and furniture mounted (floor, walls, ceiling, furniture, lamps)", Object.values(sys.interiorParts).every(Boolean), JSON.stringify(sys.interiorParts));
+    check("interior shell streams as its own region", sys.streamedNearHome.includes("interior-shell:riverside-home"), `active [${sys.streamedNearHome}]`);
+  }
   check("realistic licensed car models in the scene", sys.realisticCars > 0, `${sys.realisticCars} LOD cars`);
   check("PCSS shadow patch installed", sys.rendering?.pcss === true, String(sys.rendering?.pcss));
   if (r.finalPerformance && sys.rendering?.particles) {

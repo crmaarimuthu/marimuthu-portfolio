@@ -32,6 +32,9 @@ const SHADOW_DISTANCE = 120;
  * Shadows: one directional shadow map centred on the viewer, snapped to
  * shadow-map texels so edges don't shimmer while walking.
  */
+const INTERIOR_SKY = new THREE.Color("#ffd9a8");
+const INTERIOR_GROUND = new THREE.Color("#7a5b3e");
+
 export function WorldEnvironment({ quality, getFocus }: {
   quality: QualityProfile;
   /** World position the shadow frustum follows (player / vehicle). */
@@ -98,6 +101,7 @@ export function WorldEnvironment({ quality, getFocus }: {
   const jumpId = useRef(-1);
   const blended = useRef({ ...WEATHER_PRESETS.clear });
   const syncClock = useRef(0);
+  const interiorFill = useRef(0);
 
   useEffect(() => {
     scene.add(sky);
@@ -238,6 +242,16 @@ export function WorldEnvironment({ quality, getFocus }: {
     // night ≈ 0.5 (civil twilight).
     const twilight = 4 * night * (1 - night);
     hemi.intensity = 0.18 + 0.12 * overcast + 0.55 * twilight;
+    // LOW-preset interior fallback (no pooled point lights): after dark the
+    // ambient term turns into warm 2700 K room light while the player is
+    // indoors. Only uniforms change, so no shader recompiles.
+    interiorFill.current += (rt.interiorFill - interiorFill.current) * (1 - Math.exp(-3 * dt));
+    const fill = interiorFill.current * THREE.MathUtils.smoothstep(night, 0.1, 0.6);
+    if (fill > 0.001) {
+      hemi.color.lerp(INTERIOR_SKY, fill);
+      hemi.groundColor.lerp(INTERIOR_GROUND, fill);
+      hemi.intensity += 1.1 * fill;
+    }
 
     // --- Auto exposure (eye adaptation approximation).
     const targetExposure = THREE.MathUtils.lerp(0.82 + 0.25 * overcast, 1.9, night);

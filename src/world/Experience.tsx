@@ -45,6 +45,7 @@ import { Terrain } from "./terrain/TerrainMesh";
 import { SEA_WALL_Z } from "./terrain/terrain";
 import { CITY_LIGHT_EMITTERS } from "./city/cityLightEmitters";
 import { LightPool, useLightEmitters } from "@/engine/rendering/LightPool";
+import { environmentRuntime } from "./environment/environmentRuntime";
 import { PostFX } from "@/engine/postprocessing/PostFX";
 import { DynamicResolution } from "@/engine/performance/DynamicResolution";
 import { ShaderWarmup } from "@/engine/rendering/ShaderWarmup";
@@ -126,6 +127,7 @@ export function Experience({
       game.setTelemetry({ speedKmh: 0, x: t.x, z: t.z, heading: t.heading });
     }
     const property = WALKABLE_PROPERTIES.find((p) => isInsideProperty(p.id, transformRef.current.x, transformRef.current.z))?.id ?? null;
+    environmentRuntime.interiorFill = property && quality.lightPoolSize === 0 ? 1 : 0;
     if (property !== lastPropertyRef.current) {
       lastPropertyRef.current = property;
       useCityTravelStore.getState().setCurrentProperty(property);

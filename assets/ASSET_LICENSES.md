@@ -71,10 +71,25 @@ models, so it can be lower than the shipped triangle count).
 | [metal_trash_can](https://polyhaven.com/a/metal_trash_can) | GurJas Studios | 13960 | 4185 | 289 KB |
 | [planter_box_01](https://polyhaven.com/a/planter_box_01) | James Ray Cock | 8094 | 4856 | 149 KB |
 | [exterior_aircon_unit](https://polyhaven.com/a/exterior_aircon_unit) | Monsta3D | 18986 | 4818 | 409 KB |
+| [modern_ceiling_lamp_01](https://polyhaven.com/a/modern_ceiling_lamp_01) | James Ray Cock | 5602 | 2951 | 44 KB |
+| [hanging_industrial_lamp](https://polyhaven.com/a/hanging_industrial_lamp) | Kuutti Siitonen | 9530 | 4242 | 104 KB |
+| [side_table_01](https://polyhaven.com/a/side_table_01) | James Ray Cock | 2756 | 2756 | 54 KB |
+| [wooden_bookshelf_worn](https://polyhaven.com/a/wooden_bookshelf_worn) | Ulan Cabanilla | 10106 | 4041 | 163 KB |
+| [drawer_cabinet](https://polyhaven.com/a/drawer_cabinet) | Ulan Cabanilla | 26406 | 5280 | 115 KB |
+| [wall_clock](https://polyhaven.com/a/wall_clock) | PierreB3D | 3658 | 3658 | 70 KB |
+| [desk_lamp_arm_01](https://polyhaven.com/a/desk_lamp_arm_01) | Yann Kervran, Kuutti Siitonen | 25710 | 4348 | 99 KB |
+| [mid_century_lounge_chair](https://polyhaven.com/a/mid_century_lounge_chair) | Kuutti Siitonen | 6148 | 4302 | 121 KB |
+| [round_wooden_table_02](https://polyhaven.com/a/round_wooden_table_02) | Ulan Cabanilla | 4254 | 2552 | 103 KB |
+| [painted_wooden_chair_02](https://polyhaven.com/a/painted_wooden_chair_02) | Kirill Sannikov | 1246 | 1246 | 43 KB |
+| [standing_picture_frame_01](https://polyhaven.com/a/standing_picture_frame_01) | James Ray Cock | 1634 | 1634 | 38 KB |
 
-Total: 4.4 MB for 22 models. Used in the three walkable
-properties (`src/world/city/WalkableDistrict.tsx`) through `src/world/props/Prop.tsx`;
-they are streamed (downloaded and compiled) only when the player is within 45 m.
+Total: 5.3 MB for 33 models (the last 11 rows: interior detail pass,
+lamps, storage and seating). Used in the three walkable properties
+(`src/world/city/WalkableDistrict.tsx`) through `src/world/props/Prop.tsx`;
+they are streamed (downloaded in parallel and compiled) only when the player is within 45 m.
+Modification: glass that uses `KHR_materials_transmission` (wall_clock,
+hanging_industrial_lamp) is replaced at load time by alpha-blended glass
+(`src/world/props/propMaterials.ts`), and lamp shades get an emissive tint.
 
 ## Realistic car (Khronos CarConcept, CC-BY 4.0)
 

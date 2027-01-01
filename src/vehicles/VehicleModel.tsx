@@ -64,7 +64,7 @@ function RealisticVehicle({ model, onRig, paint, hero, lowDetail }: { model: Veh
       rig: { frontWheels: levels.flatMap((l) => l.frontWheels), rearWheels: levels.flatMap((l) => l.rearWheels), bodies } as VehicleRig,
       owned: levels.flatMap((l) => l.owned),
     };
-  }, [close, far, paint, lowDetail]);
+  }, [close, far, paint, lowDetail, model]);
 
   useEffect(() => {
     onRig?.(rig);

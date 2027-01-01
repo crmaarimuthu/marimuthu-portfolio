@@ -237,7 +237,7 @@ function CreditsTab() {
     <div className="hud-credits">
       <p><strong>Concept car</strong>: &ldquo;CarConcept&rdquo; by Eric Chadwick / Darmstadt Graphics Group, from a CC0 model by Unity Fan. Khronos glTF Sample Assets, CC-BY 4.0. Logos removed, compressed.</p>
       <p><strong>People</strong>: Renderpeople free models (Nathan, Sophia), Renderpeople terms.</p>
-      <p><strong>Surface scans and furniture</strong>: Poly Haven, CC0. Furniture models by Kirill Sannikov, Amin, Aron Łyczek, Gabriel Radić, James Ray Cock, Caspian Fortune, Joe Seabuhr, Dairon Sanchez, Fran Calvente, Ulan Cabanilla, Vibrant Nordic, Arrangemonk, GurJas Studios and Monsta3D.</p>
+      <p><strong>Surface scans and furniture</strong>: Poly Haven, CC0. Furniture models by Kirill Sannikov, Amin, Aron Łyczek, Gabriel Radić, James Ray Cock, Caspian Fortune, Joe Seabuhr, Dairon Sanchez, Fran Calvente, Ulan Cabanilla, Vibrant Nordic, Arrangemonk, GurJas Studios, Monsta3D, Kuutti Siitonen, Yann Kervran and PierreB3D.</p>
       <p><strong>Vehicles</strong>: &ldquo;Taxi Saloon&rdquo;, &ldquo;Patrol Saloon&rdquo;, &ldquo;Box Truck&rdquo;, &ldquo;Three-row Luxury SUV&rdquo;, &ldquo;High-roof Lounge Van&rdquo;, &ldquo;Full-size Four-door Pickup&rdquo;, &ldquo;Four-door Electric Fastback&rdquo; and &ldquo;Full-fairing Sport Bike&rdquo; by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Reduced to two detail levels and compressed.</p>
       <p><strong>Motion capture</strong>: run, jump and crouch clips from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), created with funding from NSF EIA-0196217; BVH conversion by B. Hahne. Retargeted to the Renderpeople rigs.</p>
       <p>Sky: three.js Sky (MIT). Everything else is generated in code.</p>
