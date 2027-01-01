@@ -42,6 +42,7 @@ export function Hud({
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
   const driving = useVehicleStore((s) => s.drivingVehicleId !== null);
   const nearbyVehicleLabel = useVehicleStore((s) => s.nearbyVehicleLabel);
+  const exitNotice = useVehicleStore((s) => s.exitNotice);
 
   // Touch handlers must never leave "RUN" held when an overlay opens.
   useEffect(() => {
@@ -99,7 +100,11 @@ export function Hud({
         </div>
       )}
 
-      {!isTouchDevice && driving && <div style={desktopPromptStyle}>E &mdash; Exit Vehicle</div>}
+      {!isTouchDevice && driving && (
+        <div style={desktopPromptStyle} role="status">
+          {exitNotice === "braking" ? "Stopping to get out…" : exitNotice === "blocked" ? "No room to get out here" : <>E &mdash; Exit Vehicle</>}
+        </div>
+      )}
       {!isTouchDevice && !driving && !nearbyVehicleLabel && interactionPrompt && (
         <div style={desktopPromptStyle}>E &mdash; {interactionPrompt.label}</div>
       )}

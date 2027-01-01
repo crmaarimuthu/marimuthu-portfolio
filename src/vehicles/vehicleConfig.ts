@@ -1,3 +1,4 @@
+import measured from "./vehicleAnchors.json";
 import {
   CAR_SPEC,
   MOTORCYCLE_SPEC,
@@ -76,11 +77,23 @@ export const VEHICLE_MODELS: Record<VehicleModelId, VehicleModelDefinition> = {
   },
 };
 
-/** Half-size (m) of the axis-aligned collision box around a parked vehicle. */
-export function parkedCollisionHalf(model: VehicleModelId): number {
-  if (model === "motorcycle") return 0.65;
-  return Math.min(2.3, Math.max(1.45, VEHICLE_MODELS[model].length * 0.32));
+const MEASURED = measured as Record<VehicleModelId, { width: number; track?: number; height: number }>;
+
+/** Roof height for the camera boom test (metres), measured from the GLB (tools/measure-vehicle-anchors.mjs). */
+export function parkedVehicleHeight(model: VehicleModelId): number {
+  return MEASURED[model].height;
 }
+
+/**
+ * Body half-width (m) for collision, measured from the GLB: half the wheel
+ * track plus a 5 cm body overhang (mirrors excluded: taxi 1.88 m track vs
+ * 2.11 m with mirrors), the whole width for the motorcycle (0.81 m).
+ */
+export function vehicleHalfWidth(model: VehicleModelId): number {
+  const m = MEASURED[model];
+  return model === "motorcycle" || !m.track ? m.width / 2 : m.track / 2 + 0.05;
+}
+
 
 export interface ParkedVehiclePlacement {
   /** Unique instance id (multiple instances may share a model). */

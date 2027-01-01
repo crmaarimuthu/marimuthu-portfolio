@@ -56,6 +56,7 @@ const SEA_WALL: CollisionWall = {
   id: "sea-wall",
   bounds: { minX: -400, maxX: 400, minZ: SEA_WALL_Z, maxZ: SEA_WALL_Z + 3 },
   active: true,
+  height: 0,
 };
 
 const RAIN_BY_LEVEL = { LOW: [1200, 0], MEDIUM: [3500, 0], HIGH: [7000, 160], ULTRA: [12000, 320] } as const;
@@ -98,6 +99,7 @@ export function Experience({
   useLightEmitters(CITY_LIGHT_EMITTERS);
   useEffect(() => setMaterialAnisotropy(quality.anisotropy), [quality.anisotropy]);
   useEffect(() => { streamingRuntime.halfFloat = quality.postProcessingAllowed; }, [quality.postProcessingAllowed]);
+  useEffect(() => { environmentRuntime.streetFill = quality.lightPoolSize === 0 ? 1 : quality.lightPoolSize < 4 ? 0.5 : 0; }, [quality.lightPoolSize]);
   const focusPoint = useRef(new THREE.Vector3());
   const setZone = useOfficeStore((s) => s.setZone);
   const workstationActive = useOfficeStore((s) => s.workstation.mode === "ACTIVE");
@@ -162,9 +164,9 @@ export function Experience({
       <CityPedestrians walkerCount={quality.pedestrianCount} />
       <TrafficVehicles count={quality.trafficCount} lowDetail={quality.level === "LOW"} />
 
-      {/* Hidden (not unmounted) while driving so its transform/animation
-          state survives the drive and E-to-exit teleports it back out. */}
-      <group visible={!driving}>
+      {/* Always visible: while driving the player sits in the vehicle
+          (CityVehicles attaches it, PersonAvatar solves the seated pose). */}
+      <group>
         <PlayerCapsule
           getInputState={driving ? () => EMPTY_INPUT : getInputState}
           getCameraYaw={() => cameraYawRef.current}

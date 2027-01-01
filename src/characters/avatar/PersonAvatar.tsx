@@ -9,6 +9,7 @@ import { AVATAR_DEFINITIONS, type AvatarVariant } from "./avatarConfig";
 import { inPlaceClip, retargetClip, rigPrefix } from "./clipRetarget";
 import { buildMocapClip, loadMocap, type MocapFile } from "./mocapClips";
 import { ballisticAirTime, jumpClipTime, locomotionWeights, strideRate } from "./locomotionBlend";
+import { rotateBoneWorld, solveTwoBoneIK } from "./twoBoneIK";
 import { GRAVITY, JUMP_SPEED } from "@/player/playerMovement";
 
 /**
@@ -40,6 +41,7 @@ export function PersonAvatar({
   tintColor = "#ffffff",
   idlePhase = 0,
   debugKey,
+  getSeatPose,
 }: {
   variant: AvatarVariant;
   /**
@@ -62,6 +64,8 @@ export function PersonAvatar({
   idlePhase?: number;
   /** Publish this instance's clip weights to `avatarRuntime[debugKey]` (browser tests). */
   debugKey?: string;
+  /** Driving/riding: world-space seat targets, solved by IK after the clips (null on foot). */
+  getSeatPose?: () => SeatPose | null;
 }) {
   const nathan = useGLTF(AVATAR_DEFINITIONS.nathan.modelUrl);
   const sophia = useGLTF(AVATAR_DEFINITIONS.sophia.modelUrl);
@@ -83,6 +87,7 @@ export function PersonAvatar({
   const crouchRef = useRef(0);
   const appliedCrouchRef = useRef(0);
   const bonesRef = useRef<CrouchBones | null>(null);
+  const seatBonesRef = useRef<SeatBones | null>(null);
 
   useEffect(() => {
     const owned: THREE.Material[] = [];
@@ -98,6 +103,7 @@ export function PersonAvatar({
     });
 
     bonesRef.current = findCrouchBones(cloned);
+    seatBonesRef.current = findSeatBones(cloned);
     const mixer = new THREE.AnimationMixer(cloned);
     mixerRef.current = mixer;
     if (clips) {
@@ -212,6 +218,12 @@ export function PersonAvatar({
       root.scale.y = 1 - squash - (airborne && !actions.jump ? 0.018 : 0);
       root.scale.x = 1 + squash * 0.3;
       root.scale.z = 1 + squash * 0.3;
+      root.position.x = 0;
+      root.position.z = 0;
+      // Seated (car) or astride (motorcycle): hips to the seat, then IK.
+      const seat = getSeatPose?.();
+      if (seat && seat.weight > 0.001 && seatBonesRef.current) applySeatPose(root, seatBonesRef.current, seat);
+      if (debugKey) avatarRuntime[debugKey].seat = seat ? +seat.weight.toFixed(3) : 0;
     }
   });
 
@@ -221,7 +233,95 @@ export function PersonAvatar({
 type GltfLike = { scene: THREE.Object3D; animations: THREE.AnimationClip[] };
 
 /** Debug view of avatars that set `debugKey` (read by WorldDebugBridge). */
-export const avatarRuntime: Record<string, { mocap: boolean; speed: number; weights: Record<string, number>; jumpPhase: string | null }> = {};
+export const avatarRuntime: Record<string, { mocap: boolean; speed: number; weights: Record<string, number>; jumpPhase: string | null; seat?: number }> = {};
+
+/**
+ * World-space targets for a seated driver or a rider. `weight` blends
+ * from the animated standing pose (0) to fully seated (1).
+ */
+export interface SeatPose {
+  weight: number;
+  kind: "car" | "bike";
+  hip: THREE.Vector3;
+  footL: THREE.Vector3;
+  footR: THREE.Vector3;
+  handL: THREE.Vector3;
+  handR: THREE.Vector3;
+  /** Vehicle basis in world space. */
+  forward: THREE.Vector3;
+  up: THREE.Vector3;
+  /** Extra forward lean of the torso (radians): riding tuck, braking. */
+  pitch: number;
+  /** Extra sideways lean (radians, + toward the vehicle's right). */
+  roll: number;
+}
+
+interface SeatBones {
+  hip: THREE.Bone;
+  spine: THREE.Bone | null;
+  spine2: THREE.Bone | null;
+  legL: [THREE.Bone, THREE.Bone, THREE.Bone];
+  legR: [THREE.Bone, THREE.Bone, THREE.Bone];
+  armL: [THREE.Bone, THREE.Bone, THREE.Bone];
+  armR: [THREE.Bone, THREE.Bone, THREE.Bone];
+}
+
+/** Renderpeople names end in _hip, _spine_01, _upperleg_l, _lowerleg_l, _foot_l, _upperarm_l, _lowerarm_l, _hand_l. */
+function findSeatBones(root: THREE.Object3D): SeatBones | null {
+  const byEnd = new Map<string, THREE.Bone>();
+  root.traverse((o) => {
+    if (!(o as THREE.Bone).isBone) return;
+    const m = /_(hip|spine_01|spine_02|upperleg_[lr]|lowerleg_[lr]|foot_[lr]|upperarm_[lr]|lowerarm_[lr]|hand_[lr])$/.exec(o.name);
+    if (m && !byEnd.has(m[1])) byEnd.set(m[1], o as THREE.Bone);
+  });
+  const g = (k: string) => byEnd.get(k);
+  const chain = (a: string, b: string, c: string): [THREE.Bone, THREE.Bone, THREE.Bone] | null => {
+    const x = g(a), y = g(b), z = g(c);
+    return x && y && z ? [x, y, z] : null;
+  };
+  const hip = g("hip");
+  const legL = chain("upperleg_l", "lowerleg_l", "foot_l"), legR = chain("upperleg_r", "lowerleg_r", "foot_r");
+  const armL = chain("upperarm_l", "lowerarm_l", "hand_l"), armR = chain("upperarm_r", "lowerarm_r", "hand_r");
+  if (!hip || !legL || !legR || !armL || !armR) return null;
+  return { hip, spine: g("spine_01") ?? null, spine2: g("spine_02") ?? null, legL, legR, armL, armR };
+}
+
+const seatTmp = { hip: new THREE.Vector3(), goal: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(), pole: new THREE.Vector3(), side: new THREE.Vector3(), shoulder: new THREE.Vector3() };
+
+function applySeatPose(root: THREE.Group, bones: SeatBones, seat: SeatPose): void {
+  const w = Math.min(1, seat.weight);
+  const t = seatTmp;
+  root.updateMatrixWorld(true);
+  // 1. Hips onto the seat: shift the visual root by the world offset.
+  bones.hip.getWorldPosition(t.hip);
+  t.goal.copy(t.hip).lerp(seat.hip, w);
+  if (root.parent) {
+    t.a.copy(t.hip); root.parent.worldToLocal(t.a);
+    t.b.copy(t.goal); root.parent.worldToLocal(t.b);
+    root.position.add(t.b.sub(t.a));
+  }
+  root.updateMatrixWorld(true);
+  // 2. Torso: lean forward (about the vehicle's left axis) and into turns.
+  t.side.crossVectors(seat.up, seat.forward).normalize(); // vehicle left
+  // Spread over two vertebrae so the back curves instead of hinging.
+  const spines = [bones.spine, bones.spine2].filter((b): b is THREE.Bone => b !== null);
+  for (const sp of spines) {
+    rotateBoneWorld(sp, t.side, (seat.pitch * w) / spines.length);
+    rotateBoneWorld(sp, seat.forward, (seat.roll * w) / spines.length);
+  }
+  // 3. Legs: knees point forward and up.
+  for (const [leg, foot] of [[bones.legL, seat.footL], [bones.legR, seat.footR]] as const) {
+    leg[0].getWorldPosition(t.a);
+    t.pole.copy(t.a).addScaledVector(seat.forward, 1).addScaledVector(seat.up, 0.5);
+    solveTwoBoneIK(leg[0], leg[1], leg[2], foot, t.pole, w);
+  }
+  // 4. Arms: elbows down and out.
+  for (const [arm, hand, sign] of [[bones.armL, seat.handL, 1], [bones.armR, seat.handR, -1]] as const) {
+    arm[0].getWorldPosition(t.shoulder);
+    t.pole.copy(t.shoulder).addScaledVector(t.side, 0.55 * sign).addScaledVector(seat.up, -0.6).addScaledVector(seat.forward, -0.15);
+    solveTwoBoneIK(arm[0], arm[1], arm[2], hand, t.pole, w);
+  }
+}
 
 interface Actions {
   idle: THREE.AnimationAction;

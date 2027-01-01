@@ -1,19 +1,19 @@
 "use client";
 
 import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { InputState } from "@/engine/input/InputManager";
 import type { PlayerTransform } from "@/player/playerMovement";
 import { PLAYER_RADIUS } from "@/player/PlayerConfig";
-import { isPointBlocked, resolveWallCollisions, type CollisionWall } from "@/world/office/collision";
+import { isPointBlocked, resolveWallCollisions, setOrientedWall, type CollisionWall } from "@/world/office/collision";
 import { CITY_BOUNDS } from "@/world/city/cityLayout";
 import { useVehicleStore } from "@/state/useVehicleStore";
 import { useOfficeStore } from "@/state/useOfficeStore";
 import { useNpcStore } from "@/state/useNpcStore";
 import { useGameStore } from "@/state/useGameStore";
 import { safeCameraFraction } from "@/player/cameraCollision";
-import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS, parkedCollisionHalf } from "./vehicleConfig";
+import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS, parkedVehicleHeight, vehicleHalfWidth, type VehicleModelId } from "./vehicleConfig";
 import {
   applyContactResponse,
   createVehicleState,
@@ -27,6 +27,10 @@ import { FixedStepper, lerp, lerpAngle } from "@/engine/core/fixedStep";
 import { vehicleRuntime } from "./vehicleRuntime";
 import { worldEvents } from "@/engine/core/worldEvents";
 import { environmentRuntime } from "@/world/environment/environmentRuntime";
+import { beginEntry, beginExit, lifecyclePose, stepLifecycle } from "./vehicleLifecycle";
+import { lifecycleRuntime } from "./lifecycleRuntime";
+import { VEHICLE_ANCHORS, steeringWheelRotation } from "./seatTargets";
+import { isSeatClear } from "./exitSpot";
 
 /** Collision radius approximating a car body for the circle-vs-AABB resolver. */
 const VEHICLE_COLLISION_RADIUS = 1.3;
@@ -37,8 +41,13 @@ const EXIT_MAX_SPEED = 1.2;
 export const PARKED_VEHICLE_WALLS: CollisionWall[] = PARKED_VEHICLES.map((p) => ({
   id: "parked-" + p.instanceId,
   active: true,
-  bounds: { minX: p.x - 1.4, maxX: p.x + 1.4, minZ: p.z - 1.4, maxZ: p.z + 1.4 },
-}));
+  height: parkedVehicleHeight(p.model),
+  bounds: { minX: 0, maxX: 0, minZ: 0, maxZ: 0 },
+})).map((wall, i) => {
+  const p = PARKED_VEHICLES[i];
+  setOrientedWall(wall, p.x, p.z, vehicleHalfWidth(p.model), VEHICLE_MODELS[p.model].length * 0.5, p.heading);
+  return wall;
+});
 
 /** Enter a vehicle programmatically (debug hook / mobile button). */
 export const vehicleCommands = {
@@ -85,7 +94,47 @@ export function CityVehicles({
   const stepperRef = useRef(new FixedStepper(1 / 120, 12));
   const telemetryClock = useRef(0);
   const headlightsRef = useRef(false);
+  /** Seconds left to show "no room to get out". */
+  const exitBlockedClock = useRef(0);
   const hornRef = useRef(false);
+  const scene = useThree((s) => s.scene);
+  const playerRef = useRef<THREE.Object3D | null>(null);
+  const exitRef = useRef<PlayerTransform | null>(null);
+  const exitLocalRef = useRef(new THREE.Vector3());
+  const seatRootRef = useRef(new THREE.Vector3());
+  const tmpQ = useRef(new THREE.Quaternion());
+  const tmpV = useRef(new THREE.Vector3());
+
+  /** E near a vehicle: walk to its door (mount point), then get in. */
+  function startEntry(id: string, player: PlayerTransform) {
+    const placement = PARKED_VEHICLES.find((p) => p.instanceId === id);
+    const state = statesRef.current.get(id);
+    const group = groupsRef.current.get(id);
+    if (!placement || !state || !group) return;
+    const lc = lifecycleRuntime;
+    const anchors = VEHICLE_ANCHORS[placement.model];
+    const [mx, , mz] = anchors.mount;
+    const c = Math.cos(state.heading), sn = Math.sin(state.heading);
+    let to = { x: state.x + mx * c + mz * sn, z: state.z - mx * sn + mz * c, heading: state.heading };
+    // A blocked door side (wall, another car): get in from where the player stands.
+    const others = collisionWalls.filter((w) => w.id !== "parked-" + id);
+    if (!isSeatClear(to, others)) to = { x: player.x, z: player.z, heading: state.heading };
+    lc.approachFrom = { ...player };
+    lc.approachTo = to;
+    lc.vehicle = group;
+    lc.anchors = anchors;
+    lc.state = beginEntry(lc.state, id, anchors.kind, Math.hypot(to.x - player.x, to.z - player.z));
+    lc.pose = lifecyclePose(lc.state);
+    if (lc.state.phase === "ENTERING") beginDrive(id);
+  }
+
+  /** The player sits down: the vehicle becomes the driven one (camera, HUD, physics). */
+  function beginDrive(id: string) {
+    useVehicleStore.getState().enterVehicle(id);
+    worldEvents.emit("vehicle-enter", { id });
+    prevRef.current = null;
+    stepperRef.current.reset();
+  }
 
   useFrame((_, frameDt) => {
     const dt = Math.min(Math.max(frameDt, 0), 0.1);
@@ -100,18 +149,38 @@ export function CityVehicles({
       worldEvents.emit("horn", { active: horn, x: vehicleRuntime.x, z: vehicleRuntime.z });
     }
 
+    // --- Lifecycle: ON_FOOT → APPROACHING → ENTERING → DRIVING → EXITING.
+    const lc = lifecycleRuntime;
+    const activeId = lc.state.vehicleId;
+    const stepped = stepLifecycle(lc.state, paused ? 0 : dt);
+    lc.state = stepped.state;
+    for (const phase of stepped.entered) {
+      if (phase === "ENTERING" && activeId) beginDrive(activeId);
+      else if (phase === "DRIVING") lc.counts.entries++;
+      else if (phase === "ON_FOOT" && activeId) {
+        // The walk out ends at the exit spot: hand the player back to locomotion there.
+        const exit = exitRef.current;
+        if (exit) requestPlayerTeleport(exit);
+        exitRef.current = null;
+        store.exitVehicle();
+        worldEvents.emit("vehicle-exit", { id: activeId });
+        lc.counts.exits++;
+        lc.vehicle = null;
+        lc.anchors = null;
+        prevRef.current = null;
+        stepperRef.current.reset();
+      }
+    }
+    lc.pose = lifecyclePose(lc.state);
+
     // Keep parked AABBs on their vehicles; the driven car must not collide with itself.
     for (let i = 0; i < PARKED_VEHICLES.length; i++) {
       const placement = PARKED_VEHICLES[i];
       const wall = PARKED_VEHICLE_WALLS[i];
       const state = statesRef.current.get(placement.instanceId);
       if (!state) continue;
-      const half = parkedCollisionHalf(placement.model);
       wall.active = placement.instanceId !== drivingId;
-      wall.bounds.minX = state.x - half;
-      wall.bounds.maxX = state.x + half;
-      wall.bounds.minZ = state.z - half;
-      wall.bounds.maxZ = state.z + half;
+      setOrientedWall(wall, state.x, state.z, vehicleHalfWidth(placement.model), VEHICLE_MODELS[placement.model].length * 0.5, state.heading);
     }
 
     let renderState: VehicleState | null = null;
@@ -121,9 +190,16 @@ export function CityVehicles({
       if (placement && current) {
         const spec = VEHICLE_MODELS[placement.model].spec;
         const collisionRadius = placement.model === "motorcycle" ? 0.68 : VEHICLE_COLLISION_RADIUS;
-        const throttle = paused ? 0 : clamp(input.moveY + input.throttleAnalog - input.brakeAnalog, -1, 1);
+        // Controls are live only once seated (not while getting in or out).
+        const live = !paused && lc.pose.controls;
+        const current0 = current.speed;
+        // E while moving: brake to a stop first (throttle input cancels it).
+        if (live && input.interactPressed && Math.abs(current0) >= EXIT_MAX_SPEED) lc.exitPending = !lc.exitPending;
+        if (lc.exitPending && (!live || Math.abs(input.moveY + input.throttleAnalog) > 0.1)) lc.exitPending = false;
+        const braking = lc.exitPending ? (Math.abs(current0) > 0.5 ? -Math.sign(current0) : 0) : null;
+        const throttle = braking !== null ? braking : live ? clamp(input.moveY + input.throttleAnalog - input.brakeAnalog, -1, 1) : 0;
         // moveX > 0 is D = screen/driver RIGHT; the physics' steer > 0 is a right turn.
-        const control = { throttle, steer: paused ? 0 : input.moveX, handbrake: !paused && input.jumpHeld };
+        const control = { throttle, steer: live ? input.moveX : 0, handbrake: lc.exitPending || (live ? input.jumpHeld : true) };
         if (input.headlightsTogglePressed) headlightsRef.current = !headlightsRef.current;
 
         const place = vehicleCommands.place;
@@ -181,15 +257,27 @@ export function CityVehicles({
           useGameStore.getState().setTelemetry({ speedKmh: Math.abs(b.speed) * 3.6, gear: b.gear, rpm: b.rpm, redlineRpm: spec.redlineRpm, heading: b.heading, x: b.x, z: b.z });
         }
 
-        if (input.interactPressed && Math.abs(b.speed) < EXIT_MAX_SPEED) {
-          const exit = findExitSpot(b, collisionWalls);
+        exitBlockedClock.current = Math.max(0, exitBlockedClock.current - dt);
+        const notice = lc.exitPending ? "braking" : exitBlockedClock.current > 0 ? "blocked" : null;
+        if (useVehicleStore.getState().exitNotice !== notice) useVehicleStore.getState().setExitNotice(notice);
+        lc.steer = b.steerAngle;
+        lc.lean = placement.model === "motorcycle" ? motorcycleLean(b) : 0;
+        lc.braking = b.braking ? 1 : 0;
+        const wantsExit = live && Math.abs(b.speed) < EXIT_MAX_SPEED && (input.interactPressed || lc.exitPending);
+        if (wantsExit) {
+          const exit = findExitSpot(b, placement.model, collisionWalls, VEHICLE_ANCHORS[placement.model].mount);
+          lc.exitPending = false;
+          lc.exitBlocked = !exit;
+          if (!exit) exitBlockedClock.current = 2.5;
           if (exit) {
             statesRef.current.set(drivingId, { ...b, speed: 0, lateral: 0, yawRate: 0 });
-            requestPlayerTeleport(exit);
-            store.exitVehicle();
-            worldEvents.emit("vehicle-exit", { id: drivingId });
-            prevRef.current = null;
-            stepperRef.current.reset();
+            exitRef.current = exit;
+            // Exit spot in vehicle space, for the walk out.
+            const c = Math.cos(b.heading), sn = Math.sin(b.heading);
+            const dx = exit.x - b.x, dz = exit.z - b.z;
+            exitLocalRef.current.set(dx * c - dz * sn, 0, dx * sn + dz * c);
+            lc.state = beginExit(lc.state);
+            lc.pose = lifecyclePose(lc.state);
           }
         }
       }
@@ -215,14 +303,9 @@ export function CityVehicles({
       if (nearestId !== store.nearbyVehicleId) store.setNearbyVehicle(nearestId, nearestLabel);
       const requested = vehicleCommands.requestEnter;
       vehicleCommands.requestEnter = null;
-      const canEnter = useOfficeStore.getState().chair.playerState === "NORMAL" && useNpcStore.getState().dialogue === null && !paused;
-      if (canEnter && requested && statesRef.current.has(requested)) {
-        store.enterVehicle(requested);
-        worldEvents.emit("vehicle-enter", { id: requested });
-      } else if (canEnter && input.interactPressed && nearestId) {
-        store.enterVehicle(nearestId);
-        worldEvents.emit("vehicle-enter", { id: nearestId });
-      }
+      const canEnter = lc.state.phase === "ON_FOOT" && useOfficeStore.getState().chair.playerState === "NORMAL" && useNpcStore.getState().dialogue === null && !paused;
+      const target = canEnter ? (requested && statesRef.current.has(requested) ? requested : input.interactPressed ? nearestId : null) : null;
+      if (target) startEntry(target, player);
     }
 
     // Visual sync: pose, wheels, suspension feel.
@@ -250,6 +333,13 @@ export function CityVehicles({
           // rotates the wheel's forward toward −X: negative yaw.
           w.rotation.y = -state.steerAngle;
         }
+        const wheelRot = steeringWheelRotation(state.steerAngle);
+        for (const sw of rig.steering) {
+          const ax = sw.userData.axis as { x: number; y: number; z: number } | undefined;
+          if (ax) sw.quaternion.setFromAxisAngle(tmpV.current.set(ax.x, ax.y, ax.z), -wheelRot);
+        }
+        const doorOpen = id === lc.state.vehicleId ? lc.pose.door : 0;
+        for (const door of rig.doors) door.rotation.y = ((door.userData.openSign as number) || 1) * doorOpen * 1.1;
         if (!isBike) {
           // Brake dive / squat and body roll (visual suspension, not simulated springs).
           const pitch = clamp(-state.accel * 0.006, -0.05, 0.05);
@@ -261,13 +351,29 @@ export function CityVehicles({
         }
       }
     }
+
+    // --- Attach the player (after the vehicle moved this frame: no lag at speed).
+    if (lc.pose.attached && lc.vehicle && lc.anchors) {
+      const player = (playerRef.current ??= scene.getObjectByName("player") ?? null);
+      if (player) {
+        const a = lc.anchors;
+        seatRootRef.current.set(a.hip[0], 0, a.hip[2]);
+        const from = lc.state.phase === "EXITING" ? exitLocalRef.current : tmpV.current.set(...a.mount);
+        lc.localRoot.copy(from).lerp(seatRootRef.current, lc.pose.along);
+        lc.vehicle.getWorldQuaternion(tmpQ.current);
+        player.quaternion.copy(tmpQ.current);
+        player.position.copy(lc.localRoot).applyQuaternion(tmpQ.current).add(lc.vehicle.getWorldPosition(tmpV.current));
+      }
+    }
   });
+
 
   return (
     <group>
       {PARKED_VEHICLES.map((placement) => (
         <group
           key={placement.instanceId}
+          name={`vehicle:${placement.instanceId}`}
           ref={(node) => {
             if (node) groupsRef.current.set(placement.instanceId, node);
             else groupsRef.current.delete(placement.instanceId);
@@ -294,19 +400,31 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-/** Try driver's side first (left-hand drive: the driver sits on the vehicle's left), then the other side, then behind. */
-function findExitSpot(state: VehicleState, walls: CollisionWall[]): PlayerTransform | null {
-  const left = { x: Math.cos(state.heading), z: -Math.sin(state.heading) };
-  const candidates: Array<[number, number, number]> = [
-    [left.x, left.z, EXIT_SIDE_OFFSET],
-    [-left.x, -left.z, EXIT_SIDE_OFFSET],
-    [-Math.sin(state.heading), -Math.cos(state.heading), EXIT_SIDE_OFFSET + 1],
+/**
+ * Where the player stands after getting out: beside the driver's door
+ * (the vehicle's measured mount point; left-hand drive), else the same
+ * spot on the other side, else behind.
+ */
+function findExitSpot(state: VehicleState, model: VehicleModelId, walls: CollisionWall[], mount: [number, number, number]): PlayerTransform | null {
+  const c = Math.cos(state.heading), sn = Math.sin(state.heading);
+  const at = (lx: number, lz: number) => ({ x: state.x + lx * c + lz * sn, z: state.z - lx * sn + lz * c, heading: state.heading });
+  // The vehicle's own box is inactive while driven and comes back on exit:
+  // the spot must be clear of it too, or the player starts inside it.
+  const own: CollisionWall = { id: "exit-own", active: true, bounds: { minX: 0, maxX: 0, minZ: 0, maxZ: 0 } };
+  setOrientedWall(own, state.x, state.z, vehicleHalfWidth(model), VEHICLE_MODELS[model].length * 0.5, state.heading);
+  walls = [...walls, own];
+  const side = Math.max(EXIT_SIDE_OFFSET - 1, mount[0], vehicleHalfWidth(model) + PLAYER_RADIUS + 0.05);
+  // Driver's door first, then the passenger side, then a step further out,
+  // then behind and in front: a player is never silently kept in the seat.
+  const candidates = [
+    at(side, mount[2]), at(-side, mount[2]),
+    at(side + 0.6, mount[2]), at(-side - 0.6, mount[2]),
+    at(side, mount[2] - 1.2), at(-side, mount[2] - 1.2),
+    at(0, -(EXIT_SIDE_OFFSET + 1.2)), at(0, EXIT_SIDE_OFFSET + 1.4),
   ];
-  for (const [dx, dz, distance] of candidates) {
-    const x = state.x + dx * distance;
-    const z = state.z + dz * distance;
-    if (x >= CITY_BOUNDS.minX + PLAYER_RADIUS && x <= CITY_BOUNDS.maxX - PLAYER_RADIUS && z >= CITY_BOUNDS.minZ + PLAYER_RADIUS && z <= CITY_BOUNDS.maxZ - PLAYER_RADIUS && !isPointBlocked({ x, z }, PLAYER_RADIUS, walls)) {
-      return { x, z, heading: state.heading };
+  for (const p of candidates) {
+    if (p.x >= CITY_BOUNDS.minX + PLAYER_RADIUS && p.x <= CITY_BOUNDS.maxX - PLAYER_RADIUS && p.z >= CITY_BOUNDS.minZ + PLAYER_RADIUS && p.z <= CITY_BOUNDS.maxZ - PLAYER_RADIUS && !isPointBlocked({ x: p.x, z: p.z }, PLAYER_RADIUS, walls)) {
+      return p;
     }
   }
   return null;

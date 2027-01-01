@@ -22,6 +22,8 @@ import { PersonAvatar } from "@/characters/avatar/PersonAvatar";
 import { FixedStepper, lerp, lerpAngle } from "@/engine/core/fixedStep";
 import { worldEvents } from "@/engine/core/worldEvents";
 import { groundHeightAt } from "@/world/terrain/terrain";
+import { currentSeatPose, lifecycleRuntime } from "@/vehicles/lifecycleRuntime";
+import { LIFECYCLE_TIMING } from "@/vehicles/vehicleLifecycle";
 
 const MOVING_ANIM_STATES = new Set<PlayerAnimationState>(["WALK", "RUN"]);
 
@@ -108,7 +110,25 @@ export function PlayerCapsule({
     const input = getInputState();
     if (input.jumpPressed) pendingJumpRef.current = true;
 
-    if (locomotionState === "NORMAL" && !dialogueActive && !game.paused) {
+    const lc = lifecycleRuntime;
+    const lcPhase = lc.state.phase;
+    if (lcPhase === "APPROACHING") {
+      // Walk to the driver's door, turning to face along the vehicle at the end.
+      const p = lc.pose.approach;
+      const from = lc.approachFrom, to = lc.approachTo;
+      const walkHeading = Math.hypot(to.x - from.x, to.z - from.z) > 0.05 ? Math.atan2(to.x - from.x, to.z - from.z) : to.heading;
+      const turn = Math.max(0, (p - 0.6) / 0.4);
+      renderRef.current = { x: lerp(from.x, to.x, p), z: lerp(from.z, to.z, p), heading: lerpAngle(walkHeading, to.heading, turn * turn * (3 - 2 * turn)) };
+      renderYRef.current = groundHeightAt(renderRef.current.x, renderRef.current.z);
+      speedRef.current = LIFECYCLE_TIMING.approachSpeed;
+      setAnim("WALK");
+      snapTo(renderRef.current);
+    } else if (lc.pose.attached) {
+      // Seated: CityVehicles places the group on the vehicle; only the pose changes here.
+      speedRef.current = 0;
+      pendingJumpRef.current = false;
+      setAnim("IDLE");
+    } else if (locomotionState === "NORMAL" && !dialogueActive && !game.paused) {
       if (input.crouchTogglePressed) {
         simRef.current = { ...simRef.current, crouching: !simRef.current.crouching };
         game.setCrouching(simRef.current.crouching);
@@ -178,16 +198,20 @@ export function PlayerCapsule({
     playerRuntime.speed = speedRef.current;
 
     if (groupRef.current) {
-      groupRef.current.position.set(renderRef.current.x, renderYRef.current, renderRef.current.z);
-      groupRef.current.rotation.y = renderRef.current.heading;
-      // First person: the body would fill the near plane; hide it.
-      groupRef.current.visible = !firstPerson;
+      if (!lc.pose.attached) {
+        groupRef.current.position.set(renderRef.current.x, renderYRef.current, renderRef.current.z);
+        // set(), not rotation.y: clears any motorcycle lean left from riding.
+        groupRef.current.rotation.set(0, renderRef.current.heading, 0);
+      }
+      // First person on foot: the body would fill the near plane; hide it.
+      // In a vehicle the vehicle camera is active, so the driver stays visible.
+      groupRef.current.visible = !(firstPerson && (lcPhase === "ON_FOOT" || lcPhase === "APPROACHING"));
     }
     onTransformChange?.(renderRef.current);
   });
 
   return (
-    <group ref={groupRef}>
+    <group ref={groupRef} name="player">
       <PersonAvatar
         variant="nathan"
         debugKey="player"
@@ -197,6 +221,7 @@ export function PlayerCapsule({
         getJumpHeight={() => renderYRef.current}
         getCrouching={() => simRef.current.crouching}
         getAirborne={() => airRef.current.active}
+        getSeatPose={currentSeatPose}
       />
     </group>
   );

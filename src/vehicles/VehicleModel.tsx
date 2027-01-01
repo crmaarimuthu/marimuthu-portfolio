@@ -19,6 +19,10 @@ export interface VehicleRig {
   rearWheels: THREE.Object3D[];
   /** Pitch/roll targets (one per LOD level for realistic models). */
   bodies: THREE.Object3D[];
+  /** Driver's door pivots (one per LOD level that has the door). */
+  doors: THREE.Object3D[];
+  /** Steering wheel pivots (close meshes only). */
+  steering: THREE.Object3D[];
 }
 
 export function VehicleModel({
@@ -61,7 +65,13 @@ function RealisticVehicle({ model, onRig, paint, hero, lowDetail }: { model: Veh
     const bodies = levels.map((l) => l.body).filter((x): x is THREE.Object3D => x !== null);
     return {
       lod: lodObject,
-      rig: { frontWheels: levels.flatMap((l) => l.frontWheels), rearWheels: levels.flatMap((l) => l.rearWheels), bodies } as VehicleRig,
+      rig: {
+        frontWheels: levels.flatMap((l) => l.frontWheels),
+        rearWheels: levels.flatMap((l) => l.rearWheels),
+        bodies,
+        doors: levels.map((l) => l.door).filter((x): x is THREE.Object3D => x !== null),
+        steering: levels.map((l) => l.steering).filter((x): x is THREE.Object3D => x !== null),
+      } as VehicleRig,
       owned: levels.flatMap((l) => l.owned),
     };
   }, [close, far, paint, lowDetail, model]);
