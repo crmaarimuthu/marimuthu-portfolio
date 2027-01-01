@@ -21,7 +21,8 @@ export interface LocomotionState extends PlayerTransform {
 }
 
 /** Real-world-plausible gait speeds (m/s). */
-export const CROUCH_SPEED = 1.35;
+/** Crouch walk: matched to the captured creeping walk (0.56 m/s) played at 2×. */
+export const CROUCH_SPEED = 1.1;
 export const WALK_SPEED = 1.6;
 export const RUN_SPEED = 3.9;
 export const SPRINT_SPEED = 6.4;

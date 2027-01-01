@@ -56,6 +56,8 @@ export function PlayerCapsule({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const simRef = useRef<LocomotionState>(createLocomotionState());
+  /** Latched "in a jump/fall" flag for the avatar: set by a jump or >0.12 s off the ground, cleared on landing (a kerb step-down is not a jump). */
+  const airRef = useRef({ active: false, offGround: 0 });
   const prevRef = useRef<LocomotionState>(createLocomotionState());
   const renderRef = useRef<PlayerTransform>({ x: 0, z: 0, heading: 0 });
   const stepperRef = useRef(new FixedStepper(1 / 120, 10));
@@ -127,6 +129,10 @@ export function PlayerCapsule({
         simRef.current = slideVelocityAlongContact(proposed, proposed, resolved);
         if (result.landedImpact > 3) worldEvents.emit("player-land", { impact: result.landedImpact });
         if (result.jumped) worldEvents.emit("player-jump", {});
+        const air = airRef.current;
+        air.offGround = simRef.current.grounded ? 0 : air.offGround + h;
+        if (result.jumped || air.offGround > 0.12) air.active = true;
+        if (simRef.current.grounded) air.active = false;
       });
       const a = prevRef.current, b = simRef.current;
       renderRef.current = { x: lerp(a.x, b.x, alpha), z: lerp(a.z, b.z, alpha), heading: lerpAngle(a.heading, b.heading, alpha) };
@@ -184,11 +190,13 @@ export function PlayerCapsule({
     <group ref={groupRef}>
       <PersonAvatar
         variant="nathan"
+        debugKey="player"
         getIsMoving={() => isMovingRef.current}
         getIsRunning={() => animStateRef.current === "RUN"}
         getLocomotionSpeed={() => speedRef.current}
         getJumpHeight={() => renderYRef.current}
         getCrouching={() => simRef.current.crouching}
+        getAirborne={() => airRef.current.active}
       />
     </group>
   );

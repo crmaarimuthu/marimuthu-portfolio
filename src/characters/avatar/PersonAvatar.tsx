@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { SkeletonUtils } from "three-stdlib";
 import { AVATAR_DEFINITIONS, type AvatarVariant } from "./avatarConfig";
 import { inPlaceClip, retargetClip, rigPrefix } from "./clipRetarget";
+import { buildMocapClip, loadMocap, type MocapFile } from "./mocapClips";
+import { ballisticAirTime, jumpClipTime, locomotionWeights, strideRate } from "./locomotionBlend";
+import { GRAVITY, JUMP_SPEED } from "@/player/playerMovement";
 
 /**
  * Renders one instance of a real Renderpeople human model (see
@@ -14,13 +17,17 @@ import { inPlaceClip, retargetClip, rigPrefix } from "./clipRetarget";
  * FBX to a meshopt/WebP GLB (`tools/compress-models.mjs`: 34.9 MB → 0.9 MB
  * for both people).
  *
- * Each free model ships one motion-capture clip: Nathan walks, Sophia
- * idles. The rigs are identical apart from a name prefix, so every person
- * gets both clips (`clipRetarget.ts`) and blends idle → walk by speed,
- * with stride-matched playback rate (walk → run is the walk clip played
- * faster plus a forward lean; there is no run capture). Crouch and landing
- * are procedural layers on top. Each instance has its own cloned skeleton
- * (`SkeletonUtils.clone`) and `AnimationMixer`.
+ * Animation is all motion capture:
+ *  - idle and walk: the two Renderpeople clips (Nathan walks, Sophia idles),
+ *    shared between the rigs by `clipRetarget.ts`;
+ *  - run, jump, crouch idle and crouch walk: CMU mocap retargeted offline
+ *    (`mocapClips.ts`, tools/retarget-mocap.mjs).
+ * `locomotionBlend.ts` mixes them by speed and crouch, with stride-matched
+ * playback rates; the jump clip's flight is time-warped onto the game's
+ * ballistic air time. Until the CMU file has loaded (or if it fails), run
+ * is the walk played faster and crouch is a procedural leg bend.
+ * Each instance has its own cloned skeleton (`SkeletonUtils.clone`) and
+ * `AnimationMixer`.
  */
 export function PersonAvatar({
   variant,
@@ -29,8 +36,10 @@ export function PersonAvatar({
   getLocomotionSpeed,
   getJumpHeight,
   getCrouching,
+  getAirborne,
   tintColor = "#ffffff",
   idlePhase = 0,
+  debugKey,
 }: {
   variant: AvatarVariant;
   /**
@@ -44,22 +53,28 @@ export function PersonAvatar({
   getLocomotionSpeed?: () => number;
   /** Player jump height; drives only a subtle airborne visual pose. */
   getJumpHeight?: () => number;
-  /** Crouch toggle: drives a procedural hip/knee/spine pose layered over the clip. */
+  /** Crouch toggle: blends to the crouch clips (procedural bend before they load). */
   getCrouching?: () => boolean;
+  /** Not on the ground (jump or fall). Defaults to getJumpHeight() > 1.5 cm. */
+  getAirborne?: () => boolean;
   tintColor?: string;
   /** 0..1 offset into the idle clip so standing crowds do not move in sync. */
   idlePhase?: number;
+  /** Publish this instance's clip weights to `avatarRuntime[debugKey]` (browser tests). */
+  debugKey?: string;
 }) {
   const nathan = useGLTF(AVATAR_DEFINITIONS.nathan.modelUrl);
   const sophia = useGLTF(AVATAR_DEFINITIONS.sophia.modelUrl);
   const source = variant === "nathan" ? nathan : sophia;
   const definition = AVATAR_DEFINITIONS[variant];
   const cloned = useMemo(() => SkeletonUtils.clone(source.scene) as THREE.Group, [source]);
-  const clips = useMemo(() => locomotionClips(variant, nathan, sophia), [variant, nathan, sophia]);
+  const mocap = useMocapFile();
+  const clips = useMemo(() => locomotionClips(variant, nathan, sophia, mocap), [variant, nathan, sophia, mocap]);
 
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
-  const walkRef = useRef<THREE.AnimationAction | null>(null);
-  const idleRef = useRef<THREE.AnimationAction | null>(null);
+  const actionsRef = useRef<Actions | null>(null);
+  const speedRef = useRef(0);
+  const jumpRef = useRef<{ phase: "air" | "landed" | null; elapsed: number; weight: number }>({ phase: null, elapsed: 0, weight: 0 });
   const visualRoot = useRef<THREE.Group>(null);
   const blendRef = useRef(0);
   const cadenceRef = useRef(1);
@@ -86,15 +101,26 @@ export function PersonAvatar({
     const mixer = new THREE.AnimationMixer(cloned);
     mixerRef.current = mixer;
     if (clips) {
-      const idle = mixer.clipAction(clips.idle, cloned);
-      const walk = mixer.clipAction(clips.walk, cloned);
-      idle.play();
-      walk.play();
-      idle.time = clips.idle.duration * (idlePhase % 1);
-      idle.setEffectiveWeight(1);
-      walk.setEffectiveWeight(0);
-      idleRef.current = idle;
-      walkRef.current = walk;
+      const make = (clip: THREE.AnimationClip | undefined) => {
+        if (!clip) return null;
+        const action = mixer.clipAction(clip, cloned);
+        action.play();
+        action.setEffectiveWeight(0);
+        return action;
+      };
+      const actions: Actions = {
+        idle: make(clips.idle)!,
+        walk: make(clips.walk)!,
+        run: make(clips.run),
+        jump: make(clips.jump),
+        crouchIdle: make(clips.crouchIdle),
+        crouchWalk: make(clips.crouchWalk),
+      };
+      actions.idle.time = clips.idle.duration * (idlePhase % 1);
+      actions.idle.setEffectiveWeight(1);
+      if (actions.crouchIdle && clips.crouchIdle) actions.crouchIdle.time = clips.crouchIdle.duration * (idlePhase % 1);
+      if (actions.jump) actions.jump.setEffectiveTimeScale(0);
+      actionsRef.current = actions;
     }
     blendRef.current = 0;
 
@@ -103,52 +129,89 @@ export function PersonAvatar({
       mixer.uncacheRoot(cloned);
       for (const m of owned) m.dispose();
       mixerRef.current = null;
-      walkRef.current = null;
-      idleRef.current = null;
+      actionsRef.current = null;
     };
   }, [cloned, clips, tintColor, idlePhase]);
 
   useFrame((_, dt) => {
     const h = Math.min(Math.max(dt, 0), 0.05);
     const mixer = mixerRef.current;
-    const walk = walkRef.current;
-    const idle = idleRef.current;
-    if (!mixer || !walk || !idle) return;
+    const actions = actionsRef.current;
+    if (!mixer || !actions || !clips) return;
     const moving = getIsMoving();
     const alpha = 1 - Math.exp(-11 * h);
     blendRef.current += ((moving ? 1 : 0) - blendRef.current) * alpha;
-    const speed = getLocomotionSpeed?.() ?? (getIsRunning?.() ? 3.9 : 1.6);
+    const rawSpeed = moving ? getLocomotionSpeed?.() ?? (getIsRunning?.() ? 3.9 : 1.6) : 0;
+    speedRef.current += (rawSpeed - speedRef.current) * alpha;
+    const speed = speedRef.current;
+    crouchRef.current += ((getCrouching?.() ? 1 : 0) - crouchRef.current) * (1 - Math.exp(-10 * h));
+    const mocapCrouch = Boolean(actions.crouchIdle && actions.crouchWalk);
+
+    // Jump state: rising edge → air (time-warped flight), landing → recovery.
+    const airborne = getAirborne ? getAirborne() : (getJumpHeight?.() ?? 0) > 0.015;
+    const jump = jumpRef.current;
+    if (airborne && jump.phase !== "air") { jump.phase = "air"; jump.elapsed = 0; }
+    else if (!airborne && jump.phase === "air") { jump.phase = "landed"; jump.elapsed = 0; landingRef.current = 0.11; }
+    else jump.elapsed += h;
+    const jc = clips.jumpTiming;
+    if (jump.phase === "landed" && (!jc || jump.elapsed > jc.duration - jc.land)) jump.phase = null;
+    const jumpTarget = actions.jump && jc && jump.phase ? (jump.phase === "air" ? 1 : 1 - Math.min(1, jump.elapsed / Math.min(0.35, jc.duration - jc.land))) : 0;
+    jump.weight += (jumpTarget - jump.weight) * (1 - Math.exp(-(jumpTarget > jump.weight ? 30 : 12) * h));
+    if (actions.jump && jc && jump.phase) actions.jump.time = jumpClipTime(jump.phase, jump.elapsed, jc, AIR_TIME);
+
+    const w = locomotionWeights(speed, mocapCrouch ? crouchRef.current : 0, Boolean(actions.run));
+    const ground = 1 - jump.weight;
+    actions.idle.setEffectiveWeight(w.idle * ground);
+    actions.walk.setEffectiveWeight(w.walk * ground);
     // Stride-matched playback: the captured walk is ~1.45 m/s, so scaling its
     // rate by speed/1.45 keeps the feet planted instead of sliding.
-    const cadence = THREE.MathUtils.clamp(speed / NATIVE_WALK_SPEED, 0.6, 3.2);
+    const cadence = THREE.MathUtils.clamp(speed / NATIVE_WALK_SPEED, 0.6, actions.run ? 2.0 : 3.2);
     cadenceRef.current += (cadence - cadenceRef.current) * alpha;
-    walk.setEffectiveTimeScale(cadenceRef.current);
-    walk.setEffectiveWeight(blendRef.current);
-    idle.setEffectiveWeight(1 - blendRef.current);
+    actions.walk.setEffectiveTimeScale(cadenceRef.current);
+    if (actions.run) {
+      actions.run.setEffectiveWeight(w.run * ground);
+      actions.run.setEffectiveTimeScale(strideRate(speed, clips.runSpeed, 0.75, 2.4));
+    }
+    if (actions.crouchIdle) actions.crouchIdle.setEffectiveWeight(w.crouchIdle * ground);
+    if (actions.crouchWalk) {
+      actions.crouchWalk.setEffectiveWeight(w.crouchWalk * ground);
+      actions.crouchWalk.setEffectiveTimeScale(strideRate(speed, clips.crouchSpeed, 0.6, 2.0));
+    }
+    if (actions.jump) actions.jump.setEffectiveWeight(jump.weight);
+    if (debugKey) {
+      avatarRuntime[debugKey] = {
+        mocap: Boolean(actions.run),
+        speed: +speed.toFixed(2),
+        weights: Object.fromEntries(Object.entries(actions).map(([k, a]) => [k, a ? +a.getEffectiveWeight().toFixed(3) : 0])),
+        jumpPhase: jump.phase,
+      };
+    }
 
-    // Undo last frame's additive crouch first: bones the clip does not key
-    // would otherwise accumulate the offset every frame.
+    // Fallback crouch (no mocap yet): undo last frame's additive bend first,
+    // since bones the clip does not key would accumulate it.
     applyCrouchPose(bonesRef.current, -appliedCrouchRef.current);
     mixer.update(h);
-    crouchRef.current += ((getCrouching?.() ? 1 : 0) - crouchRef.current) * (1 - Math.exp(-10 * h));
-    applyCrouchPose(bonesRef.current, crouchRef.current);
-    appliedCrouchRef.current = crouchRef.current;
+    const procedural = mocapCrouch ? 0 : crouchRef.current;
+    applyCrouchPose(bonesRef.current, procedural);
+    appliedCrouchRef.current = procedural;
 
     const height = Math.max(0, getJumpHeight?.() ?? 0);
-    const airborne = height > 0.015;
-    if (previousAirborneRef.current && !airborne) landingRef.current = 0.11;
+    const wasAirborne = previousAirborneRef.current;
     previousAirborneRef.current = airborne;
+    if (wasAirborne && !airborne && !actions.jump) landingRef.current = 0.11;
     landingRef.current *= Math.exp(-14 * h);
 
     const root = visualRoot.current;
     if (root) {
+      // Lean and squash only where no capture covers it.
       const running = moving && Boolean(getIsRunning?.());
-      const lean = airborne ? -0.08 : running ? 0.075 : moving ? 0.025 : 0;
+      const lean = actions.run ? 0 : airborne && height > 0 ? -0.08 : running ? 0.075 : moving ? 0.025 : 0;
       root.rotation.x += (lean - root.rotation.x) * (1 - Math.exp(-9 * h));
-      root.position.y = -0.28 * crouchRef.current * (bonesRef.current ? 0.35 : 1);
-      root.scale.y = 1 - landingRef.current - (airborne ? 0.018 : 0);
-      root.scale.x = 1 + landingRef.current * 0.3;
-      root.scale.z = 1 + landingRef.current * 0.3;
+      root.position.y = -0.28 * procedural * (bonesRef.current ? 0.35 : 1);
+      const squash = actions.jump ? 0 : landingRef.current;
+      root.scale.y = 1 - squash - (airborne && !actions.jump ? 0.018 : 0);
+      root.scale.x = 1 + squash * 0.3;
+      root.scale.z = 1 + squash * 0.3;
     }
   });
 
@@ -157,7 +220,50 @@ export function PersonAvatar({
 
 type GltfLike = { scene: THREE.Object3D; animations: THREE.AnimationClip[] };
 
-const clipCache = new Map<string, { walk: THREE.AnimationClip; idle: THREE.AnimationClip }>();
+/** Debug view of avatars that set `debugKey` (read by WorldDebugBridge). */
+export const avatarRuntime: Record<string, { mocap: boolean; speed: number; weights: Record<string, number>; jumpPhase: string | null }> = {};
+
+interface Actions {
+  idle: THREE.AnimationAction;
+  walk: THREE.AnimationAction;
+  run: THREE.AnimationAction | null;
+  jump: THREE.AnimationAction | null;
+  crouchIdle: THREE.AnimationAction | null;
+  crouchWalk: THREE.AnimationAction | null;
+}
+
+interface LocomotionClips {
+  idle: THREE.AnimationClip;
+  walk: THREE.AnimationClip;
+  run?: THREE.AnimationClip;
+  jump?: THREE.AnimationClip;
+  crouchIdle?: THREE.AnimationClip;
+  crouchWalk?: THREE.AnimationClip;
+  /** Captured travel speeds (m/s) for stride matching. */
+  runSpeed: number;
+  crouchSpeed: number;
+  jumpTiming?: { takeoff: number; land: number; duration: number };
+}
+
+/** The game's ballistic air time for a standing jump (playerMovement.ts). */
+const AIR_TIME = ballisticAirTime(JUMP_SPEED, GRAVITY);
+
+const clipCache = new Map<string, LocomotionClips>();
+
+/** The shared CMU clip file; null until loaded (or if it is missing). */
+function useMocapFile(): MocapFile | null {
+  const [file, setFile] = useState<MocapFile | null>(null);
+  useEffect(() => {
+    let live = true;
+    void loadMocap().then((f) => {
+      if (live) setFile(f);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return file;
+}
 
 function boneNames(root: THREE.Object3D): string[] {
   const names: string[] = [];
@@ -170,9 +276,13 @@ function hipHeight(root: THREE.Object3D, prefix: string): number {
   return hip ? Math.abs(hip.position.y) || 1 : 1;
 }
 
-/** Walk (Nathan's capture) and idle (Sophia's capture), both expressed on `variant`'s rig. */
-function locomotionClips(variant: AvatarVariant, nathan: GltfLike, sophia: GltfLike) {
-  const hit = clipCache.get(variant);
+/**
+ * Walk (Nathan's capture) and idle (Sophia's capture) on `variant`'s rig,
+ * plus the CMU clips (retargeted onto Nathan; Sophia's hips scaled).
+ */
+function locomotionClips(variant: AvatarVariant, nathan: GltfLike, sophia: GltfLike, mocap: MocapFile | null): LocomotionClips | null {
+  const key = `${variant}:${mocap ? 1 : 0}`;
+  const hit = clipCache.get(key);
   if (hit) return hit;
   const nPrefix = rigPrefix(boneNames(nathan.scene));
   const sPrefix = rigPrefix(boneNames(sophia.scene));
@@ -181,7 +291,7 @@ function locomotionClips(variant: AvatarVariant, nathan: GltfLike, sophia: GltfL
   if (!nPrefix || !sPrefix || !walkSrc || !idleSrc) return null;
   const nHip = hipHeight(nathan.scene, nPrefix);
   const sHip = hipHeight(sophia.scene, sPrefix);
-  const clips = variant === "nathan"
+  const base = variant === "nathan"
     ? {
         walk: inPlaceClip(walkSrc, nPrefix, "walk"),
         idle: retargetClip(idleSrc, { fromPrefix: sPrefix, toPrefix: nPrefix, hipScale: nHip / sHip, name: "idle" }),
@@ -190,7 +300,25 @@ function locomotionClips(variant: AvatarVariant, nathan: GltfLike, sophia: GltfL
         walk: retargetClip(walkSrc, { fromPrefix: nPrefix, toPrefix: sPrefix, hipScale: sHip / nHip, name: "walk" }),
         idle: inPlaceClip(idleSrc, sPrefix, "idle"),
       };
-  clipCache.set(variant, clips);
+  const clips: LocomotionClips = { ...base, runSpeed: 2.7, crouchSpeed: 0.56 };
+  if (mocap) {
+    const prefix = variant === "nathan" ? nPrefix : sPrefix;
+    const scale = variant === "nathan" ? 1 : sHip / nHip;
+    const get = (name: string) => {
+      const data = mocap.clips[name];
+      return data ? buildMocapClip(data, mocap.fps, prefix, scale) : undefined;
+    };
+    clips.run = get("run");
+    clips.jump = get("jump");
+    clips.crouchIdle = get("crouchIdle");
+    clips.crouchWalk = get("crouchWalk");
+    clips.runSpeed = (mocap.clips.run?.speed ?? 2.7) * scale;
+    clips.crouchSpeed = (mocap.clips.crouchWalk?.speed ?? 0.56) * scale;
+    const j = mocap.clips.jump;
+    if (j?.takeoff !== undefined && j.land !== undefined) clips.jumpTiming = { takeoff: j.takeoff, land: j.land, duration: j.duration };
+    else clips.jump = undefined;
+  }
+  clipCache.set(key, clips);
   return clips;
 }
 
