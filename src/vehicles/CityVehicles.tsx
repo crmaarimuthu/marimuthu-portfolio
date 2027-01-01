@@ -13,7 +13,7 @@ import { useOfficeStore } from "@/state/useOfficeStore";
 import { useNpcStore } from "@/state/useNpcStore";
 import { useGameStore } from "@/state/useGameStore";
 import { safeCameraFraction } from "@/player/cameraCollision";
-import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS } from "./vehicleConfig";
+import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS, parkedCollisionHalf } from "./vehicleConfig";
 import {
   applyContactResponse,
   createVehicleState,
@@ -99,7 +99,7 @@ export function CityVehicles({
       const wall = PARKED_VEHICLE_WALLS[i];
       const state = statesRef.current.get(placement.instanceId);
       if (!state) continue;
-      const half = placement.model === "motorcycle" ? 0.65 : 1.45;
+      const half = parkedCollisionHalf(placement.model);
       wall.active = placement.instanceId !== drivingId;
       wall.bounds.minX = state.x - half;
       wall.bounds.maxX = state.x + half;

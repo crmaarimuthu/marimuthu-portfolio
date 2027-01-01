@@ -89,19 +89,71 @@ they are streamed (downloaded and compiled) only when the player is within 45 m.
 The source download (11.7 MB) is not committed. Re-create the files with
 `node tools/prepare-car-model.mjs CarConcept.glb public/models/vehicles`.
 
-## Vehicles and legacy city props (Kenney, CC0 / MIT)
+## Vehicles (vinish.dev, CC BY 4.0)
+
+Every vehicle type except the concept car. Made by vinish.dev ("made in
+code by vinish.dev", original designs "with no makes or logos"), licensed
+**CC BY 4.0**: https://creativecommons.org/licenses/by/4.0/ . Downloaded
+from the public model pages at https://vinish.dev/free-3d-models/ without
+an account. Attribution is given here and in the in-game Credits tab, in
+the form the site asks for: "<Title>" by vinish.dev
+(https://vinish.dev/free-3d-models/), CC BY 4.0.
+
+Checked before use: the licence plates are generic ("WRK 2101" … "WRK
+2116"), the dashboard screens show generic dials, and the liveries carry
+no words or company marks.
+
+Modifications (`tools/prepare-vehicle-models.mjs`, record in
+`public/models/vehicles/vinish-manifest.json`): the source's LOD1 and
+LOD2 meshes are kept (LOD0, the collision hulls, the opening-part
+animations and the exhaust/beam effect meshes are dropped); wheels are
+renamed; untextured materials are merged and their colours baked into
+vertex colour; the far mesh also loses its cabin and engine bay and all
+textures; textures are re-encoded to WebP; meshopt compression.
+
+| Game id | Model (vinish.dev title) | Source file | Close mesh | Far mesh |
+|---|---|---|---|---|
+| `taxi` | [Taxi Saloon](https://vinish.dev/free-3d-models/premium-work-vehicles) | `city-taxi.glb` | 56,771 tris, 32 materials, 1235 KB | 12,731 tris, 11 materials, 333 KB |
+| `police` | [Patrol Saloon](https://vinish.dev/free-3d-models/premium-work-vehicles) | `police-pursuit-saloon.glb` | 51,935 tris, 36 materials, 1421 KB | 12,334 tris, 12 materials, 425 KB |
+| `delivery` | [Box Truck](https://vinish.dev/free-3d-models/premium-work-vehicles) | `box-delivery-truck.glb` | 35,964 tris, 33 materials, 1156 KB | 11,141 tris, 8 materials, 333 KB |
+| `suv` | [Three-row Luxury SUV](https://vinish.dev/free-3d-models/premium-vehicles) | `luxury-suv.glb` | 58,972 tris, 31 materials, 1530 KB | 14,244 tris, 9 materials, 455 KB |
+| `van` | [High-roof Lounge Van](https://vinish.dev/free-3d-models/premium-vehicles) | `vip-luxury-van.glb` | 37,773 tris, 26 materials, 1079 KB | 13,875 tris, 8 materials, 387 KB |
+| `truck` | [Full-size Four-door Pickup](https://vinish.dev/free-3d-models/premium-vehicles) | `luxury-crew-cab-pickup.glb` | 55,141 tris, 29 materials, 1487 KB | 14,909 tris, 8 materials, 449 KB |
+| `sedan` | [Four-door Electric Fastback](https://vinish.dev/free-3d-models/premium-vehicles) | `electric-luxury-fastback.glb` | 44,978 tris, 30 materials, 1292 KB | 12,609 tris, 9 materials, 413 KB |
+| `motorcycle` | [Full-fairing Sport Bike](https://vinish.dev/free-3d-models/premium-motorcycles) | `race-sport-bike.glb` | 34,357 tris, 29 materials, 990 KB | 5,151 tris, 6 materials, 257 KB |
+
+Total 12.9 MB. The source downloads (4–10 MB each) are not
+committed; re-create the files with
+`node tools/prepare-vehicle-models.mjs <download-dir> public/models/vehicles`.
+
+**Before shipping commercially**, re-read the licence on each model page:
+the grant is the site's, and the site states it per category.
+
+## Motion capture (CMU Graphics Lab Motion Capture Database)
+
+`public/models/people/mocap/cmu-locomotion.json`: run (trial 16_35
+"run/jog"), jump (16_01 "jump"), crouch walk (77_29 "creeping walk") and
+crouch idle (77_34 "creep and pause"), retargeted onto the Renderpeople
+rig by `tools/retarget-mocap.mjs` (world-space delta retargeting, loops
+made in place and cross-faded; see docs/architecture/ASSET_PIPELINE.md).
+
+- Source: http://mocap.cs.cmu.edu , BVH conversion by Bruce Hahne
+  (cgspeed.com), taken from the mirror https://github.com/meshula/cmu-mocap .
+- Licence, as stated by CMU and repeated in the conversion's READMEFIRST:
+  "This data is free for use in research and commercial projects
+  worldwide." The conversion adds no restrictions.
+- Acknowledgement requested by CMU: "The data used in this project was
+  obtained from mocap.cs.cmu.edu. The database was created with funding
+  from NSF EIA-0196217." (also in the in-game Credits tab).
+
+## Legacy city props (Kenney City Kit, CC0)
 
 | Pack | Files | Licence |
 |---|---|---|
-| Kenney Car Kit | `public/models/vehicles/*.glb` (except motorcycle) | CC0, see `LICENSE-kenney-car-kit.txt` |
-| Kenney Starter Kit Racing | `public/models/vehicles/motorcycle.glb` | MIT, see `LICENSE-kenney-starter-kit-racing.txt` |
-| Kenney City Kit | `public/models/city/*.glb` | CC0, see `LICENSE-kenney-city-kit.txt`. **No longer rendered** (replaced by procedural buildings and trees); kept so older branches still load. |
+| Kenney City Kit | `public/models/city/*.glb` | CC0, see `LICENSE-kenney-city-kit.txt`. **Not rendered** (replaced by procedural buildings and trees); kept so older branches still load. |
 
-`public/models/vehicles/Textures/colormap.png` is an 8×8 grey placeholder
-created in this repository. `motorcycle.glb` references an external
-texture that the source repository does not ship; the placeholder stops
-the 404 seen in the baseline audit. Its materials are replaced at runtime
-(`VehicleModel.tsx`).
+The Kenney Car Kit and Starter Kit Racing vehicles were removed from
+`public/` in this pass: no vehicle uses them any more.
 
 ## People (Renderpeople, free tier)
 
@@ -135,4 +187,7 @@ extract than the raw FBX that used to be served.
 ## Not used
 
 No Sketchfab, Mixamo, Quaternius or ambientCG assets are shipped. No
+AI-generated models are shipped (mint.gg's generated "CC0" vehicles were
+considered and rejected: single meshes with baked-in wheels, and a police
+car closely resembling a real production model). No
 paid assets were bought.

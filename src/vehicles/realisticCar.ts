@@ -2,17 +2,19 @@ import * as THREE from "three";
 import { mergeByMaterial } from "@/engine/assets/mergeModel";
 
 /**
- * Runtime preparation of the realistic concept-car GLBs
- * (`tools/prepare-car-model.mjs`, CC-BY 4.0, see assets/ASSET_LICENSES.md).
+ * Runtime preparation of the realistic vehicle GLBs: the Khronos concept
+ * car (`tools/prepare-car-model.mjs`) and the vinish.dev models
+ * (`tools/prepare-vehicle-models.mjs`), both CC-BY 4.0, see
+ * assets/ASSET_LICENSES.md.
  *
- * The source has ~100 meshes; drawn as authored it costs ~100 draw calls
- * per car. `buildCarPrototype` bakes it once per GLB into:
- *   container (model space: forward −Z, like the Kenney models)
+ * The sources have ~100–180 meshes; drawn as authored that is one draw
+ * call each. `buildCarPrototype` bakes a GLB once into:
+ *   container (model space: forward −Z)
  *     ├─ body pivot   → one merged mesh per material (pitch/roll target)
  *     └─ 4 wheel pivots at the hubs, world-aligned (rotation.y = steer,
  *        rotation.x = spin), each with one merged mesh per material
  * so a car is ~25–40 draw calls and the drive loop treats it exactly
- * like a Kenney model. Instances clone the prototype (geometry shared)
+ * the same way for every model. Instances clone the prototype (geometry shared)
  * and get their own paint materials.
  */
 export interface CarPrototype {
@@ -20,8 +22,11 @@ export interface CarPrototype {
   length: number;
 }
 
-const WHEEL_RE = /^Wheel(Front|Rear)(L|R)$/;
-const PAINT_RE = /^Paint [12]/;
+/** `C` is a motorcycle's single centred wheel. */
+const WHEEL_RE = /^Wheel(Front|Rear)(L|R|C)$/;
+/** Concept car: "Paint 1/2"; vinish.dev: "Paint_<Colour>". */
+const PAINT_RE = /^Paint[ _]/;
+const GLASS_RE = /^Glass(_Clear)?$/;
 
 /** Shared glass: reflective tint without the extra transmission render pass. */
 let glass: THREE.MeshPhysicalMaterial | null = null;
@@ -42,7 +47,7 @@ function glassMaterial(): THREE.MeshPhysicalMaterial {
 }
 
 function adaptMaterial(mat: THREE.Material): THREE.Material {
-  if (mat.name === "Glass" || ((mat as THREE.MeshPhysicalMaterial).transmission ?? 0) > 0) return glassMaterial();
+  if (GLASS_RE.test(mat.name) || ((mat as THREE.MeshPhysicalMaterial).transmission ?? 0) > 0) return glassMaterial();
   const std = mat as THREE.MeshStandardMaterial;
   if (std.isMeshStandardMaterial) std.envMapIntensity = PAINT_RE.test(mat.name) ? 1.25 : 1;
   return mat;
@@ -64,11 +69,12 @@ export function buildCarPrototype(scene: THREE.Object3D): CarPrototype {
   container.add(bodyPivot);
   container.updateMatrixWorld(true);
 
-  // Face model-space −Z: the headlights mark the front.
+  // Face model-space −Z: the front wheels (or the concept car's
+  // headlights) mark the front.
   const box = new THREE.Box3().setFromObject(source);
   const center = box.getCenter(new THREE.Vector3());
-  const lights = source.getObjectByName("BodyHeadlights");
-  const front = lights ? new THREE.Box3().setFromObject(lights).getCenter(new THREE.Vector3()) : null;
+  const marker = source.getObjectByName("WheelFrontL") ?? source.getObjectByName("WheelFrontC") ?? source.getObjectByName("BodyHeadlights");
+  const front = marker ? new THREE.Box3().setFromObject(marker).getCenter(new THREE.Vector3()) : null;
   if (front && front.z > center.z) inner.rotation.y = Math.PI;
   container.updateMatrixWorld(true);
 
@@ -131,18 +137,18 @@ export interface CarInstance {
   owned: THREE.Material[];
 }
 
-/** Clone a prototype (shared geometry) with its own body paint. */
-export function instantiateCar(proto: CarPrototype, paint: string): CarInstance {
+/** Clone a prototype (shared geometry); `paint` repaints the body, omitted keeps the authored livery. */
+export function instantiateCar(proto: CarPrototype, paint?: string): CarInstance {
   const root = proto.container.clone(true);
   const owned: THREE.Material[] = [];
-  const base = new THREE.Color(paint);
+  const base = new THREE.Color(paint ?? "#ffffff");
   const accent = base.clone().multiplyScalar(0.45);
   const swapped = new Map<THREE.Material, THREE.Material>();
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const mat = mesh.material as THREE.MeshPhysicalMaterial;
-    if (!PAINT_RE.test(mat.name)) return;
+    if (paint === undefined || !PAINT_RE.test(mat.name)) return;
     let next = swapped.get(mat);
     if (!next) {
       const c = mat.clone();

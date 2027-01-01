@@ -14,7 +14,8 @@ export function toFloatAttribute(attr: THREE.BufferAttribute | THREE.Interleaved
   return new THREE.BufferAttribute(out, attr.itemSize);
 }
 
-const KEEP = ["position", "normal", "uv", "uv1", "tangent"] as const;
+/** `color`: vehicle far meshes bake their base colour into vertex colour. */
+const KEEP = ["position", "normal", "uv", "uv1", "tangent", "color"] as const;
 
 function bakedGeometry(mesh: THREE.Mesh, toSpace: THREE.Matrix4, keep: readonly string[]): THREE.BufferGeometry {
   const src = mesh.geometry;

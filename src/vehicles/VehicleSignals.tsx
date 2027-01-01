@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable react-hooks/immutability -- R3F render resources (three.js lights, materials, camera, renderer) are imperative objects owned by this component and mutated in useFrame, outside React rendering; this is the documented react-three-fiber pattern. */
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { VEHICLE_MODELS, type VehicleModelId } from "./vehicleConfig";
@@ -38,8 +38,13 @@ export function VehicleSignals({ instanceId, model, getMotion }: {
   }), []);
   useEffect(() => () => { for (const m of Object.values(mats)) m.dispose(); }, [mats]);
 
+  const groupRef = useRef<THREE.Group>(null);
   useFrame((state) => {
     const active = vehicleRuntime.drivingId === instanceId;
+    // The realistic models carry their own (unlit) lamp lenses; the overlay
+    // is only drawn on the driven vehicle, where the lamps switch.
+    if (groupRef.current) groupRef.current.visible = active;
+    if (!active) return;
     const motion = getMotion();
     const night = environmentRuntime.nightFactor;
     const headOn = active ? vehicleRuntime.headlights : false;
@@ -56,12 +61,13 @@ export function VehicleSignals({ instanceId, model, getMotion }: {
     mats.indicatorR.emissiveIntensity = signalling && steer > 0 ? blink : 0;
   });
 
-  const frontZ = length * 0.47;
-  const backZ = -length * 0.47;
+  // Just proud of the measured bumpers (models are authored at real size).
+  const frontZ = length * 0.5 - 0.06;
+  const backZ = -length * 0.5 + 0.06;
   // Group space: forward +Z, vehicle right is −X.
   const sides = bike ? [0] : [-1, 1];
   return (
-    <group>
+    <group ref={groupRef} visible={false}>
       {sides.map((side) => (
         <group key={side}>
           <mesh position={[side * halfWidth, height, frontZ]} material={mats.head}>

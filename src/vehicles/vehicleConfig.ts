@@ -7,62 +7,65 @@ import {
 } from "./vehiclePhysics";
 
 /**
- * Vehicle model catalogue. All GLBs are free, license-verified assets
+ * Vehicle model catalogue. Every model is realistic and licence-verified
  * (assets/ASSET_LICENSES.md):
- *  - "concept": the Khronos CarConcept sample (CC-BY 4.0), a realistic
- *    PBR car with clearcoat paint, prepared by tools/prepare-car-model.mjs
- *    in three detail levels;
- *  - everything else: Kenney Car Kit (CC0) and Kenney Starter Kit
- *    Racing (MIT), low-poly.
+ *  - "concept": the Khronos CarConcept sample (CC-BY 4.0), prepared by
+ *    tools/prepare-car-model.mjs in three detail levels;
+ *  - every other type: vinish.dev vehicle models (CC BY 4.0), prepared by
+ *    tools/prepare-vehicle-models.mjs from their shipped LOD1 (close) and
+ *    LOD2 (far, cabin and engine bay removed, materials baked to
+ *    vertex colour) meshes.
+ * All models are authored at real-world size, so `length` is the measured
+ * bounding-box length, not a scale target.
  */
 
 export type VehicleModelId =
   | "sedan"
-  | "sedan-sports"
-  | "hatchback-sports"
   | "suv"
   | "taxi"
   | "police"
   | "van"
   | "delivery"
   | "truck"
-  | "race"
   | "motorcycle"
   | "concept";
 
 export interface VehicleModelDefinition {
   id: VehicleModelId;
   label: string;
-  modelUrl: string;
   spec: VehicleSpec;
-  /** Target world length (metres) the GLB is scaled to. */
+  /** Measured model length (metres), used for lamps and collision. */
   length: number;
   /**
-   * Realistic multi-LOD model (buildCarPrototype). `near` is the full
-   * 213k-triangle mesh, `mid` 79k, `far` 28k without the cabin.
+   * Detail levels. `near` is used for the player's car on HIGH/ULTRA,
+   * `mid` up close otherwise, `far` beyond CAR_FAR_LOD_DISTANCE and at
+   * every distance on LOW.
    */
-  lods?: { near: string; mid: string; far: string };
+  lods: { near: string; mid: string; far: string };
+  /** Keep the authored livery (taxi, police): placements may not repaint it. */
+  livery?: boolean;
 }
 
 /** Distance (m) at which a realistic car switches to its far LOD. */
 export const CAR_FAR_LOD_DISTANCE = 28;
 
+function vinish(id: VehicleModelId, label: string, spec: VehicleSpec, length: number, livery = false): VehicleModelDefinition {
+  const mid = `/models/vehicles/${id}.glb`;
+  return { id, label, spec, length, livery, lods: { near: mid, mid, far: `/models/vehicles/${id}-far.glb` } };
+}
+
 export const VEHICLE_MODELS: Record<VehicleModelId, VehicleModelDefinition> = {
-  sedan: { id: "sedan", label: "Sedan", modelUrl: "/models/vehicles/sedan.glb", spec: CAR_SPEC, length: 4.4 },
-  "sedan-sports": { id: "sedan-sports", label: "Sports Sedan", modelUrl: "/models/vehicles/sedan-sports.glb", spec: SPORTS_CAR_SPEC, length: 4.6 },
-  "hatchback-sports": { id: "hatchback-sports", label: "Hot Hatch", modelUrl: "/models/vehicles/hatchback-sports.glb", spec: SPORTS_CAR_SPEC, length: 4.0 },
-  suv: { id: "suv", label: "SUV", modelUrl: "/models/vehicles/suv.glb", spec: CAR_SPEC, length: 4.7 },
-  taxi: { id: "taxi", label: "Taxi", modelUrl: "/models/vehicles/taxi.glb", spec: CAR_SPEC, length: 4.4 },
-  police: { id: "police", label: "Police Car", modelUrl: "/models/vehicles/police.glb", spec: SPORTS_CAR_SPEC, length: 4.6 },
-  van: { id: "van", label: "Van", modelUrl: "/models/vehicles/van.glb", spec: CAR_SPEC, length: 4.8 },
-  delivery: { id: "delivery", label: "Delivery Truck", modelUrl: "/models/vehicles/delivery.glb", spec: TRUCK_SPEC, length: 5.4 },
-  truck: { id: "truck", label: "Truck", modelUrl: "/models/vehicles/truck.glb", spec: TRUCK_SPEC, length: 5.6 },
-  race: { id: "race", label: "Race Car", modelUrl: "/models/vehicles/race.glb", spec: SPORTS_CAR_SPEC, length: 4.4 },
-  motorcycle: { id: "motorcycle", label: "Motorcycle", modelUrl: "/models/vehicles/motorcycle.glb", spec: MOTORCYCLE_SPEC, length: 2.2 },
+  sedan: vinish("sedan", "Electric Fastback", CAR_SPEC, 4.6),
+  suv: vinish("suv", "SUV", CAR_SPEC, 5.17),
+  taxi: vinish("taxi", "Taxi", CAR_SPEC, 4.81, true),
+  police: vinish("police", "Patrol Car", SPORTS_CAR_SPEC, 5.05, true),
+  van: vinish("van", "Van", CAR_SPEC, 5.97),
+  delivery: vinish("delivery", "Box Truck", TRUCK_SPEC, 6.65, true),
+  truck: vinish("truck", "Pickup Truck", TRUCK_SPEC, 5.72),
+  motorcycle: vinish("motorcycle", "Sport Bike", MOTORCYCLE_SPEC, 2.04, true),
   concept: {
     id: "concept",
     label: "Concept GT",
-    modelUrl: "/models/vehicles/concept-car-lod.glb",
     spec: SPORTS_CAR_SPEC,
     length: 4.36,
     lods: {
@@ -72,6 +75,12 @@ export const VEHICLE_MODELS: Record<VehicleModelId, VehicleModelDefinition> = {
     },
   },
 };
+
+/** Half-size (m) of the axis-aligned collision box around a parked vehicle. */
+export function parkedCollisionHalf(model: VehicleModelId): number {
+  if (model === "motorcycle") return 0.65;
+  return Math.min(2.3, Math.max(1.45, VEHICLE_MODELS[model].length * 0.32));
+}
 
 export interface ParkedVehiclePlacement {
   /** Unique instance id (multiple instances may share a model). */

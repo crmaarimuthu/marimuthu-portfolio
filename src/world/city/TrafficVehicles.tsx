@@ -13,24 +13,24 @@ import { cityAgents, playerAgent } from "./cityAgents";
 /**
  * Ambient traffic driven by TrafficSim (trafficAI.ts): lane graph with
  * random routes, IDM car following, signals, intersection reservations,
- * and yielding to pedestrians and the player. Models mix the realistic
- * concept car (far LOD beyond 28 m) with the Kenney kit for variety.
+ * and yielding to pedestrians and the player. Every car is a realistic
+ * licensed model (vehicleConfig.ts), far LOD beyond 28 m.
  */
 interface TrafficSpec { id: string; model: VehicleModelId; paint?: string; halfLength: number }
 
 const TRAFFIC_SPECS: TrafficSpec[] = [
-  { id: "traffic-0", model: "concept", paint: "#1f3a5f", halfLength: 2.3 },
-  { id: "traffic-1", model: "taxi", halfLength: 2.3 },
-  { id: "traffic-2", model: "concept", paint: "#c9c9c4", halfLength: 2.3 },
-  { id: "traffic-3", model: "suv", halfLength: 2.4 },
-  { id: "traffic-4", model: "concept", paint: "#3b3f45", halfLength: 2.3 },
-  { id: "traffic-5", model: "van", halfLength: 2.5 },
-  { id: "traffic-6", model: "sedan", halfLength: 2.3 },
-  { id: "traffic-7", model: "concept", paint: "#6b1d1d", halfLength: 2.3 },
-  { id: "traffic-8", model: "delivery", halfLength: 2.8 },
-  { id: "traffic-9", model: "police", halfLength: 2.3 },
-  { id: "traffic-10", model: "concept", paint: "#e7e3da", halfLength: 2.3 },
-  { id: "traffic-11", model: "truck", halfLength: 2.9 },
+  { id: "traffic-0", model: "sedan", paint: "#1f3a5f", halfLength: 2.3 },
+  { id: "traffic-1", model: "taxi", halfLength: 2.4 },
+  { id: "traffic-2", model: "concept", paint: "#c9c9c4", halfLength: 2.2 },
+  { id: "traffic-3", model: "suv", halfLength: 2.6 },
+  { id: "traffic-4", model: "sedan", paint: "#3b3f45", halfLength: 2.3 },
+  { id: "traffic-5", model: "van", halfLength: 3.0 },
+  { id: "traffic-6", model: "truck", paint: "#7a1a17", halfLength: 2.9 },
+  { id: "traffic-7", model: "concept", paint: "#6b1d1d", halfLength: 2.2 },
+  { id: "traffic-8", model: "delivery", halfLength: 3.3 },
+  { id: "traffic-9", model: "police", halfLength: 2.5 },
+  { id: "traffic-10", model: "sedan", paint: "#e7e3da", halfLength: 2.3 },
+  { id: "traffic-11", model: "suv", paint: "#4a5560", halfLength: 2.6 },
 ];
 
 /** Per-car collision AABBs for the player; inactive for cars not spawned. */
