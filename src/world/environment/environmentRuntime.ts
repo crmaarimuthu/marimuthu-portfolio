@@ -31,4 +31,6 @@ export const environmentRuntime = {
    * WorldEnvironment.
    */
   interiorFill: 0,
+  /** 0..1: how much night-time street light the preset cannot draw as lamp pools (LOW: 1). */
+  streetFill: 0,
 };

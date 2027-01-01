@@ -33,6 +33,9 @@ const SHADOW_DISTANCE = 120;
  * shadow-map texels so edges don't shimmer while walking.
  */
 const INTERIOR_SKY = new THREE.Color("#ffd9a8");
+/** Night sky glow over a lit city and the lamp-lit pavement bounce (sodium/LED mix). */
+const CITY_GLOW_SKY = new THREE.Color("#7a7688");
+const CITY_GLOW_GROUND = new THREE.Color("#5b4a38");
 const INTERIOR_GROUND = new THREE.Color("#7a5b3e");
 
 export function WorldEnvironment({ quality, getFocus }: {
@@ -242,6 +245,15 @@ export function WorldEnvironment({ quality, getFocus }: {
     // night ≈ 0.5 (civil twilight).
     const twilight = 4 * night * (1 - night);
     hemi.intensity = 0.18 + 0.12 * overcast + 0.55 * twilight;
+    // City glow: a lit city is never black at street level. Presets without
+    // enough pooled lamps (LOW has none) get more of it, standing in for the
+    // lamp pools they cannot draw. Uniforms only: no recompiles.
+    const glow = night * (0.22 + 0.42 * rt.streetFill);
+    if (glow > 0.001) {
+      hemi.color.lerp(CITY_GLOW_SKY, Math.min(1, glow * 1.4));
+      hemi.groundColor.lerp(CITY_GLOW_GROUND, Math.min(1, glow * 1.4));
+      hemi.intensity += glow;
+    }
     // LOW-preset interior fallback (no pooled point lights): after dark the
     // ambient term turns into warm 2700 K room light while the player is
     // indoors. Only uniforms change, so no shader recompiles.
