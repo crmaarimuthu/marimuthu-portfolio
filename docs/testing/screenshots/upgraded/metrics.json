@@ -1,11 +1,11 @@
 {
   "label": "upgraded",
-  "url": "http://127.0.0.1:3100/city",
+  "url": "http://127.0.0.1:3000/city",
   "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "useGpu": true,
   "quality": "auto",
-  "loadMs": 3673,
-  "readyMs": 18197,
+  "loadMs": 2448,
+  "readyMs": 6081,
   "scenarios": {
     "KeyD": {
       "before": {
@@ -49,21 +49,33 @@
           "heading": 0,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
         "environment": {
-          "hours": 15.610459999998417,
+          "hours": 15.559048333333395,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.5500994602335483,
-            "y": 0.6937463241356565,
-            "z": -0.4648726939701056
+            "x": 0.5385730074602572,
+            "y": 0.7015297884311195,
+            "z": -0.4666851953715722
           },
           "wetness": 0,
           "rain": 0,
           "fog": 0.05,
           "wind": 0.25,
           "cloudCover": 0.18,
-          "exposure": 0.820056125605251,
-          "time": 6.727599999904633
+          "exposure": 0.8224665905448957,
+          "time": 3.5751000000014916,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -71,34 +83,106 @@
           "waypoint": null
         },
         "performance": {
-          "fps": 35.60778760912638,
-          "frameMs": 28.08374423531152,
+          "fps": 43.26005582914901,
+          "frameMs": 23.116012701171577,
           "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "idle",
+          "master": 0,
+          "engineGain": 0,
+          "steps": 0,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -39.9,
+            "z": 9.15
+          },
+          {
+            "x": 6.16,
+            "z": 57.5
+          },
+          {
+            "x": 46.15,
+            "z": 29.1
+          },
+          {
+            "x": 53.39,
+            "z": 57.15
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 5.49,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 5.52,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 5.09,
+            "waiting": 0
+          }
+        ]
       },
       "after": {
         "player": {
-          "x": -0.7202959810867653,
+          "x": -2.2169075890570142,
           "z": 0,
-          "heading": -1.501202816673889,
-          "vx": -3.5954815025955034,
+          "heading": -1.568659465678427,
+          "vx": -0.19329258407037156,
           "vz": 0,
           "y": 0.12,
           "vy": 0,
           "grounded": true,
           "crouching": false,
-          "speed": 3.5954815025955034
+          "speed": 0.19329258407037156
         },
         "camera": {
           "yaw": 0,
           "pitch": 0.2792526803190927,
           "mode": "third",
           "position": {
-            "x": -0.876527033851696,
+            "x": -2.5163165351228454,
             "y": 2.7276768944313963,
             "z": -4.037299122940939
           }
@@ -121,21 +205,33 @@
           "heading": 0,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
         "environment": {
-          "hours": 15.616900000000006,
+          "hours": 15.575185000000111,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.551546609525653,
-            "y": 0.6927584627017236,
-            "z": -0.4646310900875031
+            "x": 0.5421855655915556,
+            "y": 0.6991064308859576,
+            "z": -0.466138403007157
           },
           "wetness": 0,
           "rain": 0,
           "fog": 0.05,
           "wind": 0.25,
           "cloudCover": 0.18,
-          "exposure": 0.8200353010295726,
-          "time": 7.113999999999999
+          "exposure": 0.8207718205924879,
+          "time": 4.543300000004473,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -143,168 +239,94 @@
           "waypoint": null
         },
         "performance": {
-          "fps": 36.41554050403364,
-          "frameMs": 27.460803441575525,
+          "fps": 50.12659331542381,
+          "frameMs": 19.9494905569875,
           "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0,
+          "steps": 3,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -38.83,
+            "z": 9.15
+          },
+          {
+            "x": 4.78,
+            "z": 57.5
+          },
+          {
+            "x": 46.94,
+            "z": 30.35
+          },
+          {
+            "x": 54.67,
+            "z": 57.15
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 6.65,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 6.74,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 5.7,
+            "waiting": 0
+          }
+        ]
       }
     },
     "KeyA": {
       "before": {
         "player": {
-          "x": -0.9935750883479495,
+          "x": -2.230526305968196,
           "z": 0,
-          "heading": -1.501202816673889,
-          "vx": -0.14655975040924024,
-          "vz": 0,
-          "y": 0.12,
-          "vy": 0,
-          "grounded": true,
-          "crouching": false,
-          "speed": 0.14655975040924024
-        },
-        "camera": {
-          "yaw": 0,
-          "pitch": 0.2792526803190927,
-          "mode": "third",
-          "position": {
-            "x": -1.300552953620317,
-            "y": 2.7276768944313963,
-            "z": -4.037299122940939
-          }
-        },
-        "vehicle": {
-          "drivingId": null,
-          "model": null,
-          "speed": 0,
-          "rpm": 0,
-          "gear": 1,
-          "redlineRpm": 7000,
-          "idleRpm": 900,
-          "tireSlip": 0,
-          "throttle": 0,
-          "braking": false,
-          "handbrake": false,
-          "steerAngle": 0,
-          "x": 0,
-          "z": 0,
-          "heading": 0,
-          "headlights": false
-        },
-        "environment": {
-          "hours": 15.621648333332942,
-          "nightFactor": 0,
-          "sunDirection": {
-            "x": 0.5526140608509109,
-            "y": 0.692028254164949,
-            "z": -0.4644508533604804
-          },
-          "wetness": 0,
-          "rain": 0,
-          "fog": 0.05,
-          "wind": 0.25,
-          "cloudCover": 0.18,
-          "exposure": 0.8200250790322852,
-          "time": 7.398899999976155
-        },
-        "game": {
-          "paused": false,
-          "mapOpen": false,
-          "waypoint": null
-        },
-        "performance": {
-          "fps": 25.817290585204894,
-          "frameMs": 38.73373143861462,
-          "renderScale": 0.92,
-          "autoDowngrades": 0,
-          "shadersReady": true,
-          "shaderWarmupMs": 6074,
-          "quality": "LOW"
-        }
-      },
-      "after": {
-        "player": {
-          "x": 0.400856546821782,
-          "z": 0,
-          "heading": 1.529459636844566,
-          "vx": 0.18837186343019846,
-          "vz": 0,
-          "y": 0.12,
-          "vy": 0,
-          "grounded": true,
-          "crouching": false,
-          "speed": 0.18837186343019846
-        },
-        "camera": {
-          "yaw": 0,
-          "pitch": 0.2792526803190927,
-          "mode": "third",
-          "position": {
-            "x": 0.0634752678586662,
-            "y": 2.7276768944313963,
-            "z": -4.037299122940939
-          }
-        },
-        "vehicle": {
-          "drivingId": null,
-          "model": null,
-          "speed": 0,
-          "rpm": 0,
-          "gear": 1,
-          "redlineRpm": 7000,
-          "idleRpm": 900,
-          "tireSlip": 0,
-          "throttle": 0,
-          "braking": false,
-          "handbrake": false,
-          "steerAngle": 0,
-          "x": 0,
-          "z": 0,
-          "heading": 0,
-          "headlights": false
-        },
-        "environment": {
-          "hours": 15.633978333334143,
-          "nightFactor": 0,
-          "sunDirection": {
-            "x": 0.555387613729277,
-            "y": 0.6901248245545915,
-            "z": -0.4639744874986056
-          },
-          "wetness": 0,
-          "rain": 0,
-          "fog": 0.05,
-          "wind": 0.25,
-          "cloudCover": 0.18,
-          "exposure": 0.8200103219441589,
-          "time": 8.13870000004768
-        },
-        "game": {
-          "paused": false,
-          "mapOpen": false,
-          "waypoint": null
-        },
-        "performance": {
-          "fps": 36.03588634994929,
-          "frameMs": 27.75011526812098,
-          "renderScale": 0.92,
-          "autoDowngrades": 0,
-          "shadersReady": true,
-          "shaderWarmupMs": 6074,
-          "quality": "LOW"
-        }
-      }
-    },
-    "KeyW": {
-      "before": {
-        "player": {
-          "x": 0.4141285670310707,
-          "z": 0,
-          "heading": 1.529459636844566,
+          "heading": -1.568659465678427,
           "vx": 0,
           "vz": 0,
           "y": 0.12,
@@ -318,7 +340,7 @@
           "pitch": 0.2792526803190927,
           "mode": "third",
           "position": {
-            "x": 0.09403826321808212,
+            "x": -2.5504603946132334,
             "y": 2.7276768944313963,
             "z": -4.037299122940939
           }
@@ -341,21 +363,33 @@
           "heading": 0,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
         "environment": {
-          "hours": 15.639018333333745,
+          "hours": 15.580475000000087,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.5565220179752011,
-            "y": 0.6893437450330046,
-            "z": -0.4637762873333241
+            "x": 0.5433709319302611,
+            "y": 0.6983080845494258,
+            "z": -0.4659547718246391
           },
           "wetness": 0,
           "rain": 0,
           "fog": 0.05,
           "wind": 0.25,
           "cloudCover": 0.18,
-          "exposure": 0.8200071806659526,
-          "time": 8.441100000023837
+          "exposure": 0.82052735404223,
+          "time": 4.860700000002984,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -363,36 +397,108 @@
           "waypoint": null
         },
         "performance": {
-          "fps": 37.16226107097715,
-          "frameMs": 26.909019289490338,
-          "renderScale": 0.92,
+          "fps": 43.523116017053496,
+          "frameMs": 22.976296081562126,
+          "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0,
+          "steps": 3,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -38.43,
+            "z": 9.15
+          },
+          {
+            "x": 4.27,
+            "z": 57.5
+          },
+          {
+            "x": 47.49,
+            "z": 30.35
+          },
+          {
+            "x": 55.14,
+            "z": 57.15
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 6.96,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 7.08,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 5.74,
+            "waiting": 0
+          }
+        ]
       },
       "after": {
         "player": {
-          "x": 0.4141285670310707,
-          "z": 0.965595172143561,
-          "heading": 0.03254649796518843,
-          "vx": 0,
-          "vz": 3.732876705218544,
-          "y": 0,
+          "x": 0.4099950627485436,
+          "z": 0,
+          "heading": 1.569499217612237,
+          "vx": 0.17539257715424225,
+          "vz": 0,
+          "y": 0.12,
           "vy": 0,
           "grounded": true,
           "crouching": false,
-          "speed": 3.732876705218544
+          "speed": 0.17539257715424225
         },
         "camera": {
           "yaw": 0,
           "pitch": 0.2792526803190927,
           "mode": "third",
           "position": {
-            "x": 0.09412856641434592,
-            "y": 2.60824737949639,
-            "z": -3.2632702569464493
+            "x": 0.07308562028632792,
+            "y": 2.7276768944313963,
+            "z": -4.037299122940939
           }
         },
         "vehicle": {
@@ -413,21 +519,33 @@
           "heading": 0,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
         "environment": {
-          "hours": 15.64577666666509,
+          "hours": 15.59732833333341,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.5580437946796316,
-            "y": 0.6882935985907831,
-            "z": -0.4635073304258596
+            "x": 0.5471507997883679,
+            "y": 0.6957517574629513,
+            "z": -0.4653552345017343
           },
           "wetness": 0,
           "rain": 0,
           "fog": 0.05,
           "wind": 0.25,
           "cloudCover": 0.18,
-          "exposure": 0.8200044140477692,
-          "time": 8.846599999904628
+          "exposure": 0.8201567155110129,
+          "time": 5.871900000002236,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -435,38 +553,424 @@
           "waypoint": null
         },
         "performance": {
-          "fps": 24.035312650916214,
-          "frameMs": 41.60545005275313,
-          "renderScale": 0.96,
+          "fps": 44.958021269655326,
+          "frameMs": 22.242971815909428,
+          "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0,
+          "steps": 6,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -37.18,
+            "z": 9.15
+          },
+          {
+            "x": 2.65,
+            "z": 57.5
+          },
+          {
+            "x": 49.28,
+            "z": 30.35
+          },
+          {
+            "x": 56.64,
+            "z": 57.15
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 7.72,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 7.93,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 5.24,
+            "waiting": 0
+          }
+        ]
+      }
+    },
+    "KeyW": {
+      "before": {
+        "player": {
+          "x": 0.42219065758202057,
+          "z": 0,
+          "heading": 1.569499217612237,
+          "vx": 0,
+          "vz": 0,
+          "y": 0.12,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": 0.10171762911146215,
+            "y": 2.7276768944313963,
+            "z": -4.037299122940939
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
+        "environment": {
+          "hours": 15.601291666666754,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.5480404346097442,
+            "y": 0.6951477446012295,
+            "z": -0.46521102223462685
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8201178098789632,
+          "time": 6.109700000002981,
+          "interiorFill": 0,
+          "streetFill": 1
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false,
+          "waypoint": null
+        },
+        "performance": {
+          "fps": 51.36486113358753,
+          "frameMs": 19.468562319271978,
+          "renderScale": 1,
+          "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
+          "shadersReady": true,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
+          "quality": "LOW"
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0,
+          "steps": 6,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -36.88,
+            "z": 9.15
+          },
+          {
+            "x": 2.27,
+            "z": 57.5
+          },
+          {
+            "x": 49.71,
+            "z": 30.35
+          },
+          {
+            "x": 57,
+            "z": 57.15
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 7.85,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 8.07,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 5,
+            "waiting": 0
+          }
+        ]
+      },
+      "after": {
+        "player": {
+          "x": 0.42219065758202057,
+          "z": 2.6699290204648687,
+          "heading": 0.0005916609927255417,
+          "vx": 0,
+          "vz": 0.2142513930855197,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0.2142513930855197
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": 0.1021906575820205,
+            "y": 2.6076769001121667,
+            "z": -1.3898292561501924
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
+        "environment": {
+          "hours": 15.617855000000102,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.5517612689384429,
+            "y": 0.6926117262964689,
+            "z": -0.4645949835029048
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200357486365467,
+          "time": 7.103500000003727,
+          "interiorFill": 0,
+          "streetFill": 1
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false,
+          "waypoint": null
+        },
+        "performance": {
+          "fps": 58.78247643972352,
+          "frameMs": 17.01187259481005,
+          "renderScale": 1,
+          "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
+          "shadersReady": true,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
+          "quality": "LOW"
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0,
+          "steps": 9,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -35.64,
+            "z": 9.15
+          },
+          {
+            "x": 0.67,
+            "z": 57.5
+          },
+          {
+            "x": 51.48,
+            "z": 30.35
+          },
+          {
+            "x": 57.15,
+            "z": 56.52
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 8.17,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 8.44,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 3.64,
+            "waiting": 0
+          }
+        ]
       }
     },
     "KeyS": {
       "before": {
         "player": {
-          "x": 0.4141285670310707,
-          "z": 1.2414958105172411,
-          "heading": 0.03254649796518843,
+          "x": 0.42219065758202057,
+          "z": 2.6852034264568774,
+          "heading": 0.0005916609927255417,
           "vx": 0,
-          "vz": 0.25086989296847956,
+          "vz": 0,
           "y": 0,
           "vy": 0,
           "grounded": true,
           "crouching": false,
-          "speed": 0.25086989296847956
+          "speed": 0
         },
         "camera": {
           "yaw": 0,
           "pitch": 0.2792526803190927,
           "mode": "third",
           "position": {
-            "x": 0.09412856703064038,
-            "y": 2.607683521040064,
-            "z": -2.8198674223899918
+            "x": 0.1021906575820205,
+            "y": 2.607676894511391,
+            "z": -1.3534091592579247
           }
         },
         "vehicle": {
@@ -487,21 +991,33 @@
           "heading": 0,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
         "environment": {
-          "hours": 15.649784999998424,
+          "hours": 15.62142000000008,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.5589466762598126,
-            "y": 0.6876692642130072,
-            "z": -0.4633460868021327
+            "x": 0.5525627218080073,
+            "y": 0.6920634034879433,
+            "z": -0.4644595612330648
           },
           "wetness": 0,
           "rain": 0,
           "fog": 0.05,
           "wind": 0.25,
           "cloudCover": 0.18,
-          "exposure": 0.8200033074983892,
-          "time": 9.087099999904625
+          "exposure": 0.8200276557076013,
+          "time": 7.3174000000022374,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -509,36 +1025,108 @@
           "waypoint": null
         },
         "performance": {
-          "fps": 22.307791296915177,
-          "frameMs": 44.8273872877,
-          "renderScale": 0.88,
+          "fps": 56.60318776178902,
+          "frameMs": 17.666849510462864,
+          "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0,
+          "steps": 9,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -35.37,
+            "z": 9.15
+          },
+          {
+            "x": 0.32,
+            "z": 57.5
+          },
+          {
+            "x": 51.86,
+            "z": 30.35
+          },
+          {
+            "x": 57.15,
+            "z": 56.2
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 8.2,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 8.48,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 3.3,
+            "waiting": 0
+          }
+        ]
       },
       "after": {
         "player": {
-          "x": 0.4141285670310707,
-          "z": -0.016350023234479948,
-          "heading": 3.081227948030955,
+          "x": 0.42219065758202057,
+          "z": 0.08202733523941826,
+          "heading": 3.140170322958871,
           "vx": 0,
-          "vz": -0.16854183290452424,
-          "y": 0.12,
+          "vz": -0.2367237475852382,
+          "y": 0,
           "vy": 0,
           "grounded": true,
           "crouching": false,
-          "speed": 0.16854183290452424
+          "speed": 0.2367237475852382
         },
         "camera": {
           "yaw": 0,
           "pitch": 0.2792526803190927,
           "mode": "third",
           "position": {
-            "x": 0.0941285670310707,
-            "y": 2.6669519215754605,
-            "z": -4.037890372695549
+            "x": 0.1021906575820205,
+            "y": 2.6076768944313966,
+            "z": -3.9312580014775946
           }
         },
         "vehicle": {
@@ -559,21 +1147,33 @@
           "heading": 0,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "ON_FOOT",
+          "vehicleId": null,
+          "seat": 0,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 0,
+          "exits": 0
+        },
         "environment": {
-          "hours": 15.661724999998027,
+          "hours": 15.637586666666746,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.5616375610778602,
-            "y": 0.6858028878557564,
-            "z": -0.46285813052728975
+            "x": 0.5561997382491602,
+            "y": 0.6895657983279706,
+            "z": -0.46383279417035006
           },
           "wetness": 0,
           "rain": 0,
           "fog": 0.05,
           "wind": 0.25,
           "cloudCover": 0.18,
-          "exposure": 0.8200014000558521,
-          "time": 9.803499999880787
+          "exposure": 0.8200086350726918,
+          "time": 8.28740000000224,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -581,14 +1181,86 @@
           "waypoint": null
         },
         "performance": {
-          "fps": 27.777949439746802,
-          "frameMs": 35.99977752746299,
-          "renderScale": 0.8,
+          "fps": 52.73777313207667,
+          "frameMs": 18.961741093913776,
+          "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0,
+          "steps": 12,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -34.16,
+            "z": 9.15
+          },
+          {
+            "x": -1.24,
+            "z": 57.5
+          },
+          {
+            "x": 53.59,
+            "z": 30.35
+          },
+          {
+            "x": 57.15,
+            "z": 54.76
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "sw>se",
+            "v": 8.21,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-1",
+            "seg": "ne>nw",
+            "v": 8.47,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "se>e",
+            "v": 2.89,
+            "waiting": 0
+          }
+        ]
       }
     },
     "hud": {
@@ -605,35 +1277,36 @@
       "mapClosed": true
     },
     "vehicleEntered": true,
+    "enterMs": 3375,
     "vehicle": {
       "vBefore": {
         "player": {
-          "x": 0.4141285670310707,
-          "z": -0.028069264378804765,
-          "heading": 3.081227948030955,
+          "x": 8.356570965470054,
+          "z": -9.788507662327397,
+          "heading": 1.5749311616218196,
           "vx": 0,
           "vz": 0,
-          "y": 0.12,
+          "y": 0,
           "vy": 0,
           "grounded": true,
           "crouching": false,
           "speed": 0
         },
         "camera": {
-          "yaw": 1.5786418633567096,
+          "yaw": 1.570796380383457,
           "pitch": 0.19198621771937624,
           "mode": "chase",
           "position": {
-            "x": 7.762701135974536,
-            "y": 2.859339330505059,
-            "z": -8.949171336093599
+            "x": -20.237604843114866,
+            "y": 2.859339369485195,
+            "z": -79.99999965281368
           }
         },
         "vehicle": {
           "drivingId": "my-car",
-          "model": "sedan-sports",
-          "speed": 9.292047909840804,
-          "rpm": 3080.1952195450654,
+          "model": "concept",
+          "speed": 9.344170860022937,
+          "rpm": 3097.5716553730103,
           "gear": 1,
           "redlineRpm": 7600,
           "idleRpm": 900,
@@ -642,26 +1315,38 @@
           "braking": false,
           "handbrake": false,
           "steerAngle": 0,
-          "x": 14.939023376437202,
-          "z": -9,
+          "x": -12.983108533062632,
+          "z": -80,
           "heading": 1.5707963267948966,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "DRIVING",
+          "vehicleId": "my-car",
+          "seat": 1,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 1,
+          "exits": 0
+        },
         "environment": {
-          "hours": 13.201048333332931,
+          "hours": 13.223678333333158,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.12965141402178978,
-            "y": 0.8904123686061431,
-            "z": -0.4362984353345176
+            "x": 0.1323443719251822,
+            "y": 0.8898532042278781,
+            "z": -0.4366305556704745
           },
-          "wetness": 0.49567310454986746,
-          "rain": 0.06347400312673926,
-          "fog": 0.0855994492420826,
-          "wind": 0.3008563560601179,
-          "cloudCover": 0.25831878833258226,
-          "exposure": 0.8200017907680585,
-          "time": 27.89639999973774
+          "wetness": 0.32362891042124464,
+          "rain": 0.03072603270955851,
+          "fog": 0.06939194087743927,
+          "wind": 0.2777027726820561,
+          "cloudCover": 0.22266226993036647,
+          "exposure": 0.8200000311333426,
+          "time": 26.802199999991778,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -673,71 +1358,155 @@
           }
         },
         "performance": {
-          "fps": 35.33558839118107,
-          "frameMs": 28.300080613616625,
-          "renderScale": 0.68,
+          "fps": 59.82546642265499,
+          "frameMs": 16.715289654997413,
+          "renderScale": 0.92,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0.41101790174402847,
+          "steps": 16,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -11.84,
+            "z": 9.15
+          },
+          {
+            "x": -29.99,
+            "z": 57.5
+          },
+          {
+            "x": 57.16,
+            "z": 54.13
+          },
+          {
+            "x": 55.66,
+            "z": 30.36
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "se>e",
+            "v": 0.02,
+            "waiting": 1.1
+          },
+          {
+            "id": "traffic-1",
+            "seg": "nw>w",
+            "v": 4.84,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "w>nw",
+            "v": 7.1,
+            "waiting": 0
+          }
+        ]
       },
       "vAfterRight": {
         "player": {
-          "x": 0.4141285670310707,
-          "z": -0.028069264378804765,
-          "heading": 3.081227948030955,
+          "x": 8.356570965470054,
+          "z": -9.788507662327397,
+          "heading": 1.5749311616218196,
           "vx": 0,
           "vz": 0,
-          "y": 0.12,
+          "y": 0,
           "vy": 0,
           "grounded": true,
           "crouching": false,
           "speed": 0
         },
         "camera": {
-          "yaw": 0.8551141903451925,
+          "yaw": 1.3488631424571937,
           "pitch": 0.19198621771937624,
           "mode": "chase",
           "position": {
-            "x": 19.978140745780166,
-            "y": 2.859339369466528,
-            "z": -11.635908627999251
+            "x": -12.372530028502219,
+            "y": 2.8593393694851956,
+            "z": -80.38481283157775
           }
         },
         "vehicle": {
           "drivingId": "my-car",
-          "model": "sedan-sports",
-          "speed": 8.359122054260952,
-          "rpm": 2855.9987837560325,
+          "model": "concept",
+          "speed": 12.591492454735645,
+          "rpm": 4189.07510847512,
           "gear": 1,
           "redlineRpm": 7600,
           "idleRpm": 900,
-          "tireSlip": 0.9999999993907894,
+          "tireSlip": 0.8885428328059234,
           "throttle": 0.7071067811865475,
           "braking": false,
           "handbrake": false,
-          "steerAngle": 0.28114611366875975,
-          "x": 25.851262157086616,
-          "z": -7.018434917622187,
-          "heading": 0.27916278986391607,
+          "steerAngle": 0.20640746618718483,
+          "x": -5.063626781699597,
+          "z": -78.60352678434322,
+          "heading": 1.1759901348612425,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "DRIVING",
+          "vehicleId": "my-car",
+          "seat": 1,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 1,
+          "exits": 0
+        },
         "environment": {
-          "hours": 13.216973333332929,
+          "hours": 13.235763333333189,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.1315446873635117,
-            "y": 0.8900208487601569,
-            "z": -0.43653050752345585
+            "x": 0.1337895706775966,
+            "y": 0.8895468407889476,
+            "z": -0.43681434136290326
           },
-          "wetness": 0.5015317425154273,
-          "rain": 0.049877622810634605,
-          "fog": 0.07997429457954973,
-          "wind": 0.29282042082792825,
-          "cloudCover": 0.24594344807500998,
-          "exposure": 0.8200005689541718,
-          "time": 28.851899999737732
+          "wetness": 0.3120273104212207,
+          "rain": 0.025591659383290537,
+          "fog": 0.06701915647438439,
+          "wind": 0.274313080677692,
+          "cloudCover": 0.2174421442436457,
+          "exposure": 0.8200000130417969,
+          "time": 27.52729999999326,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -749,71 +1518,155 @@
           }
         },
         "performance": {
-          "fps": 37.04820033587157,
-          "frameMs": 26.991864407291043,
-          "renderScale": 0.68,
+          "fps": 53.1762680656919,
+          "frameMs": 18.805381354792306,
+          "renderScale": 0.96,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0.3947194844741726,
+          "steps": 16,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -10.93,
+            "z": 9.15
+          },
+          {
+            "x": -31.16,
+            "z": 57.5
+          },
+          {
+            "x": 57.16,
+            "z": 55.25
+          },
+          {
+            "x": 54.42,
+            "z": 30.36
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "se>e",
+            "v": 0,
+            "waiting": 1.8
+          },
+          {
+            "id": "traffic-1",
+            "seg": "nw>w",
+            "v": 3.75,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "w>nw",
+            "v": 6.57,
+            "waiting": 0
+          }
+        ]
       },
       "vAfterLeft": {
         "player": {
-          "x": 0.4141285670310707,
-          "z": -0.028069264378804765,
-          "heading": 3.081227948030955,
+          "x": 8.356570965470054,
+          "z": -9.788507662327397,
+          "heading": 1.5749311616218196,
           "vx": 0,
           "vz": 0,
-          "y": 0.12,
+          "y": 0,
           "vy": 0,
           "grounded": true,
           "crouching": false,
           "speed": 0
         },
         "camera": {
-          "yaw": 0.3272228118080483,
+          "yaw": 1.3501268249452487,
           "pitch": 0.19198621771937624,
           "mode": "chase",
           "position": {
-            "x": 25.146529915540132,
+            "x": -1.8183211863834776,
             "y": 2.8593393694851956,
-            "z": -4.8062694694994255
+            "z": -76.6742990020043
           }
         },
         "vehicle": {
           "drivingId": "my-car",
-          "model": "sedan-sports",
-          "speed": 7.67244195104277,
-          "rpm": 2584.033223911927,
+          "model": "concept",
+          "speed": 15.669438692053902,
+          "rpm": 5217.73310428415,
           "gear": 1,
           "redlineRpm": 7600,
           "idleRpm": 900,
-          "tireSlip": 0.9999999767747949,
+          "tireSlip": 0.9265583571307023,
           "throttle": 0.7071067811865475,
           "braking": false,
           "handbrake": false,
-          "steerAngle": -0.29815337393472596,
-          "x": 27.370545527036573,
-          "z": 2.0711731224576835,
-          "heading": 0.8511699962477084,
+          "steerAngle": -0.16202849133572308,
+          "x": 5.748158447346953,
+          "z": -75.04359716017424,
+          "heading": 1.4900295747141374,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "DRIVING",
+          "vehicleId": "my-car",
+          "seat": 1,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 1,
+          "exits": 0
+        },
         "environment": {
-          "hours": 13.239751666667063,
+          "hours": 13.249148333333213,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.13426761763618872,
-            "y": 0.8894445447951779,
-            "z": -0.4368759647639145
+            "x": 0.13539608593876995,
+            "y": 0.8892011939256382,
+            "z": -0.43702303901931855
           },
-          "wetness": 0.4796645425146644,
-          "rain": 0.03533138974038159,
-          "fog": 0.07343742648303123,
-          "wind": 0.2834820378329017,
-          "cloudCover": 0.2315623382626692,
-          "exposure": 0.8200001103613396,
-          "time": 30.21859999978542
+          "wetness": 0.2991777104211967,
+          "rain": 0.020899384429421464,
+          "fog": 0.064728458300354,
+          "wind": 0.2710406547147911,
+          "cloudCover": 0.21240260826077884,
+          "exposure": 0.8200000049750696,
+          "time": 28.33039999999475,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -825,42 +1678,114 @@
           }
         },
         "performance": {
-          "fps": 36.25949873784551,
-          "frameMs": 27.578980261970898,
-          "renderScale": 0.68,
+          "fps": 47.77031299886783,
+          "frameMs": 20.933503199438956,
+          "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
-        }
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0.4290555315005208,
+          "steps": 16,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -9.93,
+            "z": 9.15
+          },
+          {
+            "x": -32.44,
+            "z": 57.5
+          },
+          {
+            "x": 57.16,
+            "z": 56.49
+          },
+          {
+            "x": 53.05,
+            "z": 30.35
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "se>e",
+            "v": 0,
+            "waiting": 2.6
+          },
+          {
+            "id": "traffic-1",
+            "seg": "nw>w",
+            "v": 2.51,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "w>nw",
+            "v": 5.62,
+            "waiting": 0
+          }
+        ]
       },
       "afterHandbrake": {
         "player": {
-          "x": 0.4141285670310707,
-          "z": -0.028069264378804765,
-          "heading": 3.081227948030955,
+          "x": 8.356570965470054,
+          "z": -9.788507662327397,
+          "heading": 1.5749311616218196,
           "vx": 0,
           "vz": 0,
-          "y": 0.12,
+          "y": 0,
           "vy": 0,
           "grounded": true,
           "crouching": false,
           "speed": 0
         },
         "camera": {
-          "yaw": 1.5569606238148985,
+          "yaw": 2.9532100738241103,
           "pitch": 0.19198621771937624,
           "mode": "chase",
           "position": {
-            "x": 23.636556287756555,
+            "x": 20.960602728585876,
             "y": 2.8593393694851956,
-            "z": 3.999876882433914
+            "z": -70.97451116264773
           }
         },
         "vehicle": {
           "drivingId": "my-car",
-          "model": "sedan-sports",
-          "speed": 0,
+          "model": "concept",
+          "speed": 0.08673501783677921,
           "rpm": 900,
           "gear": 1,
           "redlineRpm": 7600,
@@ -870,26 +1795,38 @@
           "braking": true,
           "handbrake": true,
           "steerAngle": 0,
-          "x": 30.114675918532104,
-          "z": 4.089511936523969,
-          "heading": 1.5716341479720177,
+          "x": 22.175655486271438,
+          "z": -77.35323854040011,
+          "heading": 3.0205310601330786,
           "headlights": false
         },
+        "lifecycle": {
+          "phase": "DRIVING",
+          "vehicleId": "my-car",
+          "seat": 1,
+          "door": 0,
+          "exitPending": false,
+          "exitBlocked": false,
+          "entries": 1,
+          "exits": 0
+        },
         "environment": {
-          "hours": 13.271910000000403,
+          "hours": 13.285056666666542,
           "nightFactor": 0,
           "sunDirection": {
-            "x": 0.13814237348734795,
-            "y": 0.8885980757586087,
-            "z": -0.43739015124414954
+            "x": 0.1397369357436181,
+            "y": 0.8882408918304726,
+            "z": -0.4376090799665732
           },
-          "wetness": 0.4487925425146646,
-          "rain": 0.021716152124043684,
-          "fog": 0.0665605633484004,
-          "wind": 0.273657947640572,
-          "cloudCover": 0.2164332393664814,
-          "exposure": 0.820000010895609,
-          "time": 32.148099999785416
+          "wetness": 0.26470571042119667,
+          "rain": 0,
+          "fog": 0.0599938665624798,
+          "wind": 0.2642769522321138,
+          "cloudCover": 0.20198650643745558,
+          "exposure": 0.8200000003749505,
+          "time": 30.484899999994756,
+          "interiorFill": 0,
+          "streetFill": 1
         },
         "game": {
           "paused": false,
@@ -901,48 +1838,582 @@
           }
         },
         "performance": {
-          "fps": 53.51880020578036,
-          "frameMs": 18.68502276125379,
-          "renderScale": 0.76,
+          "fps": 34.17111875560505,
+          "frameMs": 29.26447937371003,
+          "renderScale": 1,
           "autoDowngrades": 0,
+          "autoUpgrades": 0,
+          "qualityCeiling": "MEDIUM",
           "shadersReady": true,
-          "shaderWarmupMs": 6074,
+          "shaderWarmupMs": 2371,
+          "warmupTextures": 55,
+          "textureUploadMs": 2371,
+          "compileIssuedMs": 427,
+          "compiling": 0,
           "quality": "LOW"
+        },
+        "audio": {
+          "state": "running",
+          "master": 0.7,
+          "engineGain": 0.16,
+          "steps": 16,
+          "horns": 0
+        },
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": false
+        },
+        "rendering": {
+          "reflectionFrames": 0,
+          "reflectionSkipped": 0,
+          "pcss": true,
+          "particles": {
+            "emitted": 0,
+            "alive": 0
+          }
+        },
+        "ai": {
+          "honks": 0,
+          "startles": 0,
+          "alarmed": 0
+        },
+        "pedestrians": [
+          {
+            "x": -7.3,
+            "z": 9.15
+          },
+          {
+            "x": -35.83,
+            "z": 57.5
+          },
+          {
+            "x": 55.25,
+            "z": 57.15
+          },
+          {
+            "x": 49.44,
+            "z": 30.35
+          }
+        ],
+        "traffic": [
+          {
+            "id": "traffic-0",
+            "seg": "se>e",
+            "v": 0,
+            "waiting": 4.8
+          },
+          {
+            "id": "traffic-1",
+            "seg": "nw>w",
+            "v": 0.38,
+            "waiting": 0
+          },
+          {
+            "id": "traffic-2",
+            "seg": "w>nw",
+            "v": 2.2,
+            "waiting": 0
+          }
+        ]
+      },
+      "handbrakeStopMs": 1860,
+      "steerRightMs": 694,
+      "steerLeftMs": 782
+    },
+    "horn": {
+      "pedestrian": {
+        "x": -3.6,
+        "z": 9.15
+      },
+      "hornsBefore": 0,
+      "hornsAfter": 1,
+      "startlesBefore": 0,
+      "startlesAfter": 1,
+      "alarmedDuring": 1
+    },
+    "lifecycle": {
+      "phasesSeen": [
+        "DRIVING",
+        "EXITING",
+        "ON_FOOT"
+      ],
+      "entered": {
+        "phase": "DRIVING",
+        "vehicleId": "my-car",
+        "seat": 1,
+        "door": 0,
+        "exitPending": false,
+        "exitBlocked": false,
+        "entries": 1,
+        "exits": 0
+      },
+      "seated": {
+        "player": {
+          "visible": true,
+          "inFrustum": true,
+          "cameraInside": false,
+          "ndc": [
+            0.001,
+            -0.17,
+            0.974
+          ],
+          "onScreen": true,
+          "screenCoverage": 0.0071,
+          "distance": 7.71,
+          "occluder": null,
+          "center": [
+            8.91,
+            0.66,
+            -8.99
+          ],
+          "size": [
+            1.09,
+            1.24,
+            0.6
+          ]
+        },
+        "vehicle:my-car": {
+          "visible": true,
+          "inFrustum": true,
+          "cameraInside": false,
+          "ndc": [
+            0,
+            -0.245,
+            0.9712
+          ],
+          "onScreen": true,
+          "screenCoverage": 0.0972,
+          "distance": 7,
+          "occluder": null,
+          "center": [
+            8.13,
+            0.57,
+            -9
+          ],
+          "size": [
+            4.57,
+            1.15,
+            2.54
+          ]
         }
+      },
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.464,
+        "shoulderR": 0.462,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "inFrustum": true,
+          "cameraInside": false,
+          "ndc": [
+            -0.023,
+            -0.097,
+            0.9776
+          ],
+          "onScreen": true,
+          "screenCoverage": 0.0064,
+          "distance": 8.89,
+          "occluder": null,
+          "center": [
+            6.94,
+            0.66,
+            -74.98
+          ],
+          "size": [
+            1.12,
+            1.24,
+            0.64
+          ]
+        },
+        "vehicle:my-car": {
+          "visible": true,
+          "inFrustum": true,
+          "cameraInside": false,
+          "ndc": [
+            -0.001,
+            -0.145,
+            0.9756
+          ],
+          "onScreen": true,
+          "screenCoverage": 0.0649,
+          "distance": 8.19,
+          "occluder": null,
+          "center": [
+            6.18,
+            0.61,
+            -74.93
+          ],
+          "size": [
+            4.68,
+            1.27,
+            2.65
+          ]
+        }
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "inFrustum": true,
+          "cameraInside": false,
+          "ndc": [
+            -0.148,
+            -0.211,
+            0.9538
+          ],
+          "onScreen": true,
+          "screenCoverage": 0.0292,
+          "distance": 4.4,
+          "occluder": null,
+          "center": [
+            3.55,
+            1.03,
+            9.61
+          ],
+          "size": [
+            0.57,
+            1.83,
+            0.35
+          ]
+        },
+        "vehicle:my-car": {
+          "visible": true,
+          "inFrustum": true,
+          "cameraInside": false,
+          "ndc": [
+            0.342,
+            -0.419,
+            0.9529
+          ],
+          "onScreen": true,
+          "screenCoverage": 0.2504,
+          "distance": 4.61,
+          "occluder": null,
+          "center": [
+            1.4,
+            0.57,
+            9.39
+          ],
+          "size": [
+            2.54,
+            1.15,
+            4.36
+          ]
+        }
+      },
+      "counts": {
+        "phase": "ON_FOOT",
+        "vehicleId": null,
+        "seat": 0,
+        "door": 0,
+        "exitPending": false,
+        "exitBlocked": false,
+        "entries": 1,
+        "exits": 1
       }
+    },
+    "systems": {
+      "exitMs": 1966,
+      "audio": {
+        "state": "running",
+        "master": 0.7,
+        "engineGain": 0,
+        "steps": 16,
+        "horns": 1
+      },
+      "trafficSpeedSamples": [
+        6.84,
+        7.31,
+        7.68,
+        7.93,
+        8.08,
+        8.13
+      ],
+      "trafficMeanSpeed": 7.663333333333334,
+      "trafficCars": 3,
+      "realisticCars": 13,
+      "streamedBefore": [],
+      "streamedNearHome": [
+        "interior-shell:riverside-home",
+        "interior:riverside-home",
+        "interior-shell:corner-cafe"
+      ],
+      "streamLoads": 3,
+      "rendering": {
+        "reflectionFrames": 0,
+        "reflectionSkipped": 0,
+        "pcss": true,
+        "particles": {
+          "emitted": 0,
+          "alive": 0
+        }
+      },
+      "interiorParts": {
+        "floor": true,
+        "walls": true,
+        "ceiling": true,
+        "furniture": true,
+        "pendants": true
+      },
+      "streamedAfterLeaving": [],
+      "vehicleModels": [
+        "concept",
+        "delivery",
+        "motorcycle",
+        "police",
+        "sedan",
+        "suv",
+        "taxi",
+        "truck",
+        "van"
+      ]
+    },
+    "animation": {
+      "samples": {
+        "idle": {
+          "mocap": true,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0,
+            "crouchIdle": 0,
+            "crouchWalk": 0
+          },
+          "jumpPhase": null,
+          "seat": 0,
+          "seatError": null
+        },
+        "run": {
+          "mocap": true,
+          "speed": 3.9,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0,
+            "crouchIdle": 0,
+            "crouchWalk": 0
+          },
+          "jumpPhase": null,
+          "seat": 0,
+          "seatError": null
+        },
+        "crouchIdle": {
+          "mocap": true,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 0,
+            "crouchIdle": 1,
+            "crouchWalk": 0
+          },
+          "jumpPhase": null,
+          "seat": 0,
+          "seatError": null
+        },
+        "crouchWalk": {
+          "mocap": true,
+          "speed": 1.1,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 0,
+            "crouchIdle": 0,
+            "crouchWalk": 1
+          },
+          "jumpPhase": null,
+          "seat": 0,
+          "seatError": null
+        }
+      },
+      "jumpTrace": [
+        {
+          "t": 25,
+          "jump": 0,
+          "phase": null
+        },
+        {
+          "t": 72,
+          "jump": 0.758,
+          "phase": "air"
+        },
+        {
+          "t": 350,
+          "jump": 1,
+          "phase": "air"
+        },
+        {
+          "t": 419,
+          "jump": 1,
+          "phase": "air"
+        },
+        {
+          "t": 484,
+          "jump": 1,
+          "phase": "air"
+        },
+        {
+          "t": 549,
+          "jump": 1,
+          "phase": "air"
+        },
+        {
+          "t": 618,
+          "jump": 1,
+          "phase": "landed"
+        },
+        {
+          "t": 683,
+          "jump": 0.915,
+          "phase": "landed"
+        },
+        {
+          "t": 745,
+          "jump": 0.78,
+          "phase": "landed"
+        },
+        {
+          "t": 793,
+          "jump": 0.678,
+          "phase": "landed"
+        },
+        {
+          "t": 857,
+          "jump": 0.493,
+          "phase": "landed"
+        },
+        {
+          "t": 907,
+          "jump": 0.375,
+          "phase": "landed"
+        },
+        {
+          "t": 974,
+          "jump": 0.178,
+          "phase": "landed"
+        },
+        {
+          "t": 1021,
+          "jump": 0.102,
+          "phase": "landed"
+        },
+        {
+          "t": 1089,
+          "jump": 0.045,
+          "phase": "landed"
+        },
+        {
+          "t": 1157,
+          "jump": 0.02,
+          "phase": null
+        },
+        {
+          "t": 1218,
+          "jump": 0.009,
+          "phase": null
+        },
+        {
+          "t": 1281,
+          "jump": 0.004,
+          "phase": null
+        },
+        {
+          "t": 1343,
+          "jump": 0.002,
+          "phase": null
+        },
+        {
+          "t": 1387,
+          "jump": 0.001,
+          "phase": null
+        },
+        {
+          "t": 1449,
+          "jump": 0.001,
+          "phase": null
+        },
+        {
+          "t": 1511,
+          "jump": 0,
+          "phase": null
+        },
+        {
+          "t": 1560,
+          "jump": 0,
+          "phase": null
+        }
+      ],
+      "jumpMaxWeight": 1,
+      "jumpPhases": [
+        null,
+        "air",
+        "landed"
+      ]
     }
   },
   "startPerformance": {
-    "fps": 34.62843022959283,
-    "frameMs": 28.878005539662553,
+    "fps": 56.89543961822954,
+    "frameMs": 17.57610112005525,
     "renderScale": 1,
     "autoDowngrades": 0,
+    "autoUpgrades": 0,
+    "qualityCeiling": "",
     "shadersReady": true,
-    "shaderWarmupMs": 6074,
+    "shaderWarmupMs": 2371,
+    "warmupTextures": 55,
+    "textureUploadMs": 2371,
+    "compileIssuedMs": 427,
+    "compiling": 0,
     "quality": "LOW"
   },
   "idle": {
     "frames": 180,
-    "fps": 43.5,
-    "frameAvgMs": 22.99,
-    "frameP95Ms": 33.5,
-    "over33ms": 43,
+    "fps": 59,
+    "frameAvgMs": 16.96,
+    "frameP95Ms": 16.8,
+    "over33ms": 2,
     "gl": {
-      "drawCallsPerFrameMedian": 259,
-      "trianglesPerFrameMedian": 145742
+      "drawCallsPerFrameMedian": 286,
+      "trianglesPerFrameMedian": 251225
     },
     "renderInfo": {
-      "calls": 264,
-      "triangles": 145742,
-      "geometries": 278,
-      "textures": 40,
-      "programs": 44,
+      "calls": 286,
+      "triangles": 251225,
+      "geometries": 294,
+      "textures": 60,
+      "programs": 52,
       "programsByType": {
+        "unnamed": 30,
+        "rp_nathan_animated_003_mat": 1,
+        "Baked_0_0.75_1": 2,
+        "Glass": 2,
+        "Paint_Ice_White": 1,
+        "Glass_Dark": 2,
+        "License": 1,
+        "Paint 2 Carmine": 1,
+        "Mirror": 1,
+        "Mechanical": 1,
+        "Disc": 1,
+        "Tireside": 1,
         "PMREM.Background": 1,
         "SkyShader": 2,
-        "SkyDome": 4,
+        "SkyDome": 2,
         "PMREMGGXConvolution": 1,
-        "unnamed": 36
+        "Paint_Black_Car": 1,
+        "Paint_Royal_Blue": 1
       },
       "pixelRatio": 1,
       "size": {
@@ -953,42 +2424,111 @@
   },
   "driving": {
     "frames": 120,
-    "fps": 48.9,
-    "frameAvgMs": 20.44,
+    "fps": 46.1,
+    "frameAvgMs": 21.69,
     "frameP95Ms": 33.4,
-    "over33ms": 7,
+    "over33ms": 31,
     "gl": {
-      "drawCallsPerFrameMedian": 92,
-      "trianglesPerFrameMedian": 98772
+      "drawCallsPerFrameMedian": 71,
+      "trianglesPerFrameMedian": 231715
     },
     "renderInfo": {
-      "calls": 93,
-      "triangles": 98772,
-      "geometries": 468,
-      "textures": 49,
-      "programs": 46,
+      "calls": 71,
+      "triangles": 231715,
+      "geometries": 474,
+      "textures": 61,
+      "programs": 62,
       "programsByType": {
+        "unnamed": 34,
+        "rp_nathan_animated_003_mat": 1,
+        "Baked_0_0.75_1": 2,
+        "Glass": 2,
+        "Paint_Ice_White": 1,
+        "Glass_Dark": 2,
+        "License": 2,
+        "Paint 2 Carmine": 2,
+        "Mirror": 1,
+        "Mechanical": 2,
+        "Disc": 2,
+        "Tireside": 2,
         "PMREM.Background": 1,
         "SkyShader": 2,
-        "SkyDome": 4,
+        "SkyDome": 2,
         "PMREMGGXConvolution": 1,
-        "unnamed": 38
+        "Paint_Black_Car": 1,
+        "Paint_Royal_Blue": 1,
+        "Rim2": 1
       },
-      "pixelRatio": 0.76,
+      "pixelRatio": 1,
       "size": {
-        "w": 1216,
-        "h": 684
+        "w": 1600,
+        "h": 900
+      }
+    }
+  },
+  "settled": {
+    "frames": 180,
+    "fps": 36.6,
+    "frameAvgMs": 27.34,
+    "frameP95Ms": 33.5,
+    "over33ms": 102,
+    "gl": {
+      "drawCallsPerFrameMedian": 718,
+      "trianglesPerFrameMedian": 444229
+    },
+    "renderInfo": {
+      "calls": 718,
+      "triangles": 444229,
+      "geometries": 605,
+      "textures": 64,
+      "programs": 69,
+      "programsByType": {
+        "unnamed": 35,
+        "rp_nathan_animated_003_mat": 1,
+        "Baked_0_0.75_1": 2,
+        "Glass": 2,
+        "Paint_Ice_White": 1,
+        "Glass_Dark": 2,
+        "License": 2,
+        "Paint 2 Carmine": 2,
+        "Mirror": 1,
+        "Mechanical": 2,
+        "Disc": 2,
+        "Tireside": 2,
+        "PMREM.Background": 1,
+        "SkyShader": 2,
+        "SkyDome": 2,
+        "PMREMGGXConvolution": 1,
+        "Paint_Black_Car": 1,
+        "Paint_Royal_Blue": 1,
+        "Rim2": 1,
+        "modern_ceiling_globe": 1,
+        "Sofa_01": 1,
+        "standing_picture_frame_01_glass": 2,
+        "standing_picture_frame_01_artwork": 1,
+        "Television_01": 1
+      },
+      "pixelRatio": 1,
+      "size": {
+        "w": 1600,
+        "h": 900
       }
     }
   },
   "consoleErrors": [],
   "finalPerformance": {
-    "fps": 57.747655977235596,
-    "frameMs": 17.31672018677615,
-    "renderScale": 0.76,
+    "fps": 36.93341720971652,
+    "frameMs": 27.07575078476405,
+    "renderScale": 1,
     "autoDowngrades": 0,
+    "autoUpgrades": 0,
+    "qualityCeiling": "MEDIUM",
     "shadersReady": true,
-    "shaderWarmupMs": 6074,
+    "shaderWarmupMs": 2371,
+    "warmupTextures": 55,
+    "textureUploadMs": 2371,
+    "compileIssuedMs": 427,
+    "compiling": 0,
     "quality": "LOW"
   }
 }

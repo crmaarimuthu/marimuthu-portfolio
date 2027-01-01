@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Screencast frame sequences from tools/world-play-audit.mjs (VIDEO=1): large, local only
+docs/testing/audit/*/frames/

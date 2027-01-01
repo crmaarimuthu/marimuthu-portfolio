@@ -208,7 +208,17 @@ if (hasDebug) {
   // Enter the player's car and drive: steer right then left.
   const entered = await page.evaluate(() => window.__WORLD_DEBUG__.enterNearestVehicle?.("my-car"));
   report.scenarios.vehicleEntered = entered;
-  await page.waitForTimeout(800);
+  // Getting in is animated now (walk to the door, door, sit): wait for DRIVING.
+  const enterStart = Date.now();
+  while (Date.now() - enterStart < 8000 && (await debugState())?.lifecycle?.phase !== "DRIVING") await page.waitForTimeout(150);
+  report.scenarios.enterMs = Date.now() - enterStart;
+  // Visibility regression (live audit: the driver was hidden in every
+  // driving sample, the camera ended inside the player after exits).
+  const see = (names) => page.evaluate((n) => window.__WORLD_DEBUG__.visibility?.(n) ?? null, names);
+  const lifecycle = { phasesSeen: [], entered: await debugState().then((d) => d?.lifecycle ?? null) };
+  await page.waitForTimeout(300);
+  lifecycle.seated = await see(["player", "vehicle:my-car"]);
+  lifecycle.reach = await page.evaluate(() => window.__WORLD_DEBUG__.playerAnimation?.()?.seatError ?? null);
   // Steer on open ground south of road-south (no colliders within ~30 m):
   // the parking spot by the office has parked cars and a building within
   // one full-throttle turn, which made the check measure a crash.
@@ -243,6 +253,7 @@ if (hasDebug) {
   const steerLeftMs = await steerUntilTurned("KeyA");
   const vAfterLeft = await debugState();
   await page.keyboard.up("KeyW");
+  lifecycle.driving = await see(["player", "vehicle:my-car"]);
   await shot("10-drive-steer-right");
   // Rear-wheel lock decelerates at ~0.45 g and often spins the car, so from
   // ~16 m/s the stop takes 3-5 s: hold Space until it stops (max 6 s).
@@ -281,7 +292,18 @@ if (hasDebug) {
   // GPU particles and the PCSS shadow patch.
   const systems = {};
   await page.keyboard.press("KeyE"); // leave the car
-  await page.waitForTimeout(800);
+  const exitStart = Date.now();
+  for (;;) {
+    const phase = (await debugState())?.lifecycle?.phase;
+    if (phase && lifecycle.phasesSeen.at(-1) !== phase) lifecycle.phasesSeen.push(phase);
+    if (phase === "ON_FOOT" || Date.now() - exitStart >= 8000) break;
+    await page.waitForTimeout(100);
+  }
+  systems.exitMs = Date.now() - exitStart;
+  await page.waitForTimeout(900);
+  lifecycle.exited = await see(["player", "vehicle:my-car"]);
+  lifecycle.counts = (await debugState())?.lifecycle ?? null;
+  report.scenarios.lifecycle = lifecycle;
   const s0 = await debugState();
   systems.audio = s0.audio;
   // Mean traffic speed over 3 s: a single instant can catch every car at a

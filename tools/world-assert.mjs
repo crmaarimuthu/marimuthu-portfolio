@@ -116,6 +116,20 @@ if (anim) {
 if (r.settled && (r.finalPerformance?.quality === "LOW")) {
   check("LOW sustains 30+ FPS once settled", r.settled.fps >= 30, `${r.settled.fps} FPS over ${r.settled.frames} frames, p95 ${r.settled.frameP95Ms} ms`);
 }
+const lc = r.scenarios?.lifecycle;
+if (lc) {
+  const p = (k) => lc[k]?.player;
+  check("driver visible and on screen when seated", p("seated")?.visible && p("seated")?.onScreen && !p("seated")?.cameraInside, JSON.stringify(p("seated") && { visible: p("seated").visible, onScreen: p("seated").onScreen, inside: p("seated").cameraInside }));
+  check("driver visible and on screen while driving", p("driving")?.visible && p("driving")?.onScreen && !p("driving")?.cameraInside, JSON.stringify(p("driving") && { visible: p("driving").visible, onScreen: p("driving").onScreen, inside: p("driving").cameraInside }));
+  check("camera outside the driven vehicle", lc.driving?.["vehicle:my-car"] && !lc.driving["vehicle:my-car"].cameraInside && lc.driving["vehicle:my-car"].onScreen, JSON.stringify(lc.driving?.["vehicle:my-car"] && { onScreen: lc.driving["vehicle:my-car"].onScreen, inside: lc.driving["vehicle:my-car"].cameraInside }));
+  const worst = lc.reach ? Math.max(lc.reach.handL, lc.reach.handR, lc.reach.footL, lc.reach.footR) : null;
+  check("seated hands and feet reach their targets (< 6 cm)", worst !== null && worst < 0.06, JSON.stringify(lc.reach));
+  check("exit runs EXITING then ON_FOOT", lc.phasesSeen.includes("EXITING") && lc.phasesSeen.at(-1) === "ON_FOOT", lc.phasesSeen.join(" > "));
+  check("player on screen after getting out, camera not inside", p("exited")?.visible && p("exited")?.onScreen && !p("exited")?.cameraInside && p("exited")?.distance > 1.5, JSON.stringify(p("exited") && { visible: p("exited").visible, onScreen: p("exited").onScreen, inside: p("exited").cameraInside, distance: p("exited").distance }));
+  check("lifecycle counted one entry and one exit", lc.counts?.entries >= 1 && lc.counts?.exits >= 1, JSON.stringify(lc.counts && { entries: lc.counts.entries, exits: lc.counts.exits }));
+} else {
+  check("lifecycle scenario ran", false, "missing");
+}
 check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
 check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);
 
