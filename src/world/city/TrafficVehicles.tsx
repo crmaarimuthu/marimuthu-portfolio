@@ -6,7 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { VehicleModel, type VehicleRig } from "@/vehicles/VehicleModel";
 import type { VehicleModelId } from "@/vehicles/vehicleConfig";
-import type { CollisionWall } from "@/world/office/collision";
+import { setOrientedWall, type CollisionWall } from "@/world/office/collision";
 import { TrafficSim, type TrafficObstacle } from "./trafficAI";
 import { cityAgents, playerAgent } from "./cityAgents";
 import { worldEvents } from "@/engine/core/worldEvents";
@@ -38,6 +38,7 @@ const TRAFFIC_SPECS: TrafficSpec[] = [
 export const TRAFFIC_COLLISION_WALLS: CollisionWall[] = TRAFFIC_SPECS.map((car) => ({
   id: car.id,
   active: false,
+  height: car.halfLength > 3 ? 3.2 : 1.8,
   bounds: { minX: -999, maxX: -999, minZ: -999, maxZ: -999 },
 }));
 
@@ -97,11 +98,9 @@ export function TrafficVehicles({ count = TRAFFIC_SPECS.length, lowDetail = fals
       }
       const wall = TRAFFIC_COLLISION_WALLS[i];
       wall.active = true;
-      const r = active[i].halfLength * 0.6;
-      wall.bounds.minX = pose.x - r;
-      wall.bounds.maxX = pose.x + r;
-      wall.bounds.minZ = pose.z - r;
-      wall.bounds.maxZ = pose.z + r;
+      // The body's own footprint, turned with the car (was a 0.6 × half-length square).
+      const halfLength = active[i].halfLength;
+      setOrientedWall(wall, pose.x, pose.z, halfLength > 3 ? 1.2 : 0.95, halfLength, pose.heading);
     });
   });
 

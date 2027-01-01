@@ -11,7 +11,7 @@ import { useVehicleStore } from "@/state/useVehicleStore";
 import { useGameStore } from "@/state/useGameStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import type { CollisionWall } from "@/world/office/collision";
-import { safeCameraFraction } from "./cameraCollision";
+import { clearestBoomYaw, safeCameraFraction } from "./cameraCollision";
 import { isInsideWalkableInterior } from "@/world/city/walkableLayout";
 import { angleDelta, forwardVector } from "./cameraBasis";
 import { applyZoom, orbitPosition, smoothDamp, speedFov } from "./cameraRig";
@@ -38,6 +38,10 @@ const VEHICLE_RIGS = {
   hood: { distance: 0, height: 1.22, pitch: THREE.MathUtils.degToRad(2) },
 } as const;
 const CINEMATIC_IDLE_SEC = 45;
+/** Shortest chase boom while driving: outside the longest body (box truck half-length ≈ 3.4 m) from its centre. */
+export const MIN_VEHICLE_BOOM = 3.6;
+/** Shortest on-foot boom: the lens stays out of the head and shoulders. */
+export const MIN_FOOT_BOOM = 0.85;
 
 export interface CameraRuntime {
   yaw: number;
@@ -45,8 +49,13 @@ export interface CameraRuntime {
   mode: string;
   /** Debug/photo override (WorldDebugBridge): fixed eye and target, world metres. */
   override: { position: [number, number, number]; target: [number, number, number] } | null;
+  /** Last boom test (debug: which wall pulls the lens in). */
+  boom: { pivot: { x: number; y: number; z: number }; desired: { x: number; y: number; z: number }; safe: number; walls: readonly CollisionWall[] };
 }
-export const cameraRuntime: CameraRuntime = { yaw: 0, pitch: DEFAULT_PITCH, mode: "third", override: null };
+export const cameraRuntime: CameraRuntime = {
+  yaw: 0, pitch: DEFAULT_PITCH, mode: "third", override: null,
+  boom: { pivot: { x: 0, y: 0, z: 0 }, desired: { x: 0, y: 0, z: 0 }, safe: 1, walls: [] },
+};
 
 /**
  * Camera system: third-person orbit (zoom, shoulder offset), first-person,
@@ -82,6 +91,8 @@ export function CameraController({
   const idleRef = useRef(0);
   const shakeRef = useRef(0);
   const prevDrivingRef = useRef(false);
+  /** Seconds left in which the on-foot yaw is re-aimed after stepping out (the exit teleport lands some frames later). */
+  const exitAimRef = useRef(0);
   const tmpTarget = useRef(new THREE.Vector3());
   const tmpPos = useRef(new THREE.Vector3());
   const lookAt = useRef(new THREE.Vector3());
@@ -136,6 +147,15 @@ export function CameraController({
       yawRef.current = t.heading;
       pitchRef.current = driving ? VEHICLE_RIGS.chase.pitch : DEFAULT_PITCH;
       freeLookRef.current = 0;
+      exitAimRef.current = driving ? 0 : 0.6;
+    }
+    // Stepping out: the car is right beside the player, and a boom through
+    // it would collapse into the player's shoulder. Swing to the open side.
+    if (looked) exitAimRef.current = 0;
+    if (exitAimRef.current > 0 && !firstPerson) {
+      exitAimRef.current -= dt;
+      const pivotY = (crouching ? CROUCH_LOOK_HEIGHT : LOOK_HEIGHT) + playerRuntime.locomotion.y;
+      yawRef.current = clearestBoomYaw({ x: t.x, y: pivotY, z: t.z }, t.heading, pitchRef.current, zoomTargetRef.current, collisionWalls, SHOULDER_OFFSET * Math.min(1, zoomTargetRef.current / 3));
     }
 
     // --- Vehicle auto-alignment after free-look.
@@ -200,7 +220,18 @@ export function CameraController({
       // Boom collision against walls, measured from the true pivot.
       const desired = tmpPos.current.set(pos.x, pos.y, pos.z);
       const safe = safeCameraFraction(pivot, desired, collisionWalls);
-      if (safe < 1) desired.lerpVectors(pivot, desired, Math.max(0.05, safe));
+      const b = cameraRuntime.boom;
+      b.pivot.x = pivot.x; b.pivot.y = pivot.y; b.pivot.z = pivot.z;
+      b.desired.x = desired.x; b.desired.y = desired.y; b.desired.z = desired.z;
+      b.safe = safe; b.walls = collisionWalls;
+      if (safe < 1) {
+        // Never pull the lens inside the car body or the player's head: from
+        // in there both are culled and vanish. A wall that is closer than
+        // this is seen from inside (also culled), so the target stays in view.
+        const boom = Math.max(1e-3, distanceRef.current);
+        const minBoom = driving ? MIN_VEHICLE_BOOM : MIN_FOOT_BOOM;
+        desired.lerpVectors(pivot, desired, Math.max(Math.min(1, minBoom / boom), safe));
+      }
       pos = { x: desired.x, y: Math.max(0.3, desired.y), z: desired.z };
       lookAt.current.set(focus.x, focus.y, focus.z);
     }

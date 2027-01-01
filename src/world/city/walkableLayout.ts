@@ -80,6 +80,8 @@ function wall(id: string, x: number, z: number, w: number, d: number, p: Walkabl
     bounds: { minX: p.x + x - w / 2, maxX: p.x + x + w / 2,
       minZ: p.z + z - d / 2, maxZ: p.z + z + d / 2 } };
 }
+/** Furniture the camera cannot pass over; the rest is at most table or sofa height. */
+const TALL_FURNITURE = new Set(["bookshelf", "shelf", "shelves", "drawers", "coffee-cart"]);
 export const WALKABLE_WALLS: CollisionWall[] = WALKABLE_PROPERTIES.flatMap((p) => {
   const gate = wall("entrance", 0, -5.05, 3.6, .18, p);
   gates.set(p.id, gate);
@@ -90,7 +92,7 @@ export const WALKABLE_WALLS: CollisionWall[] = WALKABLE_PROPERTIES.flatMap((p) =
     wall("front-left", -3.9, -5, 4.2, .3, p),
     wall("front-right", 3.9, -5, 4.2, .3, p),
     // Furniture collision uses the same bounds as the visual geometry.
-    ...FURNITURE_FOOTPRINTS[p.kind].map((f) => wall("furniture-" + f.id, f.x, f.z, f.w, f.d, p)),
+    ...FURNITURE_FOOTPRINTS[p.kind].map((f) => ({ ...wall("furniture-" + f.id, f.x, f.z, f.w, f.d, p), height: TALL_FURNITURE.has(f.id) ? 2.1 : 1.1 })),
     gate,
   ];
 });

@@ -14,6 +14,7 @@ const STOPS = [
 export const STREET_PROP_WALLS: CollisionWall[] = STOPS.map((p, i) => ({
   id: "bus-shelter-" + i,
   active: true,
+  height: 2.6,
   bounds: { minX: p.x - 2.8, maxX: p.x + 2.8, minZ: p.z + 0.65, maxZ: p.z + 1.12 },
 }));
 
