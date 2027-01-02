@@ -262,6 +262,19 @@ async function driveTo(x, z, { tol = 5, timeoutMs = 45000, cap = 30 } = {}) {
   return false;
 }
 
+/** Stop and get out of whatever is driven; the exit is animated (about 1.5 s), so wait for ON_FOOT. */
+async function getOut() {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await stopVehicle();
+    await tap("KeyE");
+    const t0 = Date.now();
+    let s = await state();
+    while (Date.now() - t0 < 6000 && (s.lifecycle ? s.lifecycle.phase !== "ON_FOOT" : Boolean(s.vehicle.drivingId))) { await sleep(120); s = await state(); }
+    if (!s.vehicle.drivingId) return true;
+  }
+  return false;
+}
+
 async function stopVehicle(timeoutMs = 8000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -445,7 +458,7 @@ async function vehicleRun(v, cycle) {
   while (Date.now() - tEnter < 6000 && (s.lifecycle ? s.lifecycle.phase !== "DRIVING" : !s.vehicle.drivingId)) { await sleep(120); s = await state(); }
   const entered = s.vehicle.drivingId === v.id;
   step(`E enters ${v.id}`, entered, { drivingId: s.vehicle.drivingId, playerVisibleBefore: near?.visible });
-  if (!entered) { result.failures.push({ cycle, stage: "enter", got: s.vehicle.drivingId }); if (s.vehicle.drivingId) { await stopVehicle(); await tap("KeyE"); await sleep(600); } return; }
+  if (!entered) { result.failures.push({ cycle, stage: "enter", got: s.vehicle.drivingId }); if (s.vehicle.drivingId) await getOut(); return; }
   result.entries++;
   if (keep) await shot(`veh-${v.id}-${cycle}-entered`);
   const drive = { cycle };
