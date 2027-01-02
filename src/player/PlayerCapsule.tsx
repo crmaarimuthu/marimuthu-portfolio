@@ -24,6 +24,7 @@ import { worldEvents } from "@/engine/core/worldEvents";
 import { groundHeightAt } from "@/world/terrain/terrain";
 import { currentSeatPose, lifecycleRuntime } from "@/vehicles/lifecycleRuntime";
 import { LIFECYCLE_TIMING } from "@/vehicles/vehicleLifecycle";
+import { approachPathLength, pointAlongPath } from "@/vehicles/approachPath";
 
 const MOVING_ANIM_STATES = new Set<PlayerAnimationState>(["WALK", "RUN"]);
 
@@ -113,14 +114,18 @@ export function PlayerCapsule({
     const lc = lifecycleRuntime;
     const lcPhase = lc.state.phase;
     if (lcPhase === "APPROACHING") {
-      // Walk to the driver's door, turning to face along the vehicle at the end.
+      // Walk to the driver's door (round the body's corners if needed),
+      // turning to face along the vehicle at the end.
       const p = lc.pose.approach;
       const from = lc.approachFrom, to = lc.approachTo;
-      const walkHeading = Math.hypot(to.x - from.x, to.z - from.z) > 0.05 ? Math.atan2(to.x - from.x, to.z - from.z) : to.heading;
-      const turn = Math.max(0, (p - 0.6) / 0.4);
-      renderRef.current = { x: lerp(from.x, to.x, p), z: lerp(from.z, to.z, p), heading: lerpAngle(walkHeading, to.heading, turn * turn * (3 - 2 * turn)) };
+      const path = lc.approachPath.length >= 2 ? lc.approachPath : [from, to];
+      const at = pointAlongPath(path, p);
+      const length = approachPathLength(path);
+      const walkHeading = length > 0.05 ? at.heading : to.heading;
+      const turn = Math.max(0, (p - 0.75) / 0.25);
+      renderRef.current = { x: at.x, z: at.z, heading: lerpAngle(walkHeading, to.heading, turn * turn * (3 - 2 * turn)) };
       renderYRef.current = groundHeightAt(renderRef.current.x, renderRef.current.z);
-      speedRef.current = LIFECYCLE_TIMING.approachSpeed;
+      speedRef.current = lc.state.approachSec > 0 ? Math.max(LIFECYCLE_TIMING.approachSpeed, length / lc.state.approachSec) : LIFECYCLE_TIMING.approachSpeed;
       setAnim("WALK");
       snapTo(renderRef.current);
     } else if (lc.pose.attached) {

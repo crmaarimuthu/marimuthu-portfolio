@@ -13,7 +13,7 @@ import { useOfficeStore } from "@/state/useOfficeStore";
 import { useNpcStore } from "@/state/useNpcStore";
 import { useGameStore } from "@/state/useGameStore";
 import { safeCameraFraction } from "@/player/cameraCollision";
-import { PARKED_VEHICLES, VEHICLE_ENTER_RADIUS, VEHICLE_MODELS, parkedVehicleHeight, vehicleHalfWidth, type VehicleModelId } from "./vehicleConfig";
+import { PARKED_VEHICLES, VEHICLE_MODELS, parkedVehicleHeight, vehicleHalfWidth, type VehicleModelId } from "./vehicleConfig";
 import {
   applyContactResponse,
   createVehicleState,
@@ -31,6 +31,9 @@ import { beginEntry, beginExit, lifecyclePose, stepLifecycle } from "./vehicleLi
 import { lifecycleRuntime } from "./lifecycleRuntime";
 import { VEHICLE_ANCHORS, steeringWheelRotation } from "./seatTargets";
 import { isSeatClear } from "./exitSpot";
+import { pickEnterableVehicle, type VehicleFootprint } from "./vehicleReach";
+import { approachPath, approachPathLength } from "./approachPath";
+import { vehicleGroundPose } from "./vehicleGround";
 
 /** Collision radius approximating a car body for the circle-vs-AABB resolver. */
 const VEHICLE_COLLISION_RADIUS = 1.3;
@@ -121,9 +124,13 @@ export function CityVehicles({
     if (!isSeatClear(to, others)) to = { x: player.x, z: player.z, heading: state.heading };
     lc.approachFrom = { ...player };
     lc.approachTo = to;
+    lc.approachPath = approachPath(player, to, {
+      id, x: state.x, z: state.z, heading: state.heading,
+      halfWidth: vehicleHalfWidth(placement.model), halfLength: VEHICLE_MODELS[placement.model].length * 0.5,
+    });
     lc.vehicle = group;
     lc.anchors = anchors;
-    lc.state = beginEntry(lc.state, id, anchors.kind, Math.hypot(to.x - player.x, to.z - player.z));
+    lc.state = beginEntry(lc.state, id, anchors.kind, approachPathLength(lc.approachPath));
     lc.pose = lifecyclePose(lc.state);
     if (lc.state.phase === "ENTERING") beginDrive(id);
   }
@@ -287,19 +294,20 @@ export function CityVehicles({
       prevRef.current = null;
       // On foot: nearest enterable vehicle for the prompt/HUD.
       const player = getPlayerTransform();
-      let nearestId: string | null = null;
-      let nearestLabel: string | null = null;
-      let nearestDistance = VEHICLE_ENTER_RADIUS;
+      // Reach is to the body footprint, so a long truck is enterable from
+      // its tailgate and the car at the player's side beats a bike nearby.
+      const footprints: VehicleFootprint[] = [];
       for (const placement of PARKED_VEHICLES) {
         const state = statesRef.current.get(placement.instanceId);
         if (!state) continue;
-        const d = Math.hypot(state.x - player.x, state.z - player.z);
-        if (d < nearestDistance) {
-          nearestDistance = d;
-          nearestId = placement.instanceId;
-          nearestLabel = placement.promptLabel;
-        }
+        footprints.push({
+          id: placement.instanceId, x: state.x, z: state.z, heading: state.heading,
+          halfWidth: vehicleHalfWidth(placement.model), halfLength: VEHICLE_MODELS[placement.model].length * 0.5,
+        });
       }
+      const pick = pickEnterableVehicle(player.x, player.z, footprints);
+      const nearestId = pick?.id ?? null;
+      const nearestLabel = nearestId ? PARKED_VEHICLES.find((p) => p.instanceId === nearestId)?.promptLabel ?? null : null;
       if (nearestId !== store.nearbyVehicleId) store.setNearbyVehicle(nearestId, nearestLabel);
       const requested = vehicleCommands.requestEnter;
       vehicleCommands.requestEnter = null;
@@ -314,14 +322,19 @@ export function CityVehicles({
       if (!state) continue;
       const placement = PARKED_VEHICLES.find((p) => p.instanceId === id);
       const isBike = placement?.model === "motorcycle";
-      group.position.set(state.x, 0, state.z);
+      // Sit on the terrain (the drivable area reaches past the flat plateau).
+      const model = placement?.model ?? "concept";
+      const ground = vehicleGroundPose(state.x, state.z, state.heading, VEHICLE_MODELS[model].length * 0.36, Math.max(0.2, vehicleHalfWidth(model) - 0.05));
+      group.position.set(state.x, ground.y, state.z);
       group.rotation.order = "YXZ";
       group.rotation.y = state.heading;
       const k = 1 - Math.exp(-8 * dt);
+      group.rotation.x += (ground.pitch - group.rotation.x) * k;
       // Bike lean is around the tire contact line; positive roll about the
       // forward axis tilts the top toward the vehicle's right (−X local).
-      const lean = isBike ? motorcycleLean(state) : 0;
+      const lean = isBike ? motorcycleLean(state) : ground.roll;
       group.rotation.z += (lean - group.rotation.z) * k;
+      if (id === drivingId) vehicleRuntime.y = ground.y;
       const rig = rigsRef.current.get(id);
       if (rig) {
         const spin = state.wheelSpin;

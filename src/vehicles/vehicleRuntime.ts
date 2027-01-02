@@ -16,6 +16,8 @@ export const vehicleRuntime = {
   handbrake: false,
   steerAngle: 0,
   x: 0,
+  /** Ground height under the driven vehicle (see vehicleGround.ts). */
+  y: 0,
   z: 0,
   heading: 0,
   headlights: false,

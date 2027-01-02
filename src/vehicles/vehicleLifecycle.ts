@@ -32,7 +32,8 @@ export interface LifecycleState {
 
 /** Phase timings, seconds. Car: door opens, the driver sits, the door closes. */
 export const LIFECYCLE_TIMING = {
-  maxApproachSec: 1.4,
+  /** Long enough to walk round a 6.6 m truck from its tailgate (≈6 m) at a brisk pace. */
+  maxApproachSec: 2.6,
   approachSpeed: 1.8,
   car: { doorOpen: 0.32, seat: 0.62, doorClose: 0.3 },
   /** Motorcycle: swing a leg over and settle (no door). */

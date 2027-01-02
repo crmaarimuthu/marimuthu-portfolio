@@ -21,6 +21,8 @@ export const lifecycleRuntime = {
   /** APPROACHING: world start and mount point of the walk. */
   approachFrom: { x: 0, z: 0, heading: 0 },
   approachTo: { x: 0, z: 0, heading: 0 },
+  /** APPROACHING: the walk, from → (corners of the body) → door; see approachPath.ts. */
+  approachPath: [] as { x: number; z: number }[],
   /** Vehicle steer angle (rad, + right), rider lean (rad), braking 0..1. */
   steer: 0,
   lean: 0,

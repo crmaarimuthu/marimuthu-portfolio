@@ -129,5 +129,5 @@ export const PARKED_VEHICLES: ParkedVehiclePlacement[] = [
   { instanceId: "street-delivery", model: "delivery", x: 12, z: 57.5, heading: -Math.PI / 2, promptLabel: "Drive the Delivery Truck" },
 ];
 
-/** Distance (m) within which the drive prompt appears. */
-export const VEHICLE_ENTER_RADIUS = 3.2;
+/** Reach for the drive prompt is measured to the body: see vehicleReach.ts (VEHICLE_ENTER_REACH). */
+export { VEHICLE_ENTER_REACH } from "./vehicleReach";
