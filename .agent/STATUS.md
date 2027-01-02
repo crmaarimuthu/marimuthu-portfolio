@@ -1,7 +1,21 @@
 # Status
 
-_Last synced: 2027-01-01, branch `feature/aaa-open-world-portfolio-v2`
+_Last synced: 2027-01-02, branch `feature/aaa-open-world-portfolio-v2`
 (pushed, PR #16 open against `main`, not merged; based on `main@54d2925`)._
+
+## Quality gate (2027-01-02, reconstruction pass: master prompt Phases 0–1)
+
+- `npm run lint`, `npm run typecheck`, `npm run build`: **passing**.
+- `npm run test`: **560/560 tests, 70 files**.
+- `npm run test:world` (`CITY_URL=http://127.0.0.1:3000/city` against `next start -p 3000`):
+  **48/48, 1 skipped** (GPU particles need MEDIUM). LOW settled 35.1–40.4 FPS in the last runs.
+- Live play audits: `docs/testing/audit/{baseline,after-fix-2,after-fix-3}` (16, 147, 127 min);
+  after-fix-3 279/313 steps, 130/160 vehicle entries. Not yet re-run on the final build.
+- 60-minute fixed-view FPS runs: `docs/testing/audit/sustained-60{,b}` with machine counters.
+- Done: Phase 0 (audit) and Phase 1 (visibility, lifecycle, camera); defects G12–G24 fixed except
+  G21/G22 (open). **Phases 2–15 (8 km world, districts, buildings, streaming) not started.**
+- Evidence and status: `docs/FINAL_DELIVERY_REPORT.md` "Reconstruction pass",
+  `docs/testing/FINAL_ACCEPTANCE_REPORT.md`, `docs/audit/MASTER_PROMPT_COMPLIANCE_MATRIX.md`.
 
 ## Quality gate (2027-01-01, PR head, third pass)
 

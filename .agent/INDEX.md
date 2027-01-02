@@ -25,7 +25,11 @@ controls or performance task:
 | `../docs/architecture/` | WORLD_ARCHITECTURE, RENDERING_PIPELINE, PHYSICS_AND_CONTROLS, ASSET_PIPELINE, NPC_AND_TRAFFIC_AI |
 | `../docs/implementation/IMPLEMENTATION_STATUS.md` | Every requirement, with its status and evidence |
 | `../docs/testing/` | TEST_REPORT, PERFORMANCE_REPORT, VISUAL_COMPARISON (+ `perf/`, `screenshots/`) |
-| `../tools/world-*.mjs` | Browser capture, asserts and cost tools. Run `npm run test:world` against `next start -p 3100`. |
+| `../tools/world-*.mjs` | Browser capture, asserts and cost tools. Run `npm run test:world` against `next start -p 3100` (or set `CITY_URL`). |
+| `../docs/audit/` | ALL_BUGS_AND_ROOT_CAUSES (G1–G23, T1–T17), LIVE_GAMEPLAY_AUDIT (baseline vs after-fix-2 vs after-fix-3), MASTER_PROMPT_COMPLIANCE_MATRIX (built from `tools/compliance/matrix.mjs` by `tools/build-compliance-matrix.mjs`) |
+| `../docs/architecture/` (reconstruction) | WORLD_RECONSTRUCTION (gap to the 8 km world and a plan), CITY_DISTRICT_ARCHITECTURE, BUILDING_ARCHITECTURE, WORLD_STREAMING, VEHICLE_LIFECYCLE, VEHICLE_PHYSICS, MOTORCYCLE_PHYSICS |
+| `../docs/testing/` (reconstruction) | COMPLETE_TEST_CASE_MATRIX (TC-01..40), VEHICLE_VISIBILITY_REPORT, VISUAL_REGRESSION_REPORT, REAL_GAMEPLAY_TEST_REPORT, SUSTAINED_PERFORMANCE_REPORT, FINAL_ACCEPTANCE_REPORT |
+| Long-run tools | `tools/world-play-audit.mjs` (20-cycle live audit, ~2–2.5 h, `ENTER_CYCLES`), `tools/world-seat-shots.mjs`, `tools/world-ground-check.mjs`, `tools/world-sustained-fps.mjs` (`MINUTES`), `tools/sample-machine-counters.ps1`, `tools/visual-diff.mjs`, `tools/measure-vehicle-anchors.mjs` |
 
 ## How to use this memory (for agents)
 

@@ -4,6 +4,28 @@ Rolling log of notable changes made across coding-agent sessions. Not a
 replacement for `git log` — this is for the *why*/context behind changes that
 git history alone won't show. Append newest entry at the top.
 
+## 2027-01-02: reconstruction pass, Phases 0–1 (PR #16)
+
+Details: `docs/FINAL_DELIVERY_REPORT.md` "Reconstruction pass"; bugs `docs/audit/ALL_BUGS_AND_ROOT_CAUSES.md`.
+
+- **Lifecycle and visibility**: seated IK driver, animated enter/exit, exit camera aim, reach to the
+  body (`vehicleReach.ts`), walk round the body (`approachPath.ts`), measured hood camera,
+  vehicles on the terrain (`vehicleGround.ts`, visual only).
+- **City edge** (`cityBoundary.ts`): the edge is a wall for the whole body; it used to clamp the
+  centre and keep the speed (a truck read 17 m/s while still). Exit spots live in `exitSpot.ts`.
+- **`compileSafely`** replaces three's `compileAsync` (it throws when a region unmounts mid-compile
+  and never settles, holding the governor).
+- **Governor ceiling** honours `gpuQualityCeiling`: the UHD 620 used to step up to MEDIUM after
+  30 min of headroom (26 FPS).
+- **Tools**: `world-play-audit` (20 cycles, exit-refusal fields, `getOut()`), `world-seat-shots`,
+  `world-ground-check`, `world-sustained-fps`, `sample-machine-counters.ps1`, `visual-diff`,
+  `measure-vehicle-anchors`, compliance matrix builder.
+- **Mistakes to avoid**
+  - Check `git log -- <file>` before writing a "new" deliverable: RENDERING_PIPELINE.md already
+    existed and was nearly overwritten.
+  - Don't run lint/tests/builds during a sustained FPS run; they skew it.
+  - The audit's circuit legs measure the bot (straight-line steering), not the driving.
+
 ## 2027-01-01: open-world v2, third pass (PR #16 review)
 
 Details are in `docs/FINAL_DELIVERY_REPORT.md` under "Third pass".

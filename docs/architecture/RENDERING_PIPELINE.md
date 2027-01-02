@@ -184,10 +184,20 @@ Totals over the 38 rows:
 1. Pauses the frame loop from a layout effect and clears R3F's pending frames.
 2. Waits for texture decodes. `ImageBitmapLoader` decodes off the main thread.
 3. Pre-uploads textures in batches of four, yielding between batches.
-4. Calls `gl.compileAsync(scene, camera)`, which uses `KHR_parallel_shader_compile`. When the composer is active it compiles against a HalfFloat target, because the program key depends on the output colour space.
+4. Calls `compileSafely(gl, scene, camera)` (`src/engine/rendering/compileSafely.ts`), which issues every program at once and, with `KHR_parallel_shader_compile`, lets the driver build them on its own threads. When the composer is active it compiles against a HalfFloat target, because the program key depends on the output colour space.
 5. Resumes the loop and sets `performanceRuntime.shadersReady`.
 
 A 25 s safety timeout resumes rendering if the compile promise never
 settles. Streamed regions compile their own programs before they appear.
+
+Both paths use `compileSafely` instead of three's `compileAsync`. three's
+poll reads `currentProgram.isReady()` of every material; when the player
+walks away from an interior before its shaders are ready, the materials
+are disposed, that read throws from a timer and the promise never
+settles. The compile counter then stayed raised, holding the resolution
+governor for the rest of the session (G23 in
+`docs/audit/ALL_BUGS_AND_ROOT_CAUSES.md`). `compileSafely` counts a
+material whose program is gone as done, and a streamed region cancels its
+wait when it unmounts.
 `DynamicResolution` and the `QualityGovernor` hold while anything is
 compiling.

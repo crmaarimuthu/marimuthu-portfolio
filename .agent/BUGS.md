@@ -5,6 +5,17 @@ this file tracks limitations-by-design and documentation drift, not a live
 issue tracker. Add real bugs here as they're found, with repro + file
 reference.
 
+## Open defects from the live play audit (2027-01-02)
+
+Full register with root causes: `docs/audit/ALL_BUGS_AND_ROOT_CAUSES.md`.
+
+- **G21**: one refused bike exit in the after-fix-3 audit (cycle 14); not reproduced by hand. The audit now logs `exitBlocked`/`exitPending`/speed on a refused exit.
+- **G22**: with a wall behind the driven vehicle, the squeezed chase boom (`squeezeBoom`) can put the lens at or in the body box (22 samples in 24,128). The minimum boom does not respect the driven body.
+- **G8**: LOW at night is still dark (13.5/255).
+- **G11**: the earlier 18.7 FPS end-of-run result; cause not established (`docs/testing/SUSTAINED_PERFORMANCE_REPORT.md`).
+- The driving model is planar: vehicles sit on and tilt with the terrain visually (`vehicleGround.ts`), but there are no slope forces or suspension.
+- **Pitfall**: three 0.185 `compileAsync` throws from a timer when a material is disposed mid-compile; use `compileSafely` (`src/engine/rendering/compileSafely.ts`).
+
 ## By-design limitations
 
 - **Only 2 avatar meshes** (Renderpeople free tier) for player + all 10 NPCs

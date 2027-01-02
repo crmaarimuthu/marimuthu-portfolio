@@ -3,6 +3,73 @@
 - **Branch:** `feature/aaa-open-world-portfolio-v2`, based on `main@54d2925`. It is pushed with pull request #16 to `main` and is **not merged**.
 - **Test machine:** all verification ran on one laptop with an Intel UHD 620, in Chrome on Windows 11. HIGH and ULTRA run at 2–6 FPS there, so they were used for screenshots only.
 
+## Reconstruction pass (AAA open-world master prompt)
+
+**What this pass covers:** Phase 0 (a live audit with real input) and Phase 1 (player and
+vehicle visibility, the camera, the vehicle lifecycle) of the master prompt.
+
+**Not started:** Phases 2–15, which include:
+
+- the 8 km world, 15 districts and 500–1,000 buildings
+- city-wide streaming and highways
+
+The world is still 320 m × 320 m with 52 procedural buildings. `docs/architecture/WORLD_RECONSTRUCTION.md`
+records the gap and a plan. `docs/testing/FINAL_ACCEPTANCE_REPORT.md` checks each acceptance criterion;
+most are not met or only partly met.
+
+**Done and verified**
+
+- **Live audit.** Three sessions with real keyboard and mouse input: 16, 147 and 127 minutes, the
+  last two with 20 enter/drive/exit cycles per vehicle (`docs/audit/LIVE_GAMEPLAY_AUDIT.md`).
+  - Hidden driver: 1,230 samples in the baseline, 0 afterwards.
+  - Camera inside the player: 69 samples in the baseline, 0 afterwards.
+  - Vehicle entries: 102 of 160 in after-fix-2, 130 of 160 in after-fix-3.
+- **Vehicle lifecycle.** ON_FOOT → APPROACHING → ENTERING → DRIVING → EXITING → ON_FOOT, with a
+  seated, IK-posed driver: hands and feet at 0 mm in 8 of 8 vehicles.
+- **Getting in.** Reach is to the body, not the centre, so the trucks can be entered from the
+  tailgate, and the walk to the door goes round the body.
+- **Cameras.**
+  - The chase boom respects obstacle height and walls.
+  - After getting out, the camera aims at the player.
+  - The hood camera is measured per model.
+- **Vehicles on the terrain.** They sit on the hills and the beach. This is visual only: the
+  driving model is planar, with no slope forces or suspension.
+- **City edge.**
+  - The edge stops the whole body and its speed: a truck used to sit there reporting 17 m/s.
+  - There is always an exit spot beside a long truck.
+- **Page errors fixed:**
+  - the portfolio hero animation: about 57 errors a second (G12)
+  - an interior unmounting mid-compile (G23)
+- **Quality governor.** It no longer steps up past the GPU's measured ceiling. On the UHD 620 it
+  reached MEDIUM after 30 minutes and dropped to 26 FPS (G24).
+- **Sustained performance, on LOW:**
+  - two 60-minute fixed-view runs with CPU and GPU counters: on the final build 36.1–60.4 FPS a minute, mean 53.7, resources flat
+  - seven browser-suite runs: 32.2–50.9 FPS settled
+  - The earlier 18.7 FPS result was not reproduced, and its cause is not established.
+  - The GPU's 3D engine was saturated, and the CPU ran at a median 66 % of its base clock under a
+    firmware limit. No temperature was readable, so no thermal claim is made.
+- **Tests.**
+  - `npm run test`: 70 files, 560 tests.
+  - `npm run test:world`: 48 of 48, 1 skipped.
+  - Each defect fixed in this pass has a regression test (`docs/testing/COMPLETE_TEST_CASE_MATRIX.md`).
+
+**Open**
+
+- G21: one refused bike exit, not reproduced.
+- G22: the chase lens reaches the vehicle body when a wall squeezes the boom.
+- G8: LOW night is dark.
+- G11: the cause of the earlier 18.7 FPS.
+- The 20-cycle audit has not been repeated on the final build.
+
+**Documents**
+
+- `docs/audit/`: LIVE_GAMEPLAY_AUDIT, ALL_BUGS_AND_ROOT_CAUSES, MASTER_PROMPT_COMPLIANCE_MATRIX (.md, .json)
+- `docs/architecture/`: WORLD_RECONSTRUCTION, CITY_DISTRICT_ARCHITECTURE, BUILDING_ARCHITECTURE,
+  WORLD_STREAMING, VEHICLE_LIFECYCLE, VEHICLE_PHYSICS, MOTORCYCLE_PHYSICS, RENDERING_PIPELINE
+- `docs/testing/`: COMPLETE_TEST_CASE_MATRIX, VEHICLE_VISIBILITY_REPORT, REAL_GAMEPLAY_TEST_REPORT,
+  VISUAL_REGRESSION_REPORT, SUSTAINED_PERFORMANCE_REPORT, FINAL_ACCEPTANCE_REPORT
+- `assets/ASSET_LICENSES.md`: no new assets in this pass
+
 ## Third pass (PR #16 follow-up)
 
 This pass worked through the review of PR #16: realistic vehicles, mocap
