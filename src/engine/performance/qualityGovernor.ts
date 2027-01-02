@@ -1,4 +1,4 @@
-import type { QualityLevel } from "@/config/quality";
+import { gpuQualityCeiling, type QualityLevel } from "@/config/quality";
 
 const ORDER: QualityLevel[] = ["LOW", "MEDIUM", "HIGH", "ULTRA"];
 
@@ -102,8 +102,30 @@ export class QualityGovernor {
  * Highest tier the governor may climb to from an auto-detected start: one
  * above the detected tier (the detection is conservative on purpose), and
  * ULTRA only if detection already said HIGH or better.
+ *
+ * A GPU class with a measured ceiling (`gpuQualityCeiling`) caps the climb
+ * too. Without it, LOW on an Intel UHD 620 had enough headroom after 30
+ * minutes to step up to MEDIUM, which that GPU cannot sustain: two minutes
+ * at 26–32 FPS (p95 117 ms) before it stepped back, and MEDIUM's textures,
+ * programs and about 70 MB of heap kept for the rest of the session
+ * (docs/testing/SUSTAINED_PERFORMANCE_REPORT.md).
  */
-export function governorCeiling(detected: QualityLevel): QualityLevel {
+export function governorCeiling(detected: QualityLevel, gpuRenderer?: string | null): QualityLevel {
   const i = ORDER.indexOf(detected);
-  return ORDER[Math.min(i + 1, ORDER.length - 1)];
+  const climb = Math.min(i + 1, ORDER.length - 1);
+  const gpu = gpuQualityCeiling(gpuRenderer);
+  // Never below the detected tier: the governor starts there.
+  const cap = gpu ? Math.max(i, ORDER.indexOf(gpu)) : climb;
+  return ORDER[Math.min(climb, cap)];
+}
+
+/** The unmasked GPU name of a WebGL context, or null when the browser hides it. */
+export function contextRenderer(ctx: WebGLRenderingContext | WebGL2RenderingContext | null): string | null {
+  try {
+    const ext = ctx?.getExtension("WEBGL_debug_renderer_info");
+    const value = ext ? ctx!.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null;
+    return typeof value === "string" ? value : null;
+  } catch {
+    return null;
+  }
 }

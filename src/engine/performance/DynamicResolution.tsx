@@ -5,7 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useAppStore } from "@/state/useAppStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import type { QualityLevel } from "@/config/quality";
-import { QualityGovernor, governorCeiling } from "./qualityGovernor";
+import { QualityGovernor, contextRenderer, governorCeiling } from "./qualityGovernor";
 
 export const performanceRuntime = {
   fps: 60, frameMs: 16.7, renderScale: 1, autoDowngrades: 0, autoUpgrades: 0, qualityCeiling: "" as QualityLevel | "",
@@ -35,6 +35,7 @@ export function nextRenderScale(scale: number, frameMs: number, targetMs: number
  */
 export function DynamicResolution({ baseDpr, minScale, level }: { baseDpr: number; minScale: number; level: QualityLevel }) {
   const setDpr = useThree((s) => s.setDpr);
+  const gl = useThree((s) => s.gl);
   const ema = useRef(16.7);
   const scale = useRef(1);
   const clock = useRef(0);
@@ -65,7 +66,7 @@ export function DynamicResolution({ baseDpr, minScale, level }: { baseDpr: numbe
     const app = useAppStore.getState();
     if (app.qualityOverridden) { governor.current = null; return; }
     if (!governor.current) {
-      governor.current = new QualityGovernor(level, governorCeiling(level));
+      governor.current = new QualityGovernor(level, governorCeiling(level, contextRenderer(gl.getContext())));
       performanceRuntime.qualityCeiling = governor.current.ceiling;
     }
     const g = governor.current;

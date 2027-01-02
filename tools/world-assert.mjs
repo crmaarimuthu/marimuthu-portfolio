@@ -148,6 +148,11 @@ if (ce?.ran) {
 }
 if (r.portfolio) check("portfolio page has no console errors", r.portfolio.errors === 0, `${r.portfolio.errors} errors ${(r.portfolio.sample ?? []).join(" | ").slice(0, 200)}`);
 check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
+// G24: a GPU with a measured ceiling caps the adaptive governor (UHD 620 stepped up to MEDIUM).
+if (r.quality === "auto" && /intel.*(hd|uhd) graphics/i.test(r.gpu ?? "")) {
+  check("the quality governor stays at LOW on a pre-Xe Intel GPU", r.finalPerformance?.qualityCeiling === "LOW" && (r.finalPerformance?.autoUpgrades ?? 0) === 0,
+    JSON.stringify({ ceiling: r.finalPerformance?.qualityCeiling, upgrades: r.finalPerformance?.autoUpgrades }));
+}
 check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);
 
 for (const x of results) console.log(`${x.ok ? "PASS" : "FAIL"}  ${x.name}  (${x.detail})`);

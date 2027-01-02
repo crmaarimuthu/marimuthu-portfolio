@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { QualityGovernor, governorCeiling } from "./qualityGovernor";
+import { QualityGovernor, contextRenderer, governorCeiling } from "./qualityGovernor";
 
 const base = { dt: 0.75, renderScale: 1, minScale: 0.6, targetMs: 1000 / 58, held: false };
 
@@ -59,5 +59,27 @@ describe("QualityGovernor", () => {
     expect(governorCeiling("LOW")).toBe("MEDIUM");
     expect(governorCeiling("HIGH")).toBe("ULTRA");
     expect(governorCeiling("ULTRA")).toBe("ULTRA");
+  });
+
+  it("a GPU with a measured ceiling caps the climb (regression: UHD 620 stepped up to MEDIUM)", () => {
+    const uhd = "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)";
+    expect(governorCeiling("LOW", uhd)).toBe("LOW");
+    // A user who chose MEDIUM on that GPU is not pushed below their start.
+    expect(governorCeiling("MEDIUM", uhd)).toBe("MEDIUM");
+    // Iris Xe may climb from LOW to MEDIUM, not beyond.
+    expect(governorCeiling("LOW", "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11)")).toBe("MEDIUM");
+    expect(governorCeiling("MEDIUM", "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11)")).toBe("MEDIUM");
+    // Unknown GPU: one tier up, as before.
+    expect(governorCeiling("LOW", null)).toBe("MEDIUM");
+    expect(governorCeiling("HIGH", "Some Future GPU")).toBe("ULTRA");
+  });
+
+  it("never steps LOW up on a UHD 620, however long it has headroom", () => {
+    const g = new QualityGovernor("LOW", governorCeiling("LOW", "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11)"));
+    expect(run(g, 3600, { frameMs: 12, targetMs: 1000 / 30 })).toEqual([]);
+  });
+
+  it("reads no renderer from a missing context", () => {
+    expect(contextRenderer(null)).toBeNull();
   });
 });
