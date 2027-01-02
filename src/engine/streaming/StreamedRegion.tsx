@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { RegionStreamer } from "./streaming";
 import { playerAgent } from "@/world/city/cityAgents";
 import { performanceRuntime } from "@/engine/performance/DynamicResolution";
+import { compileSafely } from "@/engine/rendering/compileSafely";
 
 /** Read-only streaming stats for the debug bridge and the browser checks. */
 export const streamingRuntime = {
@@ -78,10 +79,11 @@ function CompileGate({ children }: { children: ReactNode }) {
     // compile() walks visible objects only, so hide the group after the
     // synchronous part of the call has collected its materials.
     performanceRuntime.compiling++;
-    const pending = gl.compileAsync(g, camera, scene);
+    // Not gl.compileAsync: its poll throws if the region unmounts mid-compile.
+    const pending = compileSafely(gl, g, camera, scene);
     gl.setRenderTarget(previous);
     g.visible = false;
-    pending.catch(() => undefined).finally(() => {
+    void pending.promise.finally(() => {
       performanceRuntime.compiling = Math.max(0, performanceRuntime.compiling - 1);
       target?.dispose();
       if (cancelled) return;
@@ -90,6 +92,7 @@ function CompileGate({ children }: { children: ReactNode }) {
     });
     return () => {
       cancelled = true;
+      pending.cancel();
     };
   }, [gl, camera, scene]);
   return <group ref={group}>{children}</group>;

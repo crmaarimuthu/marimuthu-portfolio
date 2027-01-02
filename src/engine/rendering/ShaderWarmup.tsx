@@ -4,6 +4,7 @@ import { useLayoutEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { performanceRuntime } from "@/engine/performance/DynamicResolution";
+import { compileSafely } from "./compileSafely";
 import { surfaceTexturesSettled } from "@/engine/materials/materialLibrary";
 import { useAppStore } from "@/state/useAppStore";
 
@@ -75,7 +76,7 @@ export function ShaderWarmup({ offscreenHalfFloat }: { offscreenHalfFloat: boole
       const target = offscreenHalfFloat ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null;
       if (target) gl.setRenderTarget(target);
       // Programs are keyed on the target the composer renders into.
-      const pending = gl.compileAsync(scene, camera).catch(() => undefined);
+      const pending = compileSafely(gl, scene, camera).promise;
       // compileAsync captures the target synchronously while it creates programs.
       gl.setRenderTarget(previous);
       performanceRuntime.compileIssuedMs = Math.round(performance.now() - t0);
