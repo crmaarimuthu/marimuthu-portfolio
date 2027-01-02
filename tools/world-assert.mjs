@@ -130,6 +130,15 @@ if (lc) {
 } else {
   check("lifecycle scenario ran", false, "missing");
 }
+const tg = r.scenarios?.tailgate;
+if (tg?.ran) {
+  check("E at a long truck's tailgate gets in (reach to the body)", tg.drivingId === "street-delivery", JSON.stringify({ centreDistance: tg.centreDistance, drivingId: tg.drivingId, phase: tg.phase }));
+  check("the walk to the door goes round the body, not through it", tg.sawApproach && tg.minGap !== null && tg.minGap > 0.1, JSON.stringify({ minGap: tg.minGap }));
+  check("and gets out again", tg.exitedPhase === "ON_FOOT", String(tg.exitedPhase));
+} else {
+  check("tailgate scenario ran", false, "missing (needs vehiclePose in the debug bridge)");
+}
+if (r.portfolio) check("portfolio page has no console errors", r.portfolio.errors === 0, `${r.portfolio.errors} errors ${(r.portfolio.sample ?? []).join(" | ").slice(0, 200)}`);
 check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
 check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);
 

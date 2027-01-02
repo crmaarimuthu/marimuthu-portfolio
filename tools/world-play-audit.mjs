@@ -62,8 +62,9 @@ if (process.env.QUALITY) {
   await page.addInitScript((q) => { try { localStorage.setItem("portfolio.qualityOverride", q); } catch { /* ignore */ } }, process.env.QUALITY);
 }
 const consoleErrors = [];
-page.on("pageerror", (e) => consoleErrors.push(String(e?.message || e)));
-page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+let consoleErrorCount = 0;
+page.on("pageerror", (e) => { consoleErrorCount++; if (consoleErrors.length < 50) consoleErrors.push(String(e?.stack || e?.message || e).slice(0, 600)); });
+page.on("console", (m) => { if (m.type() === "error") { consoleErrorCount++; if (consoleErrors.length < 50) consoleErrors.push(m.text()); } });
 
 const report = {
   when: new Date().toISOString(), quality: process.env.QUALITY || "auto", base,
@@ -100,7 +101,7 @@ async function sampleOnce() {
     const names = ["player"];
     if (driving) names.push(`vehicle:${driving}`);
     const vis = d.visibility(names);
-    return { driving, mode: s.camera.mode, paused: s.game.paused, mapOpen: s.game.mapOpen, vis, speed: s.vehicle.speed,
+    return { driving, lifecycle: s.lifecycle?.phase ?? null, mode: s.camera.mode, paused: s.game.paused, mapOpen: s.game.mapOpen, vis, speed: s.vehicle.speed,
       cam: s.camera.position, player: { x: s.player.x, z: s.player.z, y: s.player.y } };
   }).catch(() => null);
   if (!r || r.paused || r.mapOpen) return;
@@ -134,7 +135,8 @@ async function sampleOnce() {
     const p = r.vis.player;
     // A driver or rider should be seen in (or on) the vehicle.
     if (!p || !p.visible) issues.push("no-visible-driver");
-    else if (v) {
+    // While getting in or out the driver is meant to be beside the vehicle.
+    else if (v && (r.lifecycle === null || r.lifecycle === "DRIVING")) {
       const dx = p.center[0] - v.center[0], dz = p.center[2] - v.center[2];
       if (Math.hypot(dx, dz) > Math.max(v.size[0], v.size[2]) * 0.6) issues.push("driver-not-in-vehicle");
     }
@@ -358,9 +360,10 @@ async function onFoot() {
   }
   await walkTo(0, -4, { tol: 1.2, label: "plaza" });
   for (const [name, keys, min] of [["run", ["KeyW"], 3.0], ["sprint", ["KeyW", "ShiftLeft"], 5.0], ["walk (Alt)", ["KeyW", "AltLeft"], 1.0]]) {
-    // Face +x along the plaza (walk in from the west): the gait runs used to
-    // start in whatever direction the last walk left the camera, and sprint
-    // (about 8 m in 1.6 s) ran into a wall in both earlier audits.
+    // A fresh approach from the west before each gait: the runs used to
+    // start in whatever direction the previous one left the camera, and
+    // sprint (about 8 m in 1.6 s) ran into a wall in both earlier audits.
+    // The end position and, if stopped, the walls touched are recorded.
     await walkTo(-4, -4, { tol: 1.2, label: "plaza-west" });
     await walkTo(0, -4, { tol: 1.2, label: "plaza" });
     await setKeys(new Set(keys));
@@ -417,15 +420,22 @@ async function vehicleRun(v, cycle) {
   const result = (report.vehicles[v.id] ??= { entries: 0, exits: 0, drives: [], failures: [] });
   // Routine frames for the first and last cycle only (anomaly frames are always kept).
   const keep = cycle === 0 || cycle === ENTER_CYCLES - 1;
-  const left = { x: Math.cos(v.h), z: -Math.sin(v.h) };
-  const side = { x: v.x + left.x * 2.6, z: v.z + left.z * 2.6 };
-  const cur = await state();
-  // The parked position drifts once a vehicle has been driven: use the live one.
-  const live = await page.evaluate((id) => window.__WORLD_DEBUG__.visibility([`vehicle:${id}`])[`vehicle:${id}`], v.id);
-  if (live) { side.x = live.center[0] + left.x * 2.6; side.z = live.center[2] + left.z * 2.6; }
+  // A driven vehicle is parked wherever the last run left it, at any
+  // heading: stand beside its live pose (older builds: the placement).
+  const pose = await page.evaluate((id) => window.__WORLD_DEBUG__.vehiclePose?.(id) ?? null, v.id)
+    ?? { x: v.x, z: v.z, heading: v.h, halfWidth: 1, halfLength: 2.3 };
+  const beside = (sign) => {
+    const off = sign * (pose.halfWidth + 1.1);
+    return { x: pose.x + off * Math.cos(pose.heading), z: pose.z - off * Math.sin(pose.heading) };
+  };
+  const side = beside(1);
   let reached = await walkTo(side.x, side.z, { sprint: true, tol: 0.9, label: v.id });
-  if (!reached) { await recoverTo(side.x, side.z); reached = true; }
-  void cur;
+  if (!reached) {
+    // The driver's side may face a wall: try the other flank on foot first.
+    const other = beside(-1);
+    reached = await walkTo(other.x, other.z, { sprint: true, tol: 0.9, label: v.id + ":other-side" });
+    if (!reached) { await recoverTo(side.x, side.z); reached = true; }
+  }
   const near = await page.evaluate(() => window.__WORLD_DEBUG__.visibility(["player"]).player);
   if (keep) await shot(`veh-${v.id}-${cycle}-approach`);
   await tap("KeyE");
@@ -586,6 +596,7 @@ try {
 } finally {
   sampling = false;
   report.consoleErrors = consoleErrors.slice(0, 50);
+  report.consoleErrorCount = consoleErrorCount;
   saveReport();
   await context.close();
   await browser.close();

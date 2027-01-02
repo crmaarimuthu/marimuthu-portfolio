@@ -304,6 +304,49 @@ if (hasDebug) {
   lifecycle.exited = await see(["player", "vehicle:my-car"]);
   lifecycle.counts = (await debugState())?.lifecycle ?? null;
   report.scenarios.lifecycle = lifecycle;
+
+  // Long vehicle from the tailgate: reach is to the body (6.6 m truck, more
+  // than 3.2 m from its centre here) and the walk goes round the corner.
+  const tail = { ran: false };
+  const pose = await page.evaluate(() => window.__WORLD_DEBUG__.vehiclePose?.("street-delivery") ?? null);
+  if (pose) {
+    tail.ran = true;
+    const back = pose.halfLength + 1.0;
+    const fx = Math.sin(pose.heading), fz = Math.cos(pose.heading);
+    const start = { x: pose.x - fx * back, z: pose.z - fz * back };
+    tail.centreDistance = +Math.hypot(start.x - pose.x, start.z - pose.z).toFixed(2);
+    await page.evaluate(([a, b, h]) => window.__WORLD_DEBUG__.teleport(a, b, h), [start.x, start.z, pose.heading]);
+    await page.waitForTimeout(2500);
+    await page.keyboard.press("KeyE");
+    // Smallest gap between the walking player and the body (vehicle-local box test).
+    let minGap = Infinity, sawApproach = false;
+    const t0 = Date.now();
+    let st = await debugState();
+    while (Date.now() - t0 < 8000 && st?.lifecycle?.phase !== "DRIVING") {
+      if (st?.lifecycle?.phase === "APPROACHING") {
+        sawApproach = true;
+        const dx = st.player.x - pose.x, dz = st.player.z - pose.z;
+        const c = Math.cos(pose.heading), sn = Math.sin(pose.heading);
+        const lx = dx * c - dz * sn, lz = dx * sn + dz * c;
+        const gap = Math.hypot(Math.max(0, Math.abs(lx) - pose.halfWidth), Math.max(0, Math.abs(lz) - pose.halfLength));
+        minGap = Math.min(minGap, gap);
+      }
+      await page.waitForTimeout(40);
+      st = await debugState();
+    }
+    tail.sawApproach = sawApproach;
+    tail.minGap = Number.isFinite(minGap) ? +minGap.toFixed(3) : null;
+    tail.drivingId = st?.vehicle?.drivingId ?? null;
+    tail.phase = st?.lifecycle?.phase ?? null;
+    if (tail.drivingId) {
+      await page.waitForTimeout(400);
+      await page.keyboard.press("KeyE");
+      const t1 = Date.now();
+      while (Date.now() - t1 < 6000 && (await debugState())?.lifecycle?.phase !== "ON_FOOT") await page.waitForTimeout(100);
+      tail.exitedPhase = (await debugState())?.lifecycle?.phase ?? null;
+    }
+  }
+  report.scenarios.tailgate = tail;
   const s0 = await debugState();
   systems.audio = s0.audio;
   // Mean traffic speed over 3 s: a single instant can catch every car at a
@@ -388,6 +431,14 @@ await page.waitForTimeout(14000);
 report.settled = await frameStats(180);
 report.consoleErrors = consoleErrors.slice(0, 30);
 report.finalPerformance = await page.evaluate(() => window.__WORLD_DEBUG__?.state?.().performance ?? null);
+// The portfolio home page (HeroScene): a negative-speed path phase used to
+// throw ~57 times a second there (docs/audit/ALL_BUGS_AND_ROOT_CAUSES.md G12).
+{
+  const before = consoleErrors.length;
+  await page.goto(new URL("/", url).href, { waitUntil: "load" });
+  await page.waitForTimeout(8000);
+  report.portfolio = { errors: consoleErrors.length - before, sample: consoleErrors.slice(before, before + 3) };
+}
 writeFileSync(join(outDir, "metrics.json"), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 await browser.close();

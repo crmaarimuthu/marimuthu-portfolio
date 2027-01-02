@@ -1,0 +1,655 @@
+{
+  "when": "2027-01-02T01:26:34.641Z",
+  "quality": "auto",
+  "errors": [],
+  "results": [
+    {
+      "id": "my-car",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.464,
+        "shoulderR": 0.462,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            14.72,
+            0.66,
+            -9.84
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            14.03,
+            0.54,
+            -9.68
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": 22.46063387197775,
+          "y": 1.359,
+          "z": -14.363253407001661
+        },
+        "vehicle": [
+          21.28,
+          -13.66,
+          2.107
+        ]
+      },
+      "exitMs": 1533,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": 2.11,
+        "position": {
+          "x": 17.83577742111976,
+          "y": 2.61110541139878,
+          "z": -13.348004059870167
+        },
+        "player": [
+          21.15,
+          -15.69
+        ],
+        "vehicle": [
+          21.66,
+          -13.89
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.41
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "my-bike",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.486,
+        "shoulderR": 0.481,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            14.24,
+            0.89,
+            -9.44
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            14.13,
+            0.56,
+            -9.34
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": 28.477157361227107,
+          "y": 1.22,
+          "z": -11.11478308934745
+        },
+        "vehicle": [
+          28.25,
+          -11.08,
+          1.731
+        ]
+      },
+      "exitMs": 1454,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": 1.74,
+        "position": {
+          "x": 34.96656140935801,
+          "y": 2.6083272767635934,
+          "z": -10.594753729349911
+        },
+        "player": [
+          38.9,
+          -11.59
+        ],
+        "vehicle": [
+          38.87,
+          -12.8
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.28
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-taxi",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.463,
+        "shoulderR": 0.461,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            -25.77,
+            0.7,
+            -2.45
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            -25.99,
+            0.78,
+            -2
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": -19.515694383274766,
+          "y": 1.321,
+          "z": -5.513033068939001
+        },
+        "vehicle": [
+          -20.2,
+          -5.14,
+          2.072
+        ]
+      },
+      "exitMs": 1764,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": 2.07,
+        "position": {
+          "x": -20.207908658145545,
+          "y": 2.608838705774109,
+          "z": -6.353877377377465
+        },
+        "player": [
+          -16.82,
+          -8.58
+        ],
+        "vehicle": [
+          -15.98,
+          -7.45
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.38
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-suv",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.462,
+        "shoulderR": 0.46,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            -13.76,
+            0.81,
+            -2.44
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            -14.09,
+            0.9,
+            -1.92
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": -7.335047165260445,
+          "y": 1.465,
+          "z": -5.6069869461093536
+        },
+        "vehicle": [
+          -8.14,
+          -5.16,
+          2.081
+        ]
+      },
+      "exitMs": 1799,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": 2.08,
+        "position": {
+          "x": -8.433391240687943,
+          "y": 2.6084745198254904,
+          "z": -6.287557881261481
+        },
+        "player": [
+          -5.06,
+          -8.54
+        ],
+        "vehicle": [
+          -4.27,
+          -7.32
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.32
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-police",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.462,
+        "shoulderR": 0.46,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            13.96,
+            0.71,
+            -0.46
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            14.21,
+            0.87,
+            -0.96
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": 5.535286261588986,
+          "y": 1.331,
+          "z": 3.8651102762518406
+        },
+        "vehicle": [
+          6.25,
+          3.44,
+          -1.035
+        ]
+      },
+      "exitMs": 1878,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": -1.04,
+        "position": {
+          "x": 4.1273662649093,
+          "y": 2.7288064045128024,
+          "z": 5.933350403527671
+        },
+        "player": [
+          0.82,
+          8.27
+        ],
+        "vehicle": [
+          -0.04,
+          7.17
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.37
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-van",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.462,
+        "shoulderR": 0.46,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            26.77,
+            1.04,
+            -0.23
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            27.89,
+            1.28,
+            -1.13
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": 20.309191956538996,
+          "y": 1.69,
+          "z": 3.504483078193837
+        },
+        "vehicle": [
+          22.13,
+          2.4,
+          -1.026
+        ]
+      },
+      "exitMs": 1930,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": -1.48,
+        "position": {
+          "x": 21.705510206273406,
+          "y": 2.6098372917381294,
+          "z": 6.041872204314922
+        },
+        "player": [
+          17.71,
+          6.74
+        ],
+        "vehicle": [
+          17.71,
+          5.08
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.28
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-truck",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.462,
+        "shoulderR": 0.46,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            -6.29,
+            0.88,
+            46.04
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            -6.86,
+            0.96,
+            46.49
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": -3.8226023622440826,
+          "y": 1.544,
+          "z": 45.98327301160475
+        },
+        "vehicle": [
+          -4.69,
+          46.1,
+          1.7
+        ]
+      },
+      "exitMs": 1688,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": 1.7,
+        "position": {
+          "x": -6.610447211967346,
+          "y": 2.609580528042022,
+          "z": 45.28116508292426
+        },
+        "player": [
+          -2.64,
+          44.44
+        ],
+        "vehicle": [
+          -2.34,
+          45.79
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.41
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-delivery",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "reach": {
+        "handL": 0,
+        "handR": 0,
+        "footL": 0,
+        "footR": 0,
+        "shoulderL": 0.461,
+        "shoulderR": 0.459,
+        "arm": 0.525
+      },
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            5.1,
+            1.28,
+            58.79
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            7.56,
+            1.64,
+            57.86
+          ],
+          "cameraInside": false
+        }
+      },
+      "hood": {
+        "mode": "hood",
+        "lens": {
+          "x": 1.5990296722070398,
+          "y": 1.8439322813012382,
+          "z": 60.15288263589018
+        },
+        "vehicle": [
+          4.83,
+          58.92,
+          -1.205
+        ]
+      },
+      "exitMs": 1306,
+      "exitCamera": {
+        "blockers": {
+          "safe": 1,
+          "blockers": []
+        },
+        "mode": "third",
+        "yaw": -1.2,
+        "position": {
+          "x": 6.556628658549625,
+          "y": 2.7303208089554047,
+          "z": 56.18966679830734
+        },
+        "player": [
+          2.89,
+          57.94
+        ],
+        "vehicle": [
+          5.46,
+          58.67
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.43
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    }
+  ]
+}

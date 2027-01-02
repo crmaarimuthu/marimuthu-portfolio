@@ -12,7 +12,7 @@ import { cameraRuntime } from "@/player/CameraController";
 import { safeCameraFraction } from "@/player/cameraCollision";
 import { isPointBlocked } from "@/world/office/collision";
 import { vehicleRuntime } from "@/vehicles/vehicleRuntime";
-import { vehicleCommands } from "@/vehicles/CityVehicles";
+import { PARKED_VEHICLE_WALLS, vehicleCommands } from "@/vehicles/CityVehicles";
 import { lifecycleRuntime } from "@/vehicles/lifecycleRuntime";
 import { environmentRuntime } from "./environment/environmentRuntime";
 import { useEnvironmentStore, type WeatherKind } from "@/state/useEnvironmentStore";
@@ -55,6 +55,8 @@ declare global {
       visibility: (names: string[]) => Record<string, VisibilityReport | null>;
       /** Active walls overlapping a circle (x, z, radius): what a stuck player is stuck on. */
       wallsNear: (x: number, z: number, radius: number) => string[];
+      /** Live pose and body half-extents of a drivable vehicle (from its collision box). */
+      vehiclePose: (id: string) => { x: number; z: number; heading: number; halfWidth: number; halfLength: number } | null;
       /** Walls that shorten the current camera boom, nearest first. */
       cameraBlockers: () => { safe: number; blockers: { id: string; fraction: number; height?: number }[] };
     };
@@ -104,6 +106,11 @@ function probeVisibility(scene: THREE.Scene, camera: THREE.Camera, name: string)
   camera.updateMatrixWorld();
   target.updateWorldMatrix(true, true);
   probeBox.makeEmpty();
+  // The same meshes boxed in the target's own frame: "camera inside" is tested
+  // there. A world-axis box of a turned vehicle reaches well past its body, so
+  // a chase camera off a rear corner used to count as inside.
+  const localBox = new THREE.Box3();
+  const toTarget = new THREE.Matrix4().copy(target.matrixWorld).invert();
   // Only visible meshes count: a hidden LOD level or a hidden player must not widen the box.
   target.traverseVisible((o) => {
     const mesh = o as THREE.Mesh;
@@ -119,6 +126,7 @@ function probeVisibility(scene: THREE.Scene, camera: THREE.Camera, name: string)
       local = mesh.geometry.boundingBox!;
     }
     probeBox.union(local.clone().applyMatrix4(mesh.matrixWorld));
+    localBox.union(local.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(toTarget, mesh.matrixWorld)));
   });
   if (probeBox.isEmpty()) probeBox.setFromObject(target);
   probeMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -164,7 +172,7 @@ function probeVisibility(scene: THREE.Scene, camera: THREE.Camera, name: string)
   return {
     visible: effectivelyVisible(target),
     inFrustum: probeFrustum.intersectsBox(probeBox),
-    cameraInside: probeBox.containsPoint(camera.position),
+    cameraInside: localBox.isEmpty() ? probeBox.containsPoint(camera.position) : localBox.containsPoint(camera.position.clone().applyMatrix4(toTarget)),
     ndc: [+ndc.x.toFixed(3), +ndc.y.toFixed(3), +ndc.z.toFixed(4)],
     onScreen,
     screenCoverage: +cov.toFixed(4),
@@ -187,6 +195,10 @@ export function WorldDebugBridge() {
   const scene = useThree((s) => s.scene);
   useEffect(() => {
     window.__WORLD_DEBUG__ = {
+      vehiclePose: (id) => {
+        const box = PARKED_VEHICLE_WALLS.find((w) => w.id === "parked-" + id)?.oriented;
+        return box ? { x: box.cx, z: box.cz, heading: box.angle, halfWidth: box.halfX, halfLength: box.halfZ } : null;
+      },
       wallsNear: (x, z, radius) => cameraRuntime.boom.walls.filter((w) => isPointBlocked({ x, z }, radius, [w])).map((w) => w.id),
       cameraBlockers: () => {
         const b = cameraRuntime.boom;

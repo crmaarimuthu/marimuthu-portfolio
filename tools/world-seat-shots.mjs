@@ -64,6 +64,14 @@ for (const [id, x, z, h] of VEHICLES) {
   const vis = await page.evaluate((vid) => window.__WORLD_DEBUG__.visibility(["player", `vehicle:${vid}`]), id);
   await page.screenshot({ path: join(outDir, `seat-${id}-chase.jpg`), type: "jpeg", quality: 78 });
   await page.keyboard.up("KeyA"); await page.keyboard.up("KeyW");
+  // Hood camera (V: chase → far → hood → chase). The lens is measured per
+  // model; this frame shows whether it is above the bonnet or in the body.
+  await page.keyboard.press("KeyV"); await page.waitForTimeout(250);
+  await page.keyboard.press("KeyV"); await page.waitForTimeout(450);
+  const hoodState = await state();
+  await page.screenshot({ path: join(outDir, `seat-${id}-hood.jpg`), type: "jpeg", quality: 78 });
+  const hood = { mode: hoodState.camera.mode, lens: hoodState.camera.position, vehicle: [+hoodState.vehicle.x.toFixed(2), +hoodState.vehicle.z.toFixed(2), +hoodState.vehicle.heading.toFixed(3)] };
+  await page.keyboard.press("KeyV"); await page.waitForTimeout(300);
   // Stop and get out.
   // Get out while still rolling: the game brakes to a stop, then exits (GTA-style).
   await page.keyboard.press("KeyE");
@@ -84,6 +92,7 @@ for (const [id, x, z, h] of VEHICLES) {
   const r = {
     id, phaseWhenShot: drive.lifecycle?.phase, seat: drive.lifecycle?.seat, reach,
     driving: { player: vis.player && { visible: vis.player.visible, onScreen: vis.player.onScreen, center: vis.player.center }, vehicle: vis[`vehicle:${id}`] && { onScreen: vis[`vehicle:${id}`].onScreen, center: vis[`vehicle:${id}`].center, cameraInside: vis[`vehicle:${id}`].cameraInside } },
+    hood,
     exitMs, exitTrace: exitMs > 3000 ? exitTrace : undefined,
     exitCamera: { blockers, mode: exitState.camera.mode, yaw: +exitState.camera.yaw.toFixed(2), position: exitState.camera.position, player: [+exitState.player.x.toFixed(2), +exitState.player.z.toFixed(2)], vehicle: [+exitState.vehicle.x.toFixed(2), +exitState.vehicle.z.toFixed(2)] },
     exited: { player: after.player && { visible: after.player.visible, onScreen: after.player.onScreen, cameraInside: after.player.cameraInside, distance: after.player.distance }, vehicle: after[`vehicle:${id}`] && { visible: after[`vehicle:${id}`].visible, onScreen: after[`vehicle:${id}`].onScreen } },
