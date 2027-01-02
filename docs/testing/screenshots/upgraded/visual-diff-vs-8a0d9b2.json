@@ -1,0 +1,132 @@
+{
+  "before": "git 8a0d9b2:docs/testing/screenshots/upgraded",
+  "after": "docs/testing/screenshots/upgraded",
+  "rows": [
+    {
+      "name": "01-spawn.jpg",
+      "meanAbsDiff": 0.4,
+      "changedPct": 0,
+      "lumBefore": 68.4,
+      "lumAfter": 68.3
+    },
+    {
+      "name": "02-hold-D.jpg",
+      "meanAbsDiff": 5.5,
+      "changedPct": 4.4,
+      "lumBefore": 66.8,
+      "lumAfter": 67
+    },
+    {
+      "name": "03-hold-A.jpg",
+      "meanAbsDiff": 7.1,
+      "changedPct": 6.2,
+      "lumBefore": 67.7,
+      "lumAfter": 68.1
+    },
+    {
+      "name": "04-hold-W.jpg",
+      "meanAbsDiff": 8.1,
+      "changedPct": 7.4,
+      "lumBefore": 57.2,
+      "lumAfter": 57.5
+    },
+    {
+      "name": "05-hold-S.jpg",
+      "meanAbsDiff": 8.9,
+      "changedPct": 8.6,
+      "lumBefore": 68,
+      "lumAfter": 68.6
+    },
+    {
+      "name": "06-morning.jpg",
+      "meanAbsDiff": 10.6,
+      "changedPct": 11.6,
+      "lumBefore": 51.9,
+      "lumAfter": 51.9
+    },
+    {
+      "name": "07-sunset.jpg",
+      "meanAbsDiff": 6.3,
+      "changedPct": 7,
+      "lumBefore": 20.4,
+      "lumAfter": 20.4
+    },
+    {
+      "name": "08-night.jpg",
+      "meanAbsDiff": 9.1,
+      "changedPct": 7.8,
+      "lumBefore": 18.2,
+      "lumAfter": 18.3
+    },
+    {
+      "name": "09-rain.jpg",
+      "meanAbsDiff": 16.4,
+      "changedPct": 14.7,
+      "lumBefore": 74.7,
+      "lumAfter": 81.9
+    },
+    {
+      "name": "10-drive-steer-right.jpg",
+      "meanAbsDiff": 15,
+      "changedPct": 13.9,
+      "lumBefore": 151.5,
+      "lumAfter": 157.9
+    },
+    {
+      "name": "11-drive-stop.jpg",
+      "meanAbsDiff": 72.2,
+      "changedPct": 85.8,
+      "lumBefore": 163.8,
+      "lumAfter": 93.7
+    },
+    {
+      "name": "12-anim-idle.jpg",
+      "meanAbsDiff": 18,
+      "changedPct": 21.7,
+      "lumBefore": 77,
+      "lumAfter": 89.6
+    },
+    {
+      "name": "12-pause-menu.jpg",
+      "meanAbsDiff": 2,
+      "changedPct": 1.4,
+      "lumBefore": 28.6,
+      "lumAfter": 28.8
+    },
+    {
+      "name": "13-anim-run.jpg",
+      "meanAbsDiff": 23.7,
+      "changedPct": 39.6,
+      "lumBefore": 76.4,
+      "lumAfter": 96.4
+    },
+    {
+      "name": "13-map-waypoint.jpg",
+      "meanAbsDiff": 11.7,
+      "changedPct": 19.8,
+      "lumBefore": 72.5,
+      "lumAfter": 61.1
+    },
+    {
+      "name": "14-anim-crouch.jpg",
+      "meanAbsDiff": 20.5,
+      "changedPct": 31.6,
+      "lumBefore": 80,
+      "lumAfter": 96.7
+    },
+    {
+      "name": "15-anim-crouch-walk.jpg",
+      "meanAbsDiff": 21.6,
+      "changedPct": 33.4,
+      "lumBefore": 78.9,
+      "lumAfter": 96.5
+    },
+    {
+      "name": "16-anim-jump.jpg",
+      "meanAbsDiff": 22,
+      "changedPct": 34.5,
+      "lumBefore": 77.8,
+      "lumAfter": 96.3
+    }
+  ]
+}

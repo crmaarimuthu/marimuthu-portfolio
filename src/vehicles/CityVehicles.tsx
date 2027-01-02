@@ -5,15 +5,14 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { InputState } from "@/engine/input/InputManager";
 import type { PlayerTransform } from "@/player/playerMovement";
-import { PLAYER_RADIUS } from "@/player/PlayerConfig";
-import { isPointBlocked, resolveWallCollisions, setOrientedWall, type CollisionWall } from "@/world/office/collision";
+import { resolveWallCollisions, setOrientedWall, type CollisionWall } from "@/world/office/collision";
 import { CITY_BOUNDS } from "@/world/city/cityLayout";
 import { useVehicleStore } from "@/state/useVehicleStore";
 import { useOfficeStore } from "@/state/useOfficeStore";
 import { useNpcStore } from "@/state/useNpcStore";
 import { useGameStore } from "@/state/useGameStore";
 import { safeCameraFraction } from "@/player/cameraCollision";
-import { PARKED_VEHICLES, VEHICLE_MODELS, parkedVehicleHeight, vehicleHalfWidth, type VehicleModelId } from "./vehicleConfig";
+import { PARKED_VEHICLES, VEHICLE_MODELS, parkedVehicleHeight, vehicleHalfWidth } from "./vehicleConfig";
 import {
   applyContactResponse,
   createVehicleState,
@@ -30,14 +29,14 @@ import { environmentRuntime } from "@/world/environment/environmentRuntime";
 import { beginEntry, beginExit, lifecyclePose, stepLifecycle } from "./vehicleLifecycle";
 import { lifecycleRuntime } from "./lifecycleRuntime";
 import { VEHICLE_ANCHORS, steeringWheelRotation } from "./seatTargets";
-import { isSeatClear } from "./exitSpot";
+import { findExitSpot, isSeatClear } from "./exitSpot";
+import { keepInsideBounds } from "./cityBoundary";
 import { pickEnterableVehicle, type VehicleFootprint } from "./vehicleReach";
 import { approachPath, approachPathLength } from "./approachPath";
 import { vehicleGroundPose } from "./vehicleGround";
 
 /** Collision radius approximating a car body for the circle-vs-AABB resolver. */
 const VEHICLE_COLLISION_RADIUS = 1.3;
-const EXIT_SIDE_OFFSET = 2.2;
 const EXIT_MAX_SPEED = 1.2;
 
 /** Shared moving AABBs: pedestrians and drivers cannot pass through parked cars. */
@@ -240,11 +239,8 @@ export function CityVehicles({
             next = applyContactResponse({ ...next, x: resolved.x, z: resolved.z }, nx, nz);
             if (impactSpeed > 2.5) worldEvents.emit("vehicle-impact", { x: next.x, z: next.z, speed: impactSpeed });
           }
-          next = {
-            ...next,
-            x: clamp(next.x, CITY_BOUNDS.minX, CITY_BOUNDS.maxX),
-            z: clamp(next.z, CITY_BOUNDS.minZ, CITY_BOUNDS.maxZ),
-          };
+          // The city edge is a wall for the whole body, not a clamp on the centre.
+          next = keepInsideBounds(next, CITY_BOUNDS, vehicleHalfWidth(placement.model), VEHICLE_MODELS[placement.model].length * 0.5);
           statesRef.current.set(drivingId, next);
         });
         const a = prevRef.current, b = statesRef.current.get(drivingId)!;
@@ -272,7 +268,10 @@ export function CityVehicles({
         lc.braking = b.braking ? 1 : 0;
         const wantsExit = live && Math.abs(b.speed) < EXIT_MAX_SPEED && (input.interactPressed || lc.exitPending);
         if (wantsExit) {
-          const exit = findExitSpot(b, placement.model, collisionWalls, VEHICLE_ANCHORS[placement.model].mount);
+          const exit = findExitSpot({
+            x: b.x, z: b.z, heading: b.heading, halfWidth: vehicleHalfWidth(placement.model),
+            halfLength: VEHICLE_MODELS[placement.model].length * 0.5, mount: VEHICLE_ANCHORS[placement.model].mount,
+          }, collisionWalls, CITY_BOUNDS);
           lc.exitPending = false;
           lc.exitBlocked = !exit;
           if (!exit) exitBlockedClock.current = 2.5;
@@ -413,32 +412,3 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-/**
- * Where the player stands after getting out: beside the driver's door
- * (the vehicle's measured mount point; left-hand drive), else the same
- * spot on the other side, else behind.
- */
-function findExitSpot(state: VehicleState, model: VehicleModelId, walls: CollisionWall[], mount: [number, number, number]): PlayerTransform | null {
-  const c = Math.cos(state.heading), sn = Math.sin(state.heading);
-  const at = (lx: number, lz: number) => ({ x: state.x + lx * c + lz * sn, z: state.z - lx * sn + lz * c, heading: state.heading });
-  // The vehicle's own box is inactive while driven and comes back on exit:
-  // the spot must be clear of it too, or the player starts inside it.
-  const own: CollisionWall = { id: "exit-own", active: true, bounds: { minX: 0, maxX: 0, minZ: 0, maxZ: 0 } };
-  setOrientedWall(own, state.x, state.z, vehicleHalfWidth(model), VEHICLE_MODELS[model].length * 0.5, state.heading);
-  walls = [...walls, own];
-  const side = Math.max(EXIT_SIDE_OFFSET - 1, mount[0], vehicleHalfWidth(model) + PLAYER_RADIUS + 0.05);
-  // Driver's door first, then the passenger side, then a step further out,
-  // then behind and in front: a player is never silently kept in the seat.
-  const candidates = [
-    at(side, mount[2]), at(-side, mount[2]),
-    at(side + 0.6, mount[2]), at(-side - 0.6, mount[2]),
-    at(side, mount[2] - 1.2), at(-side, mount[2] - 1.2),
-    at(0, -(EXIT_SIDE_OFFSET + 1.2)), at(0, EXIT_SIDE_OFFSET + 1.4),
-  ];
-  for (const p of candidates) {
-    if (p.x >= CITY_BOUNDS.minX + PLAYER_RADIUS && p.x <= CITY_BOUNDS.maxX - PLAYER_RADIUS && p.z >= CITY_BOUNDS.minZ + PLAYER_RADIUS && p.z <= CITY_BOUNDS.maxZ - PLAYER_RADIUS && !isPointBlocked({ x: p.x, z: p.z }, PLAYER_RADIUS, walls)) {
-      return p;
-    }
-  }
-  return null;
-}

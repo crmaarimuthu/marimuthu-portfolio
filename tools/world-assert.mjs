@@ -138,6 +138,14 @@ if (tg?.ran) {
 } else {
   check("tailgate scenario ran", false, "missing (needs vehiclePose in the debug bridge)");
 }
+const ce = r.scenarios?.cityEdge;
+if (ce?.ran) {
+  check("the city edge stops a truck driven into it (no phantom speed)", Math.abs(ce.pushingSpeed) < 1.2 && Math.abs(ce.restSpeed) < 0.4, JSON.stringify({ pushingSpeed: ce.pushingSpeed, restSpeed: ce.restSpeed }));
+  check("the truck's whole body stays inside the city edge", ce.noseX >= -158.01, JSON.stringify({ centreX: ce.centreX, noseX: ce.noseX }));
+  check("E gets the driver out at the city edge", ce.exitedPhase === "ON_FOOT", JSON.stringify({ phase: ce.exitedPhase, exitBlocked: ce.exitBlocked }));
+} else {
+  check("city edge scenario ran", false, "missing");
+}
 if (r.portfolio) check("portfolio page has no console errors", r.portfolio.errors === 0, `${r.portfolio.errors} errors ${(r.portfolio.sample ?? []).join(" | ").slice(0, 200)}`);
 check("no console errors", (r.consoleErrors ?? []).length === 0, (r.consoleErrors ?? []).slice(0, 3).join(" | "));
 check("shaders compiled before play", r.finalPerformance?.shadersReady === true, `warm-up ${r.finalPerformance?.shaderWarmupMs} ms`);

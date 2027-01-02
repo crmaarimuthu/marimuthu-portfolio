@@ -516,7 +516,7 @@ async function vehicleRun(v, cycle) {
     phase = `vehicle:${v.id}#${cycle}`;
   }
   await tap("KeyH", 400);
-  await stopVehicle();
+  const stopped = await stopVehicle();
   await sleep(300);
   await tap("KeyE");
   const tExit = Date.now();
@@ -530,9 +530,11 @@ async function vehicleRun(v, cycle) {
   const gap = pv && vv ? Math.hypot(pv.center[0] - vv.center[0], pv.center[2] - vv.center[2]) : null;
   step(`E exits ${v.id}; player and vehicle both visible`, exited && pv?.visible && pv?.onScreen && vv?.visible && !pv?.cameraInside, {
     exited, playerVisible: pv?.visible, playerOnScreen: pv?.onScreen, vehicleVisible: vv?.visible, vehicleOnScreen: vv?.onScreen, gap: gap && +gap.toFixed(2),
+    // Why an exit was refused: still moving, braking first, or no clear spot.
+    ...(exited ? {} : { stopped, speed: +(s.vehicle.speed ?? 0).toFixed(2), at: [+(s.vehicle.x ?? 0).toFixed(1), +(s.vehicle.z ?? 0).toFixed(1)], phase: s.lifecycle?.phase, exitPending: s.lifecycle?.exitPending, exitBlocked: s.lifecycle?.exitBlocked }),
   });
   if (keep) await shot(`veh-${v.id}-${cycle}-exited`);
-  if (exited) result.exits++; else result.failures.push({ cycle, stage: "exit" });
+  if (exited) result.exits++; else result.failures.push({ cycle, stage: "exit", stopped, speed: s.vehicle.speed, exitBlocked: s.lifecycle?.exitBlocked });
   result.drives.push(drive);
   console.log("  drive", JSON.stringify(drive));
   saveReport();

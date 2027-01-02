@@ -347,6 +347,42 @@ if (hasDebug) {
     }
   }
   report.scenarios.tailgate = tail;
+
+  // City edge: drive the long truck into the west edge at full throttle.
+  // The edge must stop the body (not just clamp the centre and keep the
+  // speed), keep the nose inside, and still let the driver out.
+  const edge = { ran: false };
+  const dp = await page.evaluate(() => window.__WORLD_DEBUG__.vehiclePose?.("street-delivery") ?? null);
+  if (dp && (await debugState())?.lifecycle?.phase === "ON_FOOT") {
+    const c = Math.cos(dp.heading), sn = Math.sin(dp.heading), lx = dp.halfWidth + 0.9;
+    await page.evaluate(([a, b, h]) => window.__WORLD_DEBUG__.teleport(a, b, h), [dp.x + lx * c, dp.z - lx * sn, dp.heading]);
+    await page.waitForTimeout(1500);
+    await page.keyboard.press("KeyE");
+    const t0 = Date.now();
+    while (Date.now() - t0 < 8000 && (await debugState())?.lifecycle?.phase !== "DRIVING") await page.waitForTimeout(100);
+    if ((await debugState())?.vehicle?.drivingId === "street-delivery") {
+      edge.ran = true;
+      await page.evaluate(() => window.__WORLD_DEBUG__.placeDrivenVehicle(-145, 40, -Math.PI / 2));
+      await page.waitForTimeout(1200);
+      await page.keyboard.down("KeyW");
+      await page.waitForTimeout(4500);
+      const pushing = await debugState();
+      await page.keyboard.up("KeyW");
+      await page.waitForTimeout(1500);
+      const rest = await debugState();
+      edge.pushingSpeed = +(pushing.vehicle.speed ?? 0).toFixed(2);
+      edge.restSpeed = +(rest.vehicle.speed ?? 0).toFixed(2);
+      edge.centreX = +(rest.vehicle.x ?? 0).toFixed(2);
+      edge.noseX = +(edge.centreX - dp.halfLength).toFixed(2);
+      await page.keyboard.press("KeyE");
+      const t1 = Date.now();
+      while (Date.now() - t1 < 6000 && (await debugState())?.lifecycle?.phase !== "ON_FOOT") await page.waitForTimeout(100);
+      const out = await debugState();
+      edge.exitedPhase = out?.lifecycle?.phase ?? null;
+      edge.exitBlocked = out?.lifecycle?.exitBlocked ?? null;
+    }
+  }
+  report.scenarios.cityEdge = edge;
   const s0 = await debugState();
   systems.audio = s0.audio;
   // Mean traffic speed over 3 s: a single instant can catch every car at a
