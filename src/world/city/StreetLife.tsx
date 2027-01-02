@@ -14,6 +14,7 @@ const STOPS = [
 export const STREET_PROP_WALLS: CollisionWall[] = STOPS.map((p, i) => ({
   id: "bus-shelter-" + i,
   active: true,
+  height: 2.6,
   bounds: { minX: p.x - 2.8, maxX: p.x + 2.8, minZ: p.z + 0.65, maxZ: p.z + 1.12 },
 }));
 
@@ -44,7 +45,6 @@ function Shelter({x,z}:{x:number;z:number}) {
     <Box position={[-2.1,.28,.6]} size={[.12,.48,.5]} color="#778998"/>
     <Box position={[2.1,.28,.6]} size={[.12,.48,.5]} color="#778998"/>
     <Box position={[0,1.75,1.05]} size={[2.1,.22,.08]} color="#5ee0d3" glow={.7}/>
-    <pointLight position={[0,2.2,0]} color="#d9f9ff" intensity={4} distance={6}/>
   </group>;
 }
 

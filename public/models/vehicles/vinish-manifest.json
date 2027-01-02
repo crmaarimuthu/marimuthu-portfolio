@@ -1,0 +1,259 @@
+{
+  "source": "https://vinish.dev/free-3d-models/ (vinish.dev, CC BY 4.0)",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "tool": "tools/prepare-vehicle-models.mjs",
+  "files": [
+    {
+      "id": "delivery",
+      "file": "delivery-far.glb",
+      "source": "box-delivery-truck.glb",
+      "level": 2,
+      "bytes": 341388,
+      "triangles": 11141,
+      "materials": 8,
+      "collapsedPrimitives": 84,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "delivery",
+      "file": "delivery.glb",
+      "source": "box-delivery-truck.glb",
+      "level": 1,
+      "bytes": 1183996,
+      "triangles": 35964,
+      "materials": 33,
+      "collapsedPrimitives": 73,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "motorcycle",
+      "file": "motorcycle-far.glb",
+      "source": "race-sport-bike.glb",
+      "level": 2,
+      "bytes": 263228,
+      "triangles": 5151,
+      "materials": 6,
+      "collapsedPrimitives": 75,
+      "wheels": [
+        "WheelFrontC",
+        "WheelRearC"
+      ]
+    },
+    {
+      "id": "motorcycle",
+      "file": "motorcycle.glb",
+      "source": "race-sport-bike.glb",
+      "level": 1,
+      "bytes": 1014236,
+      "triangles": 34357,
+      "materials": 29,
+      "collapsedPrimitives": 65,
+      "wheels": [
+        "WheelFrontC",
+        "WheelRearC"
+      ]
+    },
+    {
+      "id": "police",
+      "file": "police-far.glb",
+      "source": "police-pursuit-saloon.glb",
+      "level": 2,
+      "bytes": 436076,
+      "triangles": 12334,
+      "materials": 12,
+      "collapsedPrimitives": 88,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "police",
+      "file": "police.glb",
+      "source": "police-pursuit-saloon.glb",
+      "level": 1,
+      "bytes": 1455700,
+      "triangles": 51935,
+      "materials": 36,
+      "collapsedPrimitives": 93,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "sedan",
+      "file": "sedan-far.glb",
+      "source": "electric-luxury-fastback.glb",
+      "level": 2,
+      "bytes": 423400,
+      "triangles": 12609,
+      "materials": 9,
+      "collapsedPrimitives": 66,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "sedan",
+      "file": "sedan.glb",
+      "source": "electric-luxury-fastback.glb",
+      "level": 1,
+      "bytes": 1323368,
+      "triangles": 44978,
+      "materials": 30,
+      "collapsedPrimitives": 76,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "suv",
+      "file": "suv-far.glb",
+      "source": "luxury-suv.glb",
+      "level": 2,
+      "bytes": 466268,
+      "triangles": 14244,
+      "materials": 9,
+      "collapsedPrimitives": 79,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "suv",
+      "file": "suv.glb",
+      "source": "luxury-suv.glb",
+      "level": 1,
+      "bytes": 1567544,
+      "triangles": 58972,
+      "materials": 31,
+      "collapsedPrimitives": 84,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "taxi",
+      "file": "taxi-far.glb",
+      "source": "city-taxi.glb",
+      "level": 2,
+      "bytes": 341148,
+      "triangles": 12731,
+      "materials": 11,
+      "collapsedPrimitives": 76,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "taxi",
+      "file": "taxi.glb",
+      "source": "city-taxi.glb",
+      "level": 1,
+      "bytes": 1265216,
+      "triangles": 56771,
+      "materials": 32,
+      "collapsedPrimitives": 83,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "truck",
+      "file": "truck-far.glb",
+      "source": "luxury-crew-cab-pickup.glb",
+      "level": 2,
+      "bytes": 460528,
+      "triangles": 14909,
+      "materials": 8,
+      "collapsedPrimitives": 80,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "truck",
+      "file": "truck.glb",
+      "source": "luxury-crew-cab-pickup.glb",
+      "level": 1,
+      "bytes": 1523268,
+      "triangles": 55141,
+      "materials": 29,
+      "collapsedPrimitives": 82,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "van",
+      "file": "van-far.glb",
+      "source": "vip-luxury-van.glb",
+      "level": 2,
+      "bytes": 397260,
+      "triangles": 13875,
+      "materials": 8,
+      "collapsedPrimitives": 76,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    },
+    {
+      "id": "van",
+      "file": "van.glb",
+      "source": "vip-luxury-van.glb",
+      "level": 1,
+      "bytes": 1105828,
+      "triangles": 37773,
+      "materials": 26,
+      "collapsedPrimitives": 67,
+      "wheels": [
+        "WheelFrontL",
+        "WheelFrontR",
+        "WheelRearL",
+        "WheelRearR"
+      ]
+    }
+  ]
+}

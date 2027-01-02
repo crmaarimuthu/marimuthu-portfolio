@@ -1,0 +1,957 @@
+{
+  "label": "upgraded-medium",
+  "url": "http://127.0.0.1:3100/city",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "useGpu": true,
+  "quality": "MEDIUM",
+  "loadMs": 2219,
+  "readyMs": 2504,
+  "scenarios": {
+    "KeyD": {
+      "before": {
+        "player": {
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "vx": 0,
+          "vz": 0,
+          "y": 0.12,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -0.32,
+            "y": 2.7276768944313963,
+            "z": -4.037299122940939
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.634029999997212,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.5553992408734906,
+            "y": 0.6901168263956613,
+            "z": -0.4639724659532406
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200102836178605,
+          "time": 8.141799999833102
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 5.975064494405978,
+          "frameMs": 167.3622102215345,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      },
+      "after": {
+        "player": {
+          "x": -2.696474676300721,
+          "z": 0,
+          "heading": -1.5702560436939177,
+          "vx": -0.2892422108334669,
+          "vz": 0,
+          "y": 0.12,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0.2892422108334669
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -2.993455406275339,
+            "y": 2.7276768944313963,
+            "z": -4.037299122940939
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.651234999998403,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.559273348799955,
+            "y": 0.6874431387474328,
+            "z": -0.46328744026917196
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200029796091375,
+          "time": 9.174099999904627
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 12.977168270336481,
+          "frameMs": 77.05841360521029,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      }
+    },
+    "KeyA": {
+      "before": {
+        "player": {
+          "x": -2.717690867506706,
+          "z": 0,
+          "heading": -1.5702560436939177,
+          "vx": 0,
+          "vz": 0,
+          "y": 0.12,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -3.037690070939461,
+            "y": 2.7276768944313963,
+            "z": -4.037299122940939
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.659759999998402,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.5611945743560006,
+            "y": 0.6861107236621201,
+            "z": -0.46293922342919835
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200016128327904,
+          "time": 9.685599999904627
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 13.833487692123684,
+          "frameMs": 72.28834999935452,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      },
+      "after": {
+        "player": {
+          "x": 0.006195165301948439,
+          "z": 0,
+          "heading": 1.5698105777686724,
+          "vx": 0.35331871959277017,
+          "vz": 0,
+          "y": 0.12,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0.35331871959277017
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -0.3394912469354018,
+            "y": 2.7276768944313963,
+            "z": -4.037299122940939
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.677559999998401,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.5652093200494888,
+            "y": 0.6833123876614795,
+            "z": -0.4621932554652465
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200004477107646,
+          "time": 10.753599999904626
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 18.163341458162353,
+          "frameMs": 55.055948945485135,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      }
+    },
+    "KeyW": {
+      "before": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 0,
+          "heading": 1.5698105777686724,
+          "vx": 0,
+          "vz": 0,
+          "y": 0.12,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -0.2875326828043767,
+            "y": 2.7276768944313963,
+            "z": -4.037299122940939
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.684303333330146,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.5667313651528968,
+            "y": 0.6822465128917128,
+            "z": -0.4619039460743239
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200002755109598,
+          "time": 11.15819999980926
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 17.719479615168588,
+          "frameMs": 56.43506591152709,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      },
+      "after": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 2.798326650392873,
+          "heading": 0.00037420315767612957,
+          "vx": 0,
+          "vz": 0.6439653792630259,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0.6439653792630259
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -0.2875116514842131,
+            "y": 2.6076769112443525,
+            "z": -1.2921725230237344
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.700224999998001,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.570327325740511,
+            "y": 0.6797173169762164,
+            "z": -0.4612061475266032
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200000875550211,
+          "time": 12.113499999880787
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 18.595146357007874,
+          "frameMs": 53.77747401397216,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      }
+    },
+    "KeyS": {
+      "before": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 2.847649074009387,
+          "heading": 0.00037420315767612957,
+          "vx": 0,
+          "vz": 0,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -0.2875116514842131,
+            "y": 2.607676894434862,
+            "z": -1.189728222361544
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.707531666664272,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.571978575554211,
+            "y": 0.6785507232270644,
+            "z": -0.46087897013750095
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.8200000517377355,
+          "time": 12.551899999856944
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 19.543155377288485,
+          "frameMs": 51.16880977992536,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      },
+      "after": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 0.25103530768573573,
+          "heading": 3.140170224488052,
+          "vx": 0,
+          "vz": -0.31954363564033245,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0.31954363564033245
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.2792526803190927,
+          "mode": "third",
+          "position": {
+            "x": -0.2875116514842131,
+            "y": 2.607676894431396,
+            "z": -3.7589039163937104
+          }
+        },
+        "vehicle": {
+          "drivingId": null,
+          "model": null,
+          "speed": 0,
+          "rpm": 0,
+          "gear": 1,
+          "redlineRpm": 7000,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 0,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 15.724526666665064,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.5758216208577597,
+            "y": 0.6758228776439908,
+            "z": -0.4601009660995486
+          },
+          "wetness": 0,
+          "rain": 0,
+          "fog": 0.05,
+          "wind": 0.25,
+          "cloudCover": 0.18,
+          "exposure": 0.820000015219042,
+          "time": 13.571599999904628
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 18.486278722162673,
+          "frameMs": 54.0941752003949,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      }
+    },
+    "vehicleEntered": true,
+    "vehicle": {
+      "vBefore": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 0.22741751904081112,
+          "heading": 3.140170224488052,
+          "vx": 0,
+          "vz": 0,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": 1.5928397009617354,
+          "pitch": 0.19198621771937624,
+          "mode": "chase",
+          "position": {
+            "x": 6.453562111559053,
+            "y": 2.8593389161407514,
+            "z": -8.857198339906343
+          }
+        },
+        "vehicle": {
+          "drivingId": "my-car",
+          "model": "sedan-sports",
+          "speed": 8.249059129600354,
+          "rpm": 2732.490921718261,
+          "gear": 1,
+          "redlineRpm": 7600,
+          "idleRpm": 900,
+          "tireSlip": 0,
+          "throttle": 1,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0,
+          "x": 13.472904986843961,
+          "z": -9,
+          "heading": 1.5707963267948966,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 13.115676666667053,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.11964165692965202,
+            "y": 0.8923530176398689,
+            "z": -0.4351918724380631
+          },
+          "wetness": 0.3051254094395009,
+          "rain": 0.2428946994772009,
+          "fog": 0.1372704430962699,
+          "wind": 0.37467206156609967,
+          "cloudCover": 0.3719949748117936,
+          "exposure": 0.8205528877312047,
+          "time": 24.68459999990465
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 14.43214455220195,
+          "frameMs": 69.2897716193833,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      },
+      "vAfterRight": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 0.22741751904081112,
+          "heading": 3.140170224488052,
+          "vx": 0,
+          "vz": 0,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": 0.9222686747055213,
+          "pitch": 0.19198621771937624,
+          "mode": "chase",
+          "position": {
+            "x": 17.606537399488104,
+            "y": 2.859339369277264,
+            "z": -11.450202775283008
+          }
+        },
+        "vehicle": {
+          "drivingId": "my-car",
+          "model": "sedan-sports",
+          "speed": 9.153693071570656,
+          "rpm": 3101.7581792380406,
+          "gear": 1,
+          "redlineRpm": 7600,
+          "idleRpm": 900,
+          "tireSlip": 0.9999999933651733,
+          "throttle": 0.7071067811865475,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": 0.2661231756997959,
+          "x": 23.51485851795398,
+          "z": -7.264427374294407,
+          "heading": 0.42662055400955023,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 13.131691666668642,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.12150200094722755,
+            "y": 0.8920091564462076,
+            "z": -0.43538135993855426
+          },
+          "wetness": 0.3298060474801148,
+          "rain": 0.19055795720831373,
+          "fog": 0.1234092418493593,
+          "wind": 0.35487034549908447,
+          "cloudCover": 0.3415003320685902,
+          "exposure": 0.8201745262156105,
+          "time": 25.645500000000016
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 16.692280677955434,
+          "frameMs": 59.90793105466076,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      },
+      "vAfterLeft": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 0.22741751904081112,
+          "heading": 3.140170224488052,
+          "vx": 0,
+          "vz": 0,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": -0.09583118665108072,
+          "pitch": 0.19198621771937624,
+          "mode": "chase",
+          "position": {
+            "x": 26.10221013768118,
+            "y": 2.8593393694840694,
+            "z": -10.79959213745095
+          }
+        },
+        "vehicle": {
+          "drivingId": "my-car",
+          "model": "sedan-sports",
+          "speed": 6.242096691582572,
+          "rpm": 2067.1435456084673,
+          "gear": 1,
+          "redlineRpm": 7600,
+          "idleRpm": 900,
+          "tireSlip": 0.9192058069248141,
+          "throttle": 0.7071067811865475,
+          "braking": false,
+          "handbrake": false,
+          "steerAngle": -0.20999999999999996,
+          "x": 25.38881897410315,
+          "z": -3.9902348034695234,
+          "heading": -0.37473989681869807,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 13.142563333334516,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.12276935989422877,
+            "y": 0.8917704399573873,
+            "z": -0.4355148294712471
+          },
+          "wetness": 0.3434383205098259,
+          "rain": 0.16160668250671678,
+          "fog": 0.1152767444240523,
+          "wind": 0.34325249203436026,
+          "cloudCover": 0.3236088377329149,
+          "exposure": 0.8200797833601381,
+          "time": 26.297799999952332
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 12.704193298384922,
+          "frameMs": 78.71416755970877,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      },
+      "afterHandbrake": {
+        "player": {
+          "x": 0.0324883485157869,
+          "z": 0.22741751904081112,
+          "heading": 3.140170224488052,
+          "vx": 0,
+          "vz": 0,
+          "y": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouching": false,
+          "speed": 0
+        },
+        "camera": {
+          "yaw": -0.44203181207898634,
+          "pitch": 0.19198621771937624,
+          "mode": "chase",
+          "position": {
+            "x": 26.966289193049782,
+            "y": 2.859339369485194,
+            "z": -5.896176441366724
+          }
+        },
+        "vehicle": {
+          "drivingId": "my-car",
+          "model": "sedan-sports",
+          "speed": 3.703684352917062,
+          "rpm": 1246.0102974573906,
+          "gear": 1,
+          "redlineRpm": 7600,
+          "idleRpm": 900,
+          "tireSlip": 0.5432055393884855,
+          "throttle": 0,
+          "braking": true,
+          "handbrake": true,
+          "steerAngle": 0,
+          "x": 24.088311312405622,
+          "z": 0.16118002027368503,
+          "heading": -0.5530256184474109,
+          "headlights": false
+        },
+        "environment": {
+          "hours": 13.155993333335712,
+          "nightFactor": 0,
+          "sunDirection": {
+            "x": 0.12434003360056203,
+            "y": 0.8914696251155833,
+            "z": -0.4356850508572592
+          },
+          "wetness": 0.3574265661201484,
+          "rain": 0.1318258828417643,
+          "fog": 0.10646335470550618,
+          "wind": 0.33066193529358007,
+          "cloudCover": 0.3042193803521135,
+          "exposure": 0.8200303366017806,
+          "time": 27.103600000023864
+        },
+        "game": {
+          "paused": false,
+          "mapOpen": false
+        },
+        "performance": {
+          "fps": 8.26608968929096,
+          "frameMs": 120.97618554702338,
+          "renderScale": 0.65,
+          "autoDowngrades": 0,
+          "shadersReady": true,
+          "shaderWarmupMs": 7245,
+          "quality": "MEDIUM"
+        }
+      }
+    }
+  },
+  "startPerformance": null,
+  "idle": {
+    "frames": 148,
+    "fps": 7.4,
+    "frameAvgMs": 135.04,
+    "frameP95Ms": 350.3,
+    "over33ms": 120,
+    "gl": {
+      "drawCallsPerFrameMedian": 412,
+      "trianglesPerFrameMedian": 524946
+    },
+    "renderInfo": {
+      "calls": 1,
+      "triangles": 1,
+      "geometries": 365,
+      "textures": 78,
+      "programs": 38,
+      "programsByType": {
+        "PMREM.Background": 1,
+        "SkyShader": 2,
+        "SkyDome": 2,
+        "PMREMGGXConvolution": 1,
+        "unnamed": 24,
+        "LuminanceMaterial": 1,
+        "DownsamplingMaterial": 1,
+        "UpsamplingMaterial": 1,
+        "EffectMaterial": 3,
+        "EdgeDetectionMaterial": 1,
+        "SMAAWeightsMaterial": 1
+      },
+      "pixelRatio": 0.65,
+      "size": {
+        "w": 1040,
+        "h": 585
+      }
+    }
+  },
+  "driving": {
+    "frames": 120,
+    "fps": 10.4,
+    "frameAvgMs": 96.49,
+    "frameP95Ms": 467.3,
+    "over33ms": 114,
+    "gl": {
+      "drawCallsPerFrameMedian": 329,
+      "trianglesPerFrameMedian": 493822
+    },
+    "renderInfo": {
+      "calls": 1,
+      "triangles": 1,
+      "geometries": 497,
+      "textures": 83,
+      "programs": 38,
+      "programsByType": {
+        "PMREM.Background": 1,
+        "SkyShader": 2,
+        "SkyDome": 2,
+        "PMREMGGXConvolution": 1,
+        "unnamed": 24,
+        "LuminanceMaterial": 1,
+        "DownsamplingMaterial": 1,
+        "UpsamplingMaterial": 1,
+        "EffectMaterial": 3,
+        "EdgeDetectionMaterial": 1,
+        "SMAAWeightsMaterial": 1
+      },
+      "pixelRatio": 0.65,
+      "size": {
+        "w": 1040,
+        "h": 585
+      }
+    }
+  },
+  "consoleErrors": [],
+  "finalPerformance": {
+    "fps": 10.414261788719791,
+    "frameMs": 96.02216847315573,
+    "renderScale": 0.65,
+    "autoDowngrades": 0,
+    "shadersReady": true,
+    "shaderWarmupMs": 7245,
+    "quality": "MEDIUM"
+  }
+}

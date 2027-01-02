@@ -60,7 +60,9 @@ export function selectDialogueChoice(
 export function renderDialogueText(text: string): string {
   return text
     .replaceAll("{{profileName}}", profileConfig.name)
-    .replaceAll("{{profileTitle}}", profileConfig.professionalTitle);
+    .replaceAll("{{profileTitle}}", profileConfig.professionalTitle)
+    // Content not supplied yet: say so plainly instead of showing the sentinel.
+    .replaceAll("TODO_USER_INPUT", "(details pending)");
 }
 
 export function validateDialogueProfile(profile: DialogueProfile): string[] {

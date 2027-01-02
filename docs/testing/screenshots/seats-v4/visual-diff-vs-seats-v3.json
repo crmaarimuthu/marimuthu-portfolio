@@ -1,0 +1,230 @@
+{
+  "before": "docs/testing/screenshots/seats-v3",
+  "after": "docs/testing/screenshots/seats-v4",
+  "rows": [
+    {
+      "name": "seat-my-bike-chase.jpg",
+      "meanAbsDiff": 11.7,
+      "changedPct": 11.8,
+      "lumBefore": 155,
+      "lumAfter": 156.2
+    },
+    {
+      "name": "seat-my-bike-entering.jpg",
+      "meanAbsDiff": 3.3,
+      "changedPct": 2.1,
+      "lumBefore": 161,
+      "lumAfter": 160.9
+    },
+    {
+      "name": "seat-my-bike-exited.jpg",
+      "meanAbsDiff": 52.3,
+      "changedPct": 48.1,
+      "lumBefore": 153.5,
+      "lumAfter": 141.3
+    },
+    {
+      "name": "seat-my-bike-side.jpg",
+      "meanAbsDiff": 2.8,
+      "changedPct": 1.5,
+      "lumBefore": 160.1,
+      "lumAfter": 160.2
+    },
+    {
+      "name": "seat-my-car-chase.jpg",
+      "meanAbsDiff": 8.9,
+      "changedPct": 9,
+      "lumBefore": 85.5,
+      "lumAfter": 85.4
+    },
+    {
+      "name": "seat-my-car-entering.jpg",
+      "meanAbsDiff": 1.2,
+      "changedPct": 1.1,
+      "lumBefore": 75,
+      "lumAfter": 74.9
+    },
+    {
+      "name": "seat-my-car-exited.jpg",
+      "meanAbsDiff": 13.8,
+      "changedPct": 17.5,
+      "lumBefore": 73.9,
+      "lumAfter": 71.3
+    },
+    {
+      "name": "seat-my-car-side.jpg",
+      "meanAbsDiff": 0.2,
+      "changedPct": 0,
+      "lumBefore": 63.3,
+      "lumAfter": 63.3
+    },
+    {
+      "name": "seat-street-delivery-chase.jpg",
+      "meanAbsDiff": 5.7,
+      "changedPct": 5.7,
+      "lumBefore": 107,
+      "lumAfter": 106.8
+    },
+    {
+      "name": "seat-street-delivery-entering.jpg",
+      "meanAbsDiff": 2.7,
+      "changedPct": 2.8,
+      "lumBefore": 101.1,
+      "lumAfter": 100.9
+    },
+    {
+      "name": "seat-street-delivery-exited.jpg",
+      "meanAbsDiff": 11.8,
+      "changedPct": 9.7,
+      "lumBefore": 116.5,
+      "lumAfter": 120.8
+    },
+    {
+      "name": "seat-street-delivery-side.jpg",
+      "meanAbsDiff": 0.9,
+      "changedPct": 0.1,
+      "lumBefore": 104.9,
+      "lumAfter": 104.6
+    },
+    {
+      "name": "seat-street-police-chase.jpg",
+      "meanAbsDiff": 56.2,
+      "changedPct": 70.3,
+      "lumBefore": 76.5,
+      "lumAfter": 126.4
+    },
+    {
+      "name": "seat-street-police-entering.jpg",
+      "meanAbsDiff": 4.1,
+      "changedPct": 5.4,
+      "lumBefore": 81.5,
+      "lumAfter": 81.9
+    },
+    {
+      "name": "seat-street-police-exited.jpg",
+      "meanAbsDiff": 38.5,
+      "changedPct": 50,
+      "lumBefore": 104.9,
+      "lumAfter": 117
+    },
+    {
+      "name": "seat-street-police-side.jpg",
+      "meanAbsDiff": 23.6,
+      "changedPct": 27,
+      "lumBefore": 93.3,
+      "lumAfter": 116
+    },
+    {
+      "name": "seat-street-suv-chase.jpg",
+      "meanAbsDiff": 10.4,
+      "changedPct": 11.5,
+      "lumBefore": 83.2,
+      "lumAfter": 83.4
+    },
+    {
+      "name": "seat-street-suv-entering.jpg",
+      "meanAbsDiff": 3.2,
+      "changedPct": 3.1,
+      "lumBefore": 145.8,
+      "lumAfter": 146
+    },
+    {
+      "name": "seat-street-suv-exited.jpg",
+      "meanAbsDiff": 14.8,
+      "changedPct": 17.6,
+      "lumBefore": 80.9,
+      "lumAfter": 82
+    },
+    {
+      "name": "seat-street-suv-side.jpg",
+      "meanAbsDiff": 43.8,
+      "changedPct": 54.6,
+      "lumBefore": 107.2,
+      "lumAfter": 63.6
+    },
+    {
+      "name": "seat-street-taxi-chase.jpg",
+      "meanAbsDiff": 12.2,
+      "changedPct": 14.2,
+      "lumBefore": 175.7,
+      "lumAfter": 175.7
+    },
+    {
+      "name": "seat-street-taxi-entering.jpg",
+      "meanAbsDiff": 3.6,
+      "changedPct": 2.4,
+      "lumBefore": 161.2,
+      "lumAfter": 161.3
+    },
+    {
+      "name": "seat-street-taxi-exited.jpg",
+      "meanAbsDiff": 35.2,
+      "changedPct": 33.7,
+      "lumBefore": 168.6,
+      "lumAfter": 171
+    },
+    {
+      "name": "seat-street-taxi-side.jpg",
+      "meanAbsDiff": 2.8,
+      "changedPct": 1.7,
+      "lumBefore": 169.9,
+      "lumAfter": 170
+    },
+    {
+      "name": "seat-street-truck-chase.jpg",
+      "meanAbsDiff": 23.6,
+      "changedPct": 28,
+      "lumBefore": 77.9,
+      "lumAfter": 80.1
+    },
+    {
+      "name": "seat-street-truck-entering.jpg",
+      "meanAbsDiff": 2.9,
+      "changedPct": 3.9,
+      "lumBefore": 86.8,
+      "lumAfter": 86.5
+    },
+    {
+      "name": "seat-street-truck-exited.jpg",
+      "meanAbsDiff": 22.6,
+      "changedPct": 32,
+      "lumBefore": 74.4,
+      "lumAfter": 74.5
+    },
+    {
+      "name": "seat-street-truck-side.jpg",
+      "meanAbsDiff": 1.1,
+      "changedPct": 0.1,
+      "lumBefore": 73,
+      "lumAfter": 72.9
+    },
+    {
+      "name": "seat-street-van-chase.jpg",
+      "meanAbsDiff": 48.9,
+      "changedPct": 63.2,
+      "lumBefore": 120.1,
+      "lumAfter": 76.6
+    },
+    {
+      "name": "seat-street-van-entering.jpg",
+      "meanAbsDiff": 2.5,
+      "changedPct": 2.2,
+      "lumBefore": 82,
+      "lumAfter": 81.7
+    },
+    {
+      "name": "seat-street-van-exited.jpg",
+      "meanAbsDiff": 18.1,
+      "changedPct": 25.4,
+      "lumBefore": 61.9,
+      "lumAfter": 69.4
+    },
+    {
+      "name": "seat-street-van-side.jpg",
+      "meanAbsDiff": 12.9,
+      "changedPct": 12.4,
+      "lumBefore": 62.8,
+      "lumAfter": 50.2
+    }
+  ]
+}

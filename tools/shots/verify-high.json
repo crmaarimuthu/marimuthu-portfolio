@@ -1,0 +1,233 @@
+[
+ {
+  "name": "ao-off",
+  "time": 14,
+  "weather": "clear",
+  "graphics": {
+   "ambientOcclusion": false
+  },
+  "waitMs": 7000,
+  "camera": {
+   "position": [
+    -40,
+    1.7,
+    14
+   ],
+   "target": [
+    -46,
+    1.0,
+    22
+   ]
+  }
+ },
+ {
+  "name": "ao-on",
+  "graphics": {
+   "ambientOcclusion": true
+  },
+  "waitMs": 2500,
+  "camera": {
+   "position": [
+    -40,
+    1.7,
+    14
+   ],
+   "target": [
+    -46,
+    1.0,
+    22
+   ]
+  }
+ },
+ {
+  "name": "bevel-off",
+  "graphics": {
+   "edgeBevel": false
+  },
+  "waitMs": 2000,
+  "camera": {
+   "position": [
+    -36.5,
+    3.5,
+    9.0
+   ],
+   "target": [
+    -46,
+    6,
+    20
+   ]
+  }
+ },
+ {
+  "name": "bevel-on",
+  "graphics": {
+   "edgeBevel": true
+  },
+  "waitMs": 2000,
+  "camera": {
+   "position": [
+    -36.5,
+    3.5,
+    9.0
+   ],
+   "target": [
+    -46,
+    6,
+    20
+   ]
+  }
+ },
+ {
+  "name": "dof-off",
+  "graphics": {
+   "depthOfField": false
+  },
+  "teleport": [
+   2,
+   -13,
+   0.6
+  ],
+  "waitMs": 3500,
+  "camera": {
+   "position": [
+    3.4,
+    1.6,
+    -10.4
+   ],
+   "target": [
+    2,
+    1.0,
+    -13
+   ]
+  }
+ },
+ {
+  "name": "dof-on",
+  "graphics": {
+   "depthOfField": true
+  },
+  "waitMs": 3000,
+  "camera": {
+   "position": [
+    3.4,
+    1.6,
+    -10.4
+   ],
+   "target": [
+    2,
+    1.0,
+    -13
+   ]
+  }
+ },
+ {
+  "name": "flow-off",
+  "graphics": {
+   "depthOfField": false,
+   "waterFlow": false
+  },
+  "waitMs": 2500,
+  "camera": {
+   "position": [
+    6,
+    2.2,
+    112
+   ],
+   "target": [
+    10,
+    0,
+    119
+   ]
+  }
+ },
+ {
+  "name": "flow-on",
+  "graphics": {
+   "waterFlow": true
+  },
+  "waitMs": 2500,
+  "camera": {
+   "position": [
+    6,
+    2.2,
+    112
+   ],
+   "target": [
+    10,
+    0,
+    119
+   ]
+  }
+ },
+ {
+  "name": "mb-off",
+  "graphics": {
+   "motionBlur": false
+  },
+  "camera": {
+   "position": [
+    -30,
+    1.6,
+    -4
+   ],
+   "target": [
+    -30,
+    1.4,
+    6
+   ]
+  },
+  "pan": [
+   14,
+   0,
+   0
+  ],
+  "waitMs": 2500,
+  "frames": 20
+ },
+ {
+  "name": "mb-on",
+  "graphics": {
+   "motionBlur": true
+  },
+  "camera": {
+   "position": [
+    -30,
+    1.6,
+    -4
+   ],
+   "target": [
+    -30,
+    1.4,
+    6
+   ]
+  },
+  "pan": [
+   14,
+   0,
+   0
+  ],
+  "waitMs": 2500,
+  "frames": 20
+ },
+ {
+  "name": "rain-puddles",
+  "time": 15,
+  "weather": "rain",
+  "graphics": {
+   "motionBlur": false
+  },
+  "waitMs": 16000,
+  "camera": {
+   "position": [
+    -20,
+    2.0,
+    -6
+   ],
+   "target": [
+    10,
+    0,
+    2
+   ]
+  }
+ }
+]

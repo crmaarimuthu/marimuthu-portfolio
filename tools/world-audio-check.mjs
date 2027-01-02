@@ -1,0 +1,20 @@
+/** Browser check: audio starts on a gesture, footsteps while walking, engine while driving; prints traffic state. */
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: ["--enable-gpu","--ignore-gpu-blocklist","--use-angle=default"] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+await page.goto("http://127.0.0.1:3100/city");
+await page.waitForFunction(() => window.__WORLD_DEBUG__?.state?.().performance?.shadersReady, null, { timeout: 150000 });
+const before = await page.evaluate(() => window.__WORLD_DEBUG__.state().audio);
+await page.mouse.click(640, 400);
+await page.waitForTimeout(800);
+const afterClick = await page.evaluate(() => window.__WORLD_DEBUG__.state().audio);
+await page.keyboard.down("KeyW"); await page.waitForTimeout(1500); await page.keyboard.up("KeyW");
+const walking = await page.evaluate(() => window.__WORLD_DEBUG__.state().audio);
+await page.evaluate(() => window.__WORLD_DEBUG__.enterNearestVehicle("my-car"));
+await page.waitForTimeout(800);
+await page.keyboard.down("KeyW"); await page.waitForTimeout(1500);
+const driving = await page.evaluate(() => ({ a: window.__WORLD_DEBUG__.state().audio, v: window.__WORLD_DEBUG__.state().vehicle }));
+await page.keyboard.up("KeyW");
+const traffic = await page.evaluate(() => window.__WORLD_DEBUG__.state().traffic);
+console.log(JSON.stringify({ before, afterClick, walking, driving: { audio: driving.a, rpm: driving.v.rpm, speed: driving.v.speed, id: driving.v.drivingId }, traffic }, null, 1));
+await browser.close();

@@ -1,0 +1,241 @@
+{
+  "when": "2026-12-31T11:20:54.817Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "HIGH",
+  "readyMs": 21996,
+  "errors": [],
+  "results": [
+    {
+      "name": "godrays-off",
+      "file": "godrays-off.jpg",
+      "fps": 3.3,
+      "p95ms": 734.4,
+      "programs": 94,
+      "textures": 137,
+      "env": {
+        "hours": 17.81,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "godrays-on",
+      "file": "godrays-on.jpg",
+      "fps": 2.3,
+      "p95ms": 1034.5,
+      "programs": 94,
+      "textures": 137,
+      "env": {
+        "hours": 17.97,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "ocean-refl-off",
+      "file": "ocean-refl-off.jpg",
+      "fps": 2.8,
+      "p95ms": 1051.2,
+      "programs": 94,
+      "textures": 137,
+      "env": {
+        "hours": 17.37,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "ocean-refl-on",
+      "file": "ocean-refl-on.jpg",
+      "fps": 2.3,
+      "p95ms": 1084.3,
+      "programs": 94,
+      "textures": 137,
+      "env": {
+        "hours": 17.54,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "clouds-dome",
+      "file": "clouds-dome.jpg",
+      "fps": 5.5,
+      "p95ms": 266.9,
+      "programs": 94,
+      "textures": 137,
+      "env": {
+        "hours": 15.24,
+        "fog": 0.17,
+        "cloudCover": 0.707,
+        "rain": 0,
+        "exposure": 0.928,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "clouds-marched",
+      "file": "clouds-marched.jpg",
+      "fps": 1.9,
+      "p95ms": 1051.2,
+      "programs": 94,
+      "textures": 137,
+      "env": {
+        "hours": 15.42,
+        "fog": 0.179,
+        "cloudCover": 0.744,
+        "rain": 0,
+        "exposure": 0.957,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "shadows-pcf",
+      "file": "shadows-pcf.jpg",
+      "fps": 2.6,
+      "p95ms": 1101.3,
+      "programs": 102,
+      "textures": 178,
+      "env": {
+        "hours": 15.66,
+        "fog": 0.072,
+        "cloudCover": 0.278,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:riverside-home",
+            "interior:corner-cafe"
+          ],
+          "loads": 2,
+          "unloads": 0,
+          "lastCompileMs": 11689,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "shadows-pcss",
+      "file": "shadows-pcss.jpg",
+      "fps": 3.1,
+      "p95ms": 834.1,
+      "programs": 102,
+      "textures": 178,
+      "env": {
+        "hours": 15.83,
+        "fog": 0.053,
+        "cloudCover": 0.195,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:riverside-home",
+            "interior:corner-cafe"
+          ],
+          "loads": 2,
+          "unloads": 0,
+          "lastCompileMs": 11689,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "shore-particles-off",
+      "file": "shore-particles-off.jpg",
+      "fps": 2.3,
+      "p95ms": 1368,
+      "programs": 102,
+      "textures": 178,
+      "env": {
+        "hours": 16.16,
+        "fog": 0.051,
+        "cloudCover": 0.182,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:riverside-home",
+            "interior:corner-cafe"
+          ],
+          "loads": 2,
+          "unloads": 0,
+          "lastCompileMs": 11689,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "shore-particles-on",
+      "file": "shore-particles-on.jpg",
+      "fps": 2.4,
+      "p95ms": 1168,
+      "programs": 102,
+      "textures": 178,
+      "env": {
+        "hours": 16.35,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [
+            "interior:riverside-home",
+            "interior:corner-cafe"
+          ],
+          "loads": 2,
+          "unloads": 0,
+          "lastCompileMs": 11689,
+          "halfFloat": true
+        }
+      }
+    }
+  ]
+}

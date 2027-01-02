@@ -1,0 +1,563 @@
+PASS [portfolio] portfolio has a link into the 3D city
+PASS [world-load] world ready after clicking through from the portfolio {"readyMs":7160}
+PASS [world-load] a click on the canvas takes pointer lock {"lock":"CANVAS"}
+PASS [on-foot] walk KeyW moves camera-relative {"moved":3.08,"align":1}
+PASS [on-foot] walk KeyS moves camera-relative {"moved":2.64,"align":1}
+PASS [on-foot] walk KeyA moves camera-relative {"moved":2.52,"align":1}
+PASS [on-foot] walk KeyD moves camera-relative {"moved":1.95,"align":1}
+PASS [on-foot] walk KeyW+KeyA moves camera-relative {"moved":3.48,"align":1}
+PASS [on-foot] walk KeyW+KeyD moves camera-relative {"moved":3.53,"align":1}
+PASS [on-foot] walk KeyS+KeyA moves camera-relative {"moved":3.46,"align":1}
+PASS [on-foot] walk KeyS+KeyD moves camera-relative {"moved":3.44,"align":1}
+PASS [on-foot] run reaches its gait speed {"speed":3.75,"at":[-0.24,-2.67]}
+PASS [on-foot] sprint reaches its gait speed {"speed":6.4,"at":[-0.61,5.38]}
+PASS [on-foot] walk (Alt) reaches its gait speed {"speed":1.6,"at":[-0.59,-1.19]}
+PASS [on-foot] Space jumps {"peakY":0.99}
+PASS [on-foot] C crouches and crouch-walks {"crouching":true,"speed":1.1}
+PASS [camera-360] mouse turns the camera through 360° {"turnedDeg":364}
+PASS [camera-360] V switches to first person on foot {"mode":"first"}
+PASS [vehicle:my-car#0] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+FIND [circuit:my-car] drive-timeout {"target":[22.19997028259929,5],"at":[18.6,-3.8]}
+PASS [vehicle:my-car#0] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.17}
+  drive {"cycle":0,"forward":10.3,"forwardSpeed":11.32,"reverseSpeed":-7.68,"turn_left":0.711,"turn_right":-0.318,"cameraModes":["far","hood","chase"],"circuitLegs":"0/9","circuitSec":20.2,"topSpeedKmh":0,"circuitFps":{"fps":52.9,"p95":33.4,"low1":20.1},"brakeFrom":0,"brakeTo":-2.4,"afterHandbrake":0}
+PASS [vehicle:my-bike#0] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [circuit:my-bike] drive-timeout {"target":[40.10503631712525,5],"at":[45.9,-9.4]}
+PASS [vehicle:my-bike#0] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":0.89}
+  drive {"cycle":0,"forward":15.64,"forwardSpeed":17.18,"reverseSpeed":-0.98,"turn_left":0.693,"turn_right":-0.168,"cameraModes":["far","hood","chase"],"circuitLegs":"0/9","circuitSec":20.2,"topSpeedKmh":0,"circuitFps":{"fps":46.5,"p95":33.5,"low1":19.9},"brakeFrom":0,"brakeTo":-0.6,"afterHandbrake":0}
+PASS [vehicle:street-taxi#0] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+FIND [circuit:street-taxi] drive-timeout {"target":[44,5],"at":[5.5,-8.9]}
+PASS [vehicle:street-taxi#0] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.73}
+  drive {"cycle":0,"forward":7.9,"forwardSpeed":0.09,"reverseSpeed":-6.91,"turn_left":0.625,"turn_right":-0.595,"cameraModes":["far","hood","chase"],"circuitLegs":"1/9","circuitSec":46.1,"topSpeedKmh":24.6,"circuitFps":{"fps":59.9,"p95":16.8,"low1":59.2},"brakeFrom":5.7,"brakeTo":-0.5,"afterHandbrake":0}
+PASS [vehicle:street-suv#0] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#0] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.78}
+  drive {"cycle":0,"forward":10.67,"forwardSpeed":9.68,"reverseSpeed":-6.91,"turn_left":0.464,"turn_right":-0.572,"cameraModes":["far","hood","chase"],"circuitLegs":"9/9","circuitSec":67.9,"topSpeedKmh":84.8,"circuitFps":{"fps":53.9,"p95":33.4,"low1":29.9},"brakeFrom":0,"brakeTo":-3.7,"afterHandbrake":0}
+PASS [vehicle:street-police#0] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+FIND [circuit:street-police] drive-timeout {"target":[9.677852300903588,5],"at":[6.3,-2.2]}
+PASS [vehicle:street-police#0] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.73}
+  drive {"cycle":0,"forward":0.21,"forwardSpeed":0.06,"reverseSpeed":0.86,"turn_left":0.926,"turn_right":-0.785,"cameraModes":["far","hood","chase"],"circuitLegs":"0/9","circuitSec":20.1,"topSpeedKmh":0,"circuitFps":{"fps":59.9,"p95":16.8,"low1":59.5},"brakeFrom":0,"brakeTo":-3.5,"afterHandbrake":0}
+PASS [vehicle:street-van#0] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+FIND [circuit:street-van] drive-timeout {"target":[-12.015289929893877,5],"at":[-19.3,2]}
+PASS [vehicle:street-van#0] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.8}
+  drive {"cycle":0,"forward":9.73,"forwardSpeed":0.2,"reverseSpeed":-6.92,"turn_left":0.779,"turn_right":-0.63,"cameraModes":["far","hood","chase"],"circuitLegs":"0/9","circuitSec":20.1,"topSpeedKmh":0,"circuitFps":{"fps":59.9,"p95":16.8,"low1":59.5},"brakeFrom":0,"brakeTo":-3.5,"afterHandbrake":0}
+PASS [vehicle:street-truck#0] E enters street-truck {"drivingId":"street-truck","playerVisibleBefore":true}
+PASS [vehicle:street-truck#0] E exits street-truck; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.36}
+  drive {"cycle":0,"forward":13.98,"forwardSpeed":10.5,"reverseSpeed":-4.93,"turn_left":0.539,"turn_right":-0.598,"cameraModes":["far","hood","chase"],"circuitLegs":"9/9","circuitSec":59.2,"topSpeedKmh":70.6,"circuitFps":{"fps":59.9,"p95":16.8,"low1":58.8},"brakeFrom":21.4,"brakeTo":14.7,"afterHandbrake":2.3}
+PASS [vehicle:street-delivery#0] E enters street-delivery {"drivingId":"street-delivery","playerVisibleBefore":true}
+FIND [circuit:street-delivery] drive-timeout {"target":[-4.531207261987378,5],"at":[-4.8,41.5]}
+PASS [vehicle:street-delivery#0] E exits street-delivery; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.54}
+  drive {"cycle":0,"forward":13.03,"forwardSpeed":10.18,"reverseSpeed":-4.94,"turn_left":0.391,"turn_right":-0.066,"cameraModes":["far","hood","chase"],"circuitLegs":"0/9","circuitSec":20.1,"topSpeedKmh":0,"circuitFps":{"fps":50.4,"p95":33.4,"low1":20},"brakeFrom":0,"brakeTo":-2.2,"afterHandbrake":0}
+FIND [vehicle:my-car#1] walk-stuck {"target":[18.6,-6.140000000000001],"at":[17,21.9],"label":"my-car"}
+FIND [vehicle:my-car#1] recovery-teleport {"to":[18.6,-6.140000000000001]}
+PASS [vehicle:my-car#1] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#1] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.1}
+  drive {"cycle":1,"forward":8.24,"forwardSpeed":10.13,"reverseSpeed":-5.94,"turn_left":0.544,"turn_right":-0.501,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:my-bike#1] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#1] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.56}
+  drive {"cycle":1,"forward":0,"forwardSpeed":0.02,"reverseSpeed":-1.12,"turn_left":0.229,"turn_right":-0.019,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#1] walk-stuck {"target":[5.46,-15.01],"at":[32.9,-14.4],"label":"street-taxi"}
+FIND [vehicle:street-taxi#1] recovery-teleport {"to":[5.46,-15.01]}
+PASS [vehicle:street-taxi#1] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#1] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.36}
+  drive {"cycle":1,"forward":0.1,"forwardSpeed":0.03,"reverseSpeed":-6.94,"turn_left":0.49,"turn_right":-0.586,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#1] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#1] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.45}
+  drive {"cycle":1,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.94,"turn_left":0.754,"turn_right":-0.618,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#1] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#1] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.75}
+  drive {"cycle":1,"forward":13.83,"forwardSpeed":-0.27,"reverseSpeed":-7.94,"turn_left":0.983,"turn_right":-0.586,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-van#1] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#1] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.69}
+  drive {"cycle":1,"forward":0.04,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.848,"turn_right":-0.406,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#1] walk-stuck {"target":[158,-0.8400000000000001],"at":[156.7,-0.6],"label":"street-truck"}
+FIND [vehicle:street-truck#1] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#1] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#1] walk-stuck {"target":[-4.71,42.39],"at":[85.8,14.6],"label":"street-delivery"}
+FIND [vehicle:street-delivery#1] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#1] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:my-car#2] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#2] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.79}
+  drive {"cycle":2,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.3,"turn_left":0.504,"turn_right":-0.45,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:my-bike#2] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#2] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.17}
+  drive {"cycle":2,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":-1.09,"turn_left":0.249,"turn_right":-0.018,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#2] walk-stuck {"target":[3.25,-15.1],"at":[14.5,-17.4],"label":"street-taxi"}
+FIND [vehicle:street-taxi#2] recovery-teleport {"to":[3.25,-15.1]}
+PASS [vehicle:street-taxi#2] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#2] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.74}
+  drive {"cycle":2,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.93,"turn_left":0.708,"turn_right":-0.579,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#2] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#2] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.82}
+  drive {"cycle":2,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.94,"turn_left":0.774,"turn_right":-0.58,"cameraModes":["far","hood","chase"]}
+FAIL [vehicle:street-police#2] E enters street-police {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-van#2] walk-stuck {"target":[-23.27,-9.64],"at":[-23.1,-8.7],"label":"street-van"}
+FIND [vehicle:street-van#2] recovery-teleport {"to":[-23.27,-9.64]}
+PASS [vehicle:street-van#2] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#2] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.69}
+  drive {"cycle":2,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.854,"turn_right":-0.698,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#2] walk-stuck {"target":[158,-0.8400000000000001],"at":[156.7,-0.7],"label":"street-truck"}
+FIND [vehicle:street-truck#2] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#2] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#2] walk-stuck {"target":[-4.71,42.39],"at":[-4.8,43.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#2] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#2] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:my-car#3] walk-stuck {"target":[29.94,8.82],"at":[13.2,12.3],"label":"my-car"}
+FIND [vehicle:my-car#3] recovery-teleport {"to":[29.94,8.82]}
+PASS [vehicle:my-car#3] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#3] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.16}
+  drive {"cycle":3,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.09,"turn_left":0.595,"turn_right":-0.487,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:my-bike#3] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#3] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.54}
+  drive {"cycle":3,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":-1.1,"turn_left":0.211,"turn_right":-0.019,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#3] walk-stuck {"target":[-2.82,-15.11],"at":[-1.6,-13.5],"label":"street-taxi"}
+FIND [vehicle:street-taxi#3] recovery-teleport {"to":[-2.82,-15.11]}
+PASS [vehicle:street-taxi#3] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#3] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.74}
+  drive {"cycle":3,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.96,"turn_left":0.75,"turn_right":-0.592,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#3] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#3] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.81}
+  drive {"cycle":3,"forward":0.74,"forwardSpeed":0.03,"reverseSpeed":-6.94,"turn_left":0.903,"turn_right":-0.508,"cameraModes":["far","hood","chase"]}
+FAIL [vehicle:street-police#3] E enters street-police {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:street-van#3] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#3] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.74}
+  drive {"cycle":3,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.746,"turn_right":-0.745,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#3] walk-stuck {"target":[158,-0.8400000000000001],"at":[23.1,-19.6],"label":"street-truck"}
+FIND [vehicle:street-truck#3] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#3] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#3] walk-stuck {"target":[-4.71,42.39],"at":[-4.9,43.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#3] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#3] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:my-car#4] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#4] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.06}
+  drive {"cycle":4,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":-6.3,"turn_left":0.703,"turn_right":-0.046,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:my-bike#4] walk-stuck {"target":[45.74,-10.639999999999999],"at":[46.1,-6.5],"label":"my-bike"}
+FIND [vehicle:my-bike#4] recovery-teleport {"to":[45.74,-10.639999999999999]}
+PASS [vehicle:my-bike#4] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#4] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.53}
+  drive {"cycle":4,"forward":0,"forwardSpeed":0.02,"reverseSpeed":-1.09,"turn_left":0.269,"turn_right":-0.019,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#4] walk-stuck {"target":[-10.14,-15.11],"at":[-9.1,-13.5],"label":"street-taxi"}
+FIND [vehicle:street-taxi#4] recovery-teleport {"to":[-10.14,-15.11]}
+PASS [vehicle:street-taxi#4] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#4] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.08}
+  drive {"cycle":4,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.94,"turn_left":0.718,"turn_right":-0.593,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#4] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#4] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.49}
+  drive {"cycle":4,"forward":5.62,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.743,"turn_right":-0.585,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#4] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#4] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.33}
+  drive {"cycle":4,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":-7.9,"turn_left":0.76,"turn_right":-0.704,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-van#4] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#4] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.75}
+  drive {"cycle":4,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.794,"turn_right":-0.367,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#4] walk-stuck {"target":[158,-0.8400000000000001],"at":[160.1,-4.6],"label":"street-truck"}
+FIND [vehicle:street-truck#4] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#4] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#4] walk-stuck {"target":[-4.71,42.39],"at":[85.8,14.7],"label":"street-delivery"}
+FIND [vehicle:street-delivery#4] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#4] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:my-car#5] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#5] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.8}
+  drive {"cycle":5,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":-6.65,"turn_left":0.61,"turn_right":-0.725,"cameraModes":["far","hood","chase"]}
+FAIL [vehicle:my-bike#5] E enters my-bike {"drivingId":"street-suv","playerVisibleBefore":true}
+FIND [vehicle:street-taxi#5] recovery-teleport {"to":[-22.16,-23.3]}
+FAIL [vehicle:street-taxi#5] E enters street-taxi {"drivingId":"street-suv","playerVisibleBefore":true}
+FIND [vehicle:street-suv#5] recovery-teleport {"to":[45.22,-14.76]}
+PASS [vehicle:street-suv#5] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#5] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.58}
+  drive {"cycle":5,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.805,"turn_right":-0.053,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#5] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#5] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.61}
+  drive {"cycle":5,"forward":0.01,"forwardSpeed":0.03,"reverseSpeed":-7.65,"turn_left":0.998,"turn_right":-0.066,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-van#5] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#5] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.07}
+  drive {"cycle":5,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.774,"turn_right":-0.602,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#5] walk-stuck {"target":[158,-0.8400000000000001],"at":[157.8,-1.9],"label":"street-truck"}
+FIND [vehicle:street-truck#5] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#5] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#5] walk-stuck {"target":[-4.71,42.39],"at":[-6.2,48.3],"label":"street-delivery"}
+FIND [vehicle:street-delivery#5] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#5] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:my-car#6] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#6] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.19}
+  drive {"cycle":6,"forward":0.35,"forwardSpeed":0.03,"reverseSpeed":-7,"turn_left":0.685,"turn_right":-0.625,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:my-bike#6] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#6] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.55}
+  drive {"cycle":6,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":-1.14,"turn_left":0.3,"turn_right":-0.017,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-taxi#6] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#6] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.57}
+  drive {"cycle":6,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.863,"turn_right":-0.049,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#6] walk-stuck {"target":[37.66,-14.66],"at":[36.6,-13.2],"label":"street-suv"}
+FIND [vehicle:street-suv#6] recovery-teleport {"to":[37.66,-14.66]}
+PASS [vehicle:street-suv#6] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#6] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.41}
+  drive {"cycle":6,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.686,"turn_right":-0.555,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#6] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#6] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.34}
+  drive {"cycle":6,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-7.88,"turn_left":0.97,"turn_right":-0.062,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-van#6] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#6] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.68}
+  drive {"cycle":6,"forward":12.83,"forwardSpeed":10.62,"reverseSpeed":-6.96,"turn_left":0.806,"turn_right":-0.656,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#6] walk-stuck {"target":[158,-0.8400000000000001],"at":[-14.5,-24.8],"label":"street-truck"}
+FIND [vehicle:street-truck#6] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#6] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#6] walk-stuck {"target":[-4.71,42.39],"at":[-4.9,43.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#6] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#6] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:my-car#7] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#7] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.19}
+  drive {"cycle":7,"forward":0.56,"forwardSpeed":0.03,"reverseSpeed":-6.33,"turn_left":0.561,"turn_right":-0.681,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:my-bike#7] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#7] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.55}
+  drive {"cycle":7,"forward":0,"forwardSpeed":0.02,"reverseSpeed":-1.1,"turn_left":0.259,"turn_right":-0.02,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-taxi#7] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#7] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.36}
+  drive {"cycle":7,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.908,"turn_right":-0.565,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#7] walk-stuck {"target":[32.02,-14.65],"at":[30.8,-13.2],"label":"street-suv"}
+FIND [vehicle:street-suv#7] recovery-teleport {"to":[32.02,-14.65]}
+PASS [vehicle:street-suv#7] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#7] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.4}
+  drive {"cycle":7,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.94,"turn_left":0.746,"turn_right":-0.57,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#7] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#7] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.35}
+  drive {"cycle":7,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-7.82,"turn_left":0.91,"turn_right":-0.381,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-van#7] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#7] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.72}
+  drive {"cycle":7,"forward":13.19,"forwardSpeed":10.76,"reverseSpeed":-6.95,"turn_left":0.8,"turn_right":-0.613,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#7] walk-stuck {"target":[158,-0.8400000000000001],"at":[143.8,-4.3],"label":"street-truck"}
+FIND [vehicle:street-truck#7] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#7] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#7] walk-stuck {"target":[-4.71,42.39],"at":[-5,43.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#7] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#7] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:my-car#8] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#8] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.19}
+  drive {"cycle":8,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.54,"turn_left":0.573,"turn_right":-0.613,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:my-bike#8] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#8] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.2}
+  drive {"cycle":8,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":-1.14,"turn_left":0.819,"turn_right":-0.773,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-taxi#8] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#8] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.74}
+  drive {"cycle":8,"forward":13.1,"forwardSpeed":10.73,"reverseSpeed":-6.96,"turn_left":0.772,"turn_right":-0.626,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#8] walk-stuck {"target":[25.65,-14.65],"at":[24.3,-13.2],"label":"street-suv"}
+FIND [vehicle:street-suv#8] recovery-teleport {"to":[25.65,-14.65]}
+PASS [vehicle:street-suv#8] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#8] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.78}
+  drive {"cycle":8,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.734,"turn_right":-0.632,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#8] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#8] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.7}
+  drive {"cycle":8,"forward":0,"forwardSpeed":-0.02,"reverseSpeed":0.01,"turn_left":0.061,"turn_right":-0.012,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#8] walk-stuck {"target":[-158.01,7.0600000000000005],"at":[-76.2,14.2],"label":"street-van"}
+FIND [vehicle:street-van#8] recovery-teleport {"to":[-158.01,7.0600000000000005]}
+PASS [vehicle:street-van#8] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#8] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.91}
+  drive {"cycle":8,"forward":0.33,"forwardSpeed":10.69,"reverseSpeed":-6.95,"turn_left":0.807,"turn_right":-0.732,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#8] walk-stuck {"target":[158,-0.8400000000000001],"at":[-14.5,-25.8],"label":"street-truck"}
+FIND [vehicle:street-truck#8] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#8] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#8] walk-stuck {"target":[-4.71,42.39],"at":[-1.8,50.2],"label":"street-delivery"}
+FIND [vehicle:street-delivery#8] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#8] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [vehicle:my-car#9] E enters my-car {"drivingId":"my-car","playerVisibleBefore":true}
+PASS [vehicle:my-car#9] E exits my-car; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.74}
+  drive {"cycle":9,"forward":9.79,"forwardSpeed":11.04,"reverseSpeed":-6.62,"turn_left":0.629,"turn_right":-0.545,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:my-bike#9] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#9] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.83}
+  drive {"cycle":9,"forward":17.51,"forwardSpeed":18.15,"reverseSpeed":-1.17,"turn_left":0.733,"turn_right":-0.744,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#9] walk-stuck {"target":[-63.14,14.410000000000002],"at":[-58.4,14.7],"label":"street-taxi"}
+FIND [vehicle:street-taxi#9] recovery-teleport {"to":[-63.14,14.410000000000002]}
+PASS [vehicle:street-taxi#9] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#9] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.76}
+  drive {"cycle":9,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.94,"turn_left":0.8,"turn_right":-0.602,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#9] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#9] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.39}
+  drive {"cycle":9,"forward":0.02,"forwardSpeed":0.03,"reverseSpeed":-6.93,"turn_left":0.92,"turn_right":-0.025,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#9] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#9] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.35}
+  drive {"cycle":9,"forward":0,"forwardSpeed":0.03,"reverseSpeed":0.67,"turn_left":0.893,"turn_right":-0.655,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#9] walk-stuck {"target":[-158.02,24.5],"at":[-1.1,14.5],"label":"street-van"}
+FIND [vehicle:street-van#9] recovery-teleport {"to":[-158.02,24.5]}
+PASS [vehicle:street-van#9] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#9] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.92}
+  drive {"cycle":9,"forward":0.79,"forwardSpeed":10.8,"reverseSpeed":-6.95,"turn_left":0.756,"turn_right":-0.639,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#9] walk-stuck {"target":[158,-0.8400000000000001],"at":[156.7,-0.9],"label":"street-truck"}
+FIND [vehicle:street-truck#9] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#9] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#9] walk-stuck {"target":[-4.71,42.39],"at":[-6.3,42.4],"label":"street-delivery"}
+FIND [vehicle:street-delivery#9] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#9] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#10] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#10] recovery-teleport {"to":[157.64,28.04]}
+PASS [vehicle:my-bike#10] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#10] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.83}
+  drive {"cycle":10,"forward":0.42,"forwardSpeed":0.06,"reverseSpeed":-1.11,"turn_left":0.759,"turn_right":-0.754,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-taxi#10] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#10] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.36}
+  drive {"cycle":10,"forward":13.19,"forwardSpeed":10.76,"reverseSpeed":-6.95,"turn_left":0.767,"turn_right":-0.581,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#10] walk-stuck {"target":[13.32,-14.99],"at":[6.1,-13.5],"label":"street-suv"}
+FIND [vehicle:street-suv#10] recovery-teleport {"to":[13.32,-14.99]}
+PASS [vehicle:street-suv#10] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#10] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.43}
+  drive {"cycle":10,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.7,"turn_right":-0.6,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-police#10] walk-stuck {"target":[-0.21999999999999983,13.19],"at":[-2.3,10.9],"label":"street-police"}
+FIND [vehicle:street-police#10] recovery-teleport {"to":[-0.21999999999999983,13.19]}
+PASS [vehicle:street-police#10] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#10] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.76}
+  drive {"cycle":10,"forward":0.7,"forwardSpeed":0.03,"reverseSpeed":-7.88,"turn_left":0.944,"turn_right":-0.063,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-van#10] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#10] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.75}
+  drive {"cycle":10,"forward":1.52,"forwardSpeed":10.62,"reverseSpeed":-6.96,"turn_left":0.761,"turn_right":-0.759,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#10] walk-stuck {"target":[158,-0.8400000000000001],"at":[156.7,-0.9],"label":"street-truck"}
+FIND [vehicle:street-truck#10] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#10] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#10] walk-stuck {"target":[-4.71,42.39],"at":[-6.4,42.1],"label":"street-delivery"}
+FIND [vehicle:street-delivery#10] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#10] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#11] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#11] recovery-teleport {"to":[157.99,28.29]}
+PASS [vehicle:my-bike#11] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#11] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.9}
+  drive {"cycle":11,"forward":0,"forwardSpeed":0.05,"reverseSpeed":-1.18,"turn_left":0.753,"turn_right":-0.733,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#11] walk-stuck {"target":[-110.77,75.30000000000001],"at":[-103.8,73.9],"label":"street-taxi"}
+FIND [vehicle:street-taxi#11] recovery-teleport {"to":[-110.77,75.30000000000001]}
+PASS [vehicle:street-taxi#11] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#11] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.73}
+  drive {"cycle":11,"forward":13.01,"forwardSpeed":10.69,"reverseSpeed":-6.95,"turn_left":0.756,"turn_right":-0.384,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#11] walk-stuck {"target":[-11.49,-15.02],"at":[-10.1,-13.5],"label":"street-suv"}
+FIND [vehicle:street-suv#11] recovery-teleport {"to":[-11.49,-15.02]}
+PASS [vehicle:street-suv#11] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#11] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.79}
+  drive {"cycle":11,"forward":0.49,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.772,"turn_right":-0.619,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-police#11] walk-stuck {"target":[7.22,13.69],"at":[6.1,12.2],"label":"street-police"}
+FIND [vehicle:street-police#11] recovery-teleport {"to":[7.22,13.69]}
+PASS [vehicle:street-police#11] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#11] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.34}
+  drive {"cycle":11,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-7.91,"turn_left":0.964,"turn_right":-0.646,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#11] walk-stuck {"target":[-157.97,67.99],"at":[-13.2,33.7],"label":"street-van"}
+FIND [vehicle:street-van#11] recovery-teleport {"to":[-157.97,67.99]}
+PASS [vehicle:street-van#11] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#11] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.56}
+  drive {"cycle":11,"forward":1.75,"forwardSpeed":10.84,"reverseSpeed":-6.94,"turn_left":0.85,"turn_right":-0.748,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#11] walk-stuck {"target":[158,-0.8400000000000001],"at":[-2,7.7],"label":"street-truck"}
+FIND [vehicle:street-truck#11] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#11] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#11] walk-stuck {"target":[-4.71,42.39],"at":[-6.4,41.6],"label":"street-delivery"}
+FIND [vehicle:street-delivery#11] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#11] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#12] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#12] recovery-teleport {"to":[157.97,28.29]}
+PASS [vehicle:my-bike#12] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#12] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.71}
+  drive {"cycle":12,"forward":0.01,"forwardSpeed":17.69,"reverseSpeed":0,"turn_left":0.681,"turn_right":-0.772,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#12] walk-stuck {"target":[-122.38,116.73],"at":[-24.7,78.2],"label":"street-taxi"}
+FIND [vehicle:street-taxi#12] recovery-teleport {"to":[-122.38,116.73]}
+PASS [vehicle:street-taxi#12] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#12] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.74}
+  drive {"cycle":12,"forward":0.3,"forwardSpeed":-0.01,"reverseSpeed":-6.9,"turn_left":0.734,"turn_right":-0.417,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#12] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#12] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.42}
+  drive {"cycle":12,"forward":0.04,"forwardSpeed":-0.01,"reverseSpeed":-6.94,"turn_left":0.805,"turn_right":-0.526,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-police#12] walk-stuck {"target":[20.53,13.709999999999999],"at":[19.6,12.2],"label":"street-police"}
+FIND [vehicle:street-police#12] recovery-teleport {"to":[20.53,13.709999999999999]}
+PASS [vehicle:street-police#12] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#12] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.37}
+  drive {"cycle":12,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-7.85,"turn_left":0.919,"turn_right":-0.685,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-van#12] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#12] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.87}
+  drive {"cycle":12,"forward":2.95,"forwardSpeed":10.76,"reverseSpeed":-6.95,"turn_left":0.781,"turn_right":-0.7,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#12] walk-stuck {"target":[158,-0.8400000000000001],"at":[83.8,41.9],"label":"street-truck"}
+FIND [vehicle:street-truck#12] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#12] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#12] walk-stuck {"target":[-4.71,42.39],"at":[-4.5,43.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#12] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#12] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#13] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#13] recovery-teleport {"to":[157.99,28.279999999999998]}
+PASS [vehicle:my-bike#13] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#13] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.87}
+  drive {"cycle":13,"forward":0,"forwardSpeed":0.02,"reverseSpeed":-1.18,"turn_left":0.834,"turn_right":-0.449,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#13] walk-stuck {"target":[-116.47,117.03],"at":[18.6,101.7],"label":"street-taxi"}
+FIND [vehicle:street-taxi#13] recovery-teleport {"to":[-116.47,117.03]}
+PASS [vehicle:street-taxi#13] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#13] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.74}
+  drive {"cycle":13,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.69,"turn_right":-0.555,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#13] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#13] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.42}
+  drive {"cycle":13,"forward":12.83,"forwardSpeed":10.62,"reverseSpeed":-6.95,"turn_left":0.629,"turn_right":-0.051,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#13] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#13] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.69}
+  drive {"cycle":13,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-7.76,"turn_left":0.924,"turn_right":-0.66,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#13] walk-stuck {"target":[-157.81,121.99],"at":[-157,120.7],"label":"street-van"}
+FIND [vehicle:street-van#13] recovery-teleport {"to":[-157.81,121.99]}
+PASS [vehicle:street-van#13] E enters street-van {"drivingId":"street-van","playerVisibleBefore":true}
+PASS [vehicle:street-van#13] E exits street-van; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.27}
+  drive {"cycle":13,"forward":0.32,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.725,"turn_right":-0.03,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-truck#13] walk-stuck {"target":[158,-0.8400000000000001],"at":[-10.8,36.5],"label":"street-truck"}
+FIND [vehicle:street-truck#13] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#13] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#13] walk-stuck {"target":[-4.71,42.39],"at":[109.8,17.1],"label":"street-delivery"}
+FIND [vehicle:street-delivery#13] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#13] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#14] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#14] recovery-teleport {"to":[157.98,28.29]}
+PASS [vehicle:my-bike#14] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#14] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.95}
+  drive {"cycle":14,"forward":0.01,"forwardSpeed":13.27,"reverseSpeed":0,"turn_left":0.707,"turn_right":-0.837,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#14] walk-stuck {"target":[-110.27,117.04],"at":[-16.2,83.4],"label":"street-taxi"}
+FIND [vehicle:street-taxi#14] recovery-teleport {"to":[-110.27,117.04]}
+PASS [vehicle:street-taxi#14] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#14] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.75}
+  drive {"cycle":14,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.67,"turn_right":-0.521,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#14] walk-stuck {"target":[-74.47,8.49],"at":[-73.8,12.5],"label":"street-suv"}
+FIND [vehicle:street-suv#14] recovery-teleport {"to":[-74.47,8.49]}
+PASS [vehicle:street-suv#14] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#14] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.41}
+  drive {"cycle":14,"forward":0,"forwardSpeed":-0.01,"reverseSpeed":-6.94,"turn_left":0.707,"turn_right":-0.19,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-police#14] walk-stuck {"target":[81.75,13.75],"at":[-46.9,18.8],"label":"street-police"}
+FIND [vehicle:street-police#14] recovery-teleport {"to":[81.75,13.75]}
+PASS [vehicle:street-police#14] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#14] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.73}
+  drive {"cycle":14,"forward":0.12,"forwardSpeed":-0.02,"reverseSpeed":-7.93,"turn_left":0.903,"turn_right":-0.713,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#14] walk-stuck {"target":[-150.46,122.27],"at":[-70.5,88],"label":"street-van"}
+FIND [vehicle:street-van#14] recovery-teleport {"to":[-150.46,122.27]}
+FAIL [vehicle:street-van#14] E enters street-van {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-truck#14] walk-stuck {"target":[158,-0.8400000000000001],"at":[109.7,124.3],"label":"street-truck"}
+FIND [vehicle:street-truck#14] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#14] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#14] walk-stuck {"target":[-4.71,42.39],"at":[-4.7,43.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#14] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#14] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#15] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#15] recovery-teleport {"to":[158,28.279999999999998]}
+PASS [vehicle:my-bike#15] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#15] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.86}
+  drive {"cycle":15,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-1.12,"turn_left":0.478,"turn_right":-0.032,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-taxi#15] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#15] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.35}
+  drive {"cycle":15,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.911,"turn_right":-0.463,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#15] walk-stuck {"target":[-67.61,8.450000000000001],"at":[-68.2,21.9],"label":"street-suv"}
+FIND [vehicle:street-suv#15] recovery-teleport {"to":[-67.61,8.450000000000001]}
+PASS [vehicle:street-suv#15] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#15] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.4}
+  drive {"cycle":15,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.86,"turn_right":-0.543,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#15] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#15] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.36}
+  drive {"cycle":15,"forward":18.43,"forwardSpeed":15.14,"reverseSpeed":-7.87,"turn_left":1.043,"turn_right":-0.536,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#15] walk-stuck {"target":[-150.46,122.27],"at":[-84.4,98.6],"label":"street-van"}
+FIND [vehicle:street-van#15] recovery-teleport {"to":[-150.46,122.27]}
+FAIL [vehicle:street-van#15] E enters street-van {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-truck#15] walk-stuck {"target":[158,-0.8400000000000001],"at":[96.5,124.3],"label":"street-truck"}
+FIND [vehicle:street-truck#15] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#15] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#15] walk-stuck {"target":[-4.71,42.39],"at":[-4.8,43.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#15] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#15] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#16] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#16] recovery-teleport {"to":[157.98,28.29]}
+PASS [vehicle:my-bike#16] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#16] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.01}
+  drive {"cycle":16,"forward":0,"forwardSpeed":0.08,"reverseSpeed":-1.1,"turn_left":0.742,"turn_right":-0.764,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-taxi#16] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#16] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.73}
+  drive {"cycle":16,"forward":0.36,"forwardSpeed":0.03,"reverseSpeed":-6.95,"turn_left":0.712,"turn_right":-0.468,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#16] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#16] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.41}
+  drive {"cycle":16,"forward":13.01,"forwardSpeed":10.69,"reverseSpeed":-6.95,"turn_left":0.88,"turn_right":-0.534,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-police#16] walk-stuck {"target":[157.92,-33.03],"at":[-6.3,38.8],"label":"street-police"}
+FIND [vehicle:street-police#16] recovery-teleport {"to":[157.92,-33.03]}
+PASS [vehicle:street-police#16] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#16] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.37}
+  drive {"cycle":16,"forward":7.2,"forwardSpeed":14.15,"reverseSpeed":-7.86,"turn_left":0.943,"turn_right":-0.678,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#16] walk-stuck {"target":[-150.46,122.27],"at":[-25.1,19.5],"label":"street-van"}
+FIND [vehicle:street-van#16] recovery-teleport {"to":[-150.46,122.27]}
+FAIL [vehicle:street-van#16] E enters street-van {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-truck#16] walk-stuck {"target":[158,-0.8400000000000001],"at":[104.4,124.3],"label":"street-truck"}
+FIND [vehicle:street-truck#16] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#16] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#16] walk-stuck {"target":[-4.71,42.39],"at":[-0.4,46.8],"label":"street-delivery"}
+FIND [vehicle:street-delivery#16] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#16] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#17] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#17] recovery-teleport {"to":[157.97,28.279999999999998]}
+PASS [vehicle:my-bike#17] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#17] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.64}
+  drive {"cycle":17,"forward":0.02,"forwardSpeed":0.06,"reverseSpeed":-1.18,"turn_left":0.738,"turn_right":-0.757,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#17] walk-stuck {"target":[-57.57,115.13000000000001],"at":[-17.6,104.3],"label":"street-taxi"}
+FIND [vehicle:street-taxi#17] recovery-teleport {"to":[-57.57,115.13000000000001]}
+PASS [vehicle:street-taxi#17] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#17] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.75}
+  drive {"cycle":17,"forward":11.71,"forwardSpeed":10.14,"reverseSpeed":-6.95,"turn_left":0.853,"turn_right":-0.467,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#17] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#17] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.42}
+  drive {"cycle":17,"forward":0.12,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.783,"turn_right":-0.587,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-police#17] walk-stuck {"target":[157.95,-93.19000000000001],"at":[-6.3,38.8],"label":"street-police"}
+FIND [vehicle:street-police#17] recovery-teleport {"to":[157.95,-93.19000000000001]}
+PASS [vehicle:street-police#17] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#17] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.16}
+  drive {"cycle":17,"forward":14.48,"forwardSpeed":15.03,"reverseSpeed":-7.92,"turn_left":0.929,"turn_right":-0.758,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#17] walk-stuck {"target":[-150.46,122.27],"at":[-90.8,42.2],"label":"street-van"}
+FIND [vehicle:street-van#17] recovery-teleport {"to":[-150.46,122.27]}
+FAIL [vehicle:street-van#17] E enters street-van {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-truck#17] walk-stuck {"target":[158,-0.8400000000000001],"at":[96.5,124.3],"label":"street-truck"}
+FIND [vehicle:street-truck#17] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#17] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#17] walk-stuck {"target":[-4.71,42.39],"at":[46.9,35.2],"label":"street-delivery"}
+FIND [vehicle:street-delivery#17] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#17] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:my-car#18] walk-stuck {"target":[158.22,30.54],"at":[157,31],"label":"my-car"}
+FIND [vehicle:my-car#18] recovery-teleport {"to":[158.22,30.54]}
+FAIL [vehicle:my-car#18] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#18] recovery-teleport {"to":[157.99,28.279999999999998]}
+PASS [vehicle:my-bike#18] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#18] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.83}
+  drive {"cycle":18,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-1.13,"turn_left":0.694,"turn_right":-0.43,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-taxi#18] walk-stuck {"target":[-31.53,103.74000000000001],"at":[-31.4,114.2],"label":"street-taxi"}
+FIND [vehicle:street-taxi#18] recovery-teleport {"to":[-31.53,103.74000000000001]}
+PASS [vehicle:street-taxi#18] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#18] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.75}
+  drive {"cycle":18,"forward":0.13,"forwardSpeed":0.03,"reverseSpeed":-6.93,"turn_left":0.802,"turn_right":-0.498,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-suv#18] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#18] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.71}
+  drive {"cycle":18,"forward":0.16,"forwardSpeed":-0.01,"reverseSpeed":-6.95,"turn_left":0.811,"turn_right":-0.764,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#18] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#18] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.15}
+  drive {"cycle":18,"forward":0,"forwardSpeed":14.83,"reverseSpeed":-7.91,"turn_left":1.006,"turn_right":-0.736,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#18] walk-stuck {"target":[-150.46,122.27],"at":[-85.3,97.1],"label":"street-van"}
+FIND [vehicle:street-van#18] recovery-teleport {"to":[-150.46,122.27]}
+FAIL [vehicle:street-van#18] E enters street-van {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-truck#18] walk-stuck {"target":[158,-0.8400000000000001],"at":[100.6,125.4],"label":"street-truck"}
+FIND [vehicle:street-truck#18] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#18] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#18] walk-stuck {"target":[-4.71,42.39],"at":[-3.2,42.2],"label":"street-delivery"}
+FIND [vehicle:street-delivery#18] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#18] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+FAIL [vehicle:my-car#19] E enters my-car {"drivingId":"my-bike","playerVisibleBefore":true}
+FIND [vehicle:my-bike#19] recovery-teleport {"to":[157.98,28.29]}
+PASS [vehicle:my-bike#19] E enters my-bike {"drivingId":"my-bike","playerVisibleBefore":true}
+PASS [vehicle:my-bike#19] E exits my-bike; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":2.07}
+  drive {"cycle":19,"forward":0.01,"forwardSpeed":15.69,"reverseSpeed":-0.01,"turn_left":0.739,"turn_right":-0.766,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-taxi#19] E enters street-taxi {"drivingId":"street-taxi","playerVisibleBefore":true}
+PASS [vehicle:street-taxi#19] E exits street-taxi; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.76}
+  drive {"cycle":19,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.94,"turn_left":0.724,"turn_right":-0.6,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-suv#19] walk-stuck {"target":[-9.72,56.5],"at":[-22.9,60.7],"label":"street-suv"}
+FIND [vehicle:street-suv#19] recovery-teleport {"to":[-9.72,56.5]}
+PASS [vehicle:street-suv#19] E enters street-suv {"drivingId":"street-suv","playerVisibleBefore":true}
+PASS [vehicle:street-suv#19] E exits street-suv; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.53}
+  drive {"cycle":19,"forward":0,"forwardSpeed":0.03,"reverseSpeed":-6.92,"turn_left":0.808,"turn_right":-0.551,"cameraModes":["far","hood","chase"]}
+PASS [vehicle:street-police#19] E enters street-police {"drivingId":"street-police","playerVisibleBefore":true}
+PASS [vehicle:street-police#19] E exits street-police; player and vehicle both visible {"exited":true,"playerVisible":true,"playerOnScreen":true,"vehicleVisible":true,"vehicleOnScreen":true,"gap":1.33}
+  drive {"cycle":19,"forward":0,"forwardSpeed":14.98,"reverseSpeed":-7.92,"turn_left":1.118,"turn_right":-0.674,"cameraModes":["far","hood","chase"]}
+FIND [vehicle:street-van#19] walk-stuck {"target":[-150.46,122.27],"at":[-135.7,96.6],"label":"street-van"}
+FIND [vehicle:street-van#19] recovery-teleport {"to":[-150.46,122.27]}
+FAIL [vehicle:street-van#19] E enters street-van {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-truck#19] walk-stuck {"target":[158,-0.8400000000000001],"at":[96,124.3],"label":"street-truck"}
+FIND [vehicle:street-truck#19] recovery-teleport {"to":[158,-0.8400000000000001]}
+FAIL [vehicle:street-truck#19] E enters street-truck {"drivingId":null,"playerVisibleBefore":true}
+FIND [vehicle:street-delivery#19] walk-stuck {"target":[-4.71,42.39],"at":[97.8,13.5],"label":"street-delivery"}
+FIND [vehicle:street-delivery#19] recovery-teleport {"to":[-4.71,42.39]}
+FAIL [vehicle:street-delivery#19] E enters street-delivery {"drivingId":null,"playerVisibleBefore":true}
+PASS [interiors] walk in through the riverside-home entrance {"at":[-24,98.7]}
+PASS [interiors] walk in through the corner-cafe entrance {"at":[23.7,98.6]}
+PASS [interiors] walk in through the makers-studio entrance {"at":[55.6,98.6]}
+PASS [beach] walk to the beach
+PASS [forest] walk into the forest beyond the city {"reachedX":167.8}
+
+227/285 steps passed, 174 findings, 546 anomaly kinds over 28550 samples, 8837.7s

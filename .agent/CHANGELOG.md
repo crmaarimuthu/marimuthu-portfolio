@@ -4,6 +4,119 @@ Rolling log of notable changes made across coding-agent sessions. Not a
 replacement for `git log` — this is for the *why*/context behind changes that
 git history alone won't show. Append newest entry at the top.
 
+## 2027-01-02: reconstruction pass, Phases 0–1 (PR #16)
+
+Details: `docs/FINAL_DELIVERY_REPORT.md` "Reconstruction pass"; bugs `docs/audit/ALL_BUGS_AND_ROOT_CAUSES.md`.
+
+- **Lifecycle and visibility**: seated IK driver, animated enter/exit, exit camera aim, reach to the
+  body (`vehicleReach.ts`), walk round the body (`approachPath.ts`), measured hood camera,
+  vehicles on the terrain (`vehicleGround.ts`, visual only).
+- **City edge** (`cityBoundary.ts`): the edge is a wall for the whole body; it used to clamp the
+  centre and keep the speed (a truck read 17 m/s while still). Exit spots live in `exitSpot.ts`.
+- **`compileSafely`** replaces three's `compileAsync` (it throws when a region unmounts mid-compile
+  and never settles, holding the governor).
+- **Governor ceiling** honours `gpuQualityCeiling`: the UHD 620 used to step up to MEDIUM after
+  30 min of headroom (26 FPS).
+- **Tools**: `world-play-audit` (20 cycles, exit-refusal fields, `getOut()`), `world-seat-shots`,
+  `world-ground-check`, `world-sustained-fps`, `sample-machine-counters.ps1`, `visual-diff`,
+  `measure-vehicle-anchors`, compliance matrix builder.
+- **Mistakes to avoid**
+  - Check `git log -- <file>` before writing a "new" deliverable: RENDERING_PIPELINE.md already
+    existed and was nearly overwritten.
+  - Don't run lint/tests/builds during a sustained FPS run; they skew it.
+  - The audit's circuit legs measure the bot (straight-line steering), not the driving.
+
+## 2027-01-01: open-world v2, third pass (PR #16 review)
+
+Details are in `docs/FINAL_DELIVERY_REPORT.md` under "Third pass".
+
+- **Assets**
+  - vinish.dev CC BY vehicles for every type (`tools/prepare-vehicle-models.mjs`).
+  - CMU mocap retargeted (`tools/retarget-mocap.mjs`).
+  - 11 more Poly Haven props (33 in all).
+- **Interiors**
+  - `WalkableDistrict.tsx` has merged PBR boxes, ceilings and pendants.
+  - Footprints in `walkableLayout.ts` drive the collision walls and the accessibility test.
+  - Shell and furniture stream as separate regions.
+- **Startup**: `ShaderWarmup` issues `compileAsync` before the texture uploads.
+- **AI**
+  - `pedestrianAI` has `vehicleThreat`, evade, alarm and `startle`.
+  - `trafficAI` honks at a player who blocks it.
+  - horn events go through `worldEvents` to `AudioEngine`.
+- **Mistakes to avoid**
+  - Working copies are CRLF. A Node `replace` patch must normalise `\r\n`
+    first, or it silently does nothing.
+  - `KHR_materials_transmission` on any visible prop adds a full second
+    scene render. `propMaterials.ts` swaps it for alpha glass.
+  - React 19 renders suspended siblings one after another, so `useGLTF` in a
+    room is a waterfall. Call `preloadProps`/`useGLTF.preload` first.
+  - Importing drei in a Vitest test crashes on canvas. Keep pure helpers in
+    their own module.
+
+## 2026-12-31 (later): open-world v2, second pass
+
+This pass closed the gaps from the first hand-off. Details are in
+`docs/FINAL_DELIVERY_REPORT.md`.
+
+- **Assets**
+  - CarConcept (CC-BY): badges removed, 3 LODs. LOW draws only the far mesh.
+  - Renderpeople people share retargeted mocap clips.
+  - 22 Poly Haven props, all meshopt + WebP.
+- **AI and audio**: IDM lane traffic, a pedestrian graph with crossings,
+  procedural Web Audio.
+- **Engine**
+  - streamed interiors (`engine/streaming/`)
+  - quality governor plus AUTO
+  - shader-loading fixes
+- **Rendering**
+  - planar water mirror, volumetric-light approximation, PCSS for three
+    r185, ray-marched clouds, GPU particles
+  - edge bevel, flow map, lacy foam
+  - noon IBL normalisation
+- **Mistakes to avoid**
+  - `shadows={true}` on the R3F Canvas resets the shadow type on every
+    re-render, which compiles every lit shader twice. Use `"percentage"`.
+  - A postprocessing `Effect` method must not be called `update`.
+  - The oblique-clipped mirror camera clips the sky dome, so draw the sky
+    first on its own layer.
+  - Browser checks that hold keys for a fixed wall-clock time on a slow
+    GPU measure the frame rate, not behaviour. Poll for the expected state
+    instead, and drive on open ground (`placeDrivenVehicle`).
+
+## 2026-12-31: open-world v2 (`feature/aaa-open-world-portfolio-v2`)
+
+The work followed the master prompt: audit, then fix, then upgrade, with
+evidence. The full write-up is in `docs/FINAL_DELIVERY_REPORT.md`.
+
+- **Controls**: A/D were mirrored and steering was inverted. The root
+  cause was mixed coordinate frames; the fix is one basis in
+  `player/cameraBasis.ts`. Locomotion is now camera-relative. Input
+  supports rebinding (pause menu) and a gamepad. Vehicles use a dynamic
+  bicycle model at a fixed 120 Hz.
+- **Performance**: the baseline auto-picked HIGH on a UHD 620 and ran at
+  6 FPS. Now:
+  - a GPU-renderer ceiling picks LOW, which runs at 39–49 FPS
+  - instancing cut draw calls from 734 to 259
+  - shader warm-up compiles against the composer's HalfFloat target
+  - materials are uniform-ised (76 → 38 programs)
+  - terrain builds in 0.7 s (was 6.6 s)
+- **World**:
+  - procedural PBR facades on Poly Haven CC0 scans
+  - terrain, beach and hills
+  - Gerstner ocean
+  - three tree species with LOD
+  - sky with clouds, weather, PMREM IBL
+  - HDR post chain on MEDIUM and above
+- **HUD**: pause and settings, map with waypoints, minimap, speedometer,
+  FPS counter.
+- **Tests**: browser assertions in `tools/world-assert.mjs`, plus new unit
+  suites for key bindings, gamepad, world layout, the game store and the
+  fixed step. The key-binding tests exposed a real bug: `rebind` could
+  leave an action with no key. It is fixed by swapping keys.
+- **Mistake to avoid**: `git worktree remove --force` on a worktree whose
+  `node_modules` was a junction deleted the main `node_modules/.bin`.
+  `npm ci` restored it, after stopping `next start` first.
+
 ## 2026-07-21 (AAA 3D pass, same day as the CSS-only cinematic pass below)
 
 Follow-up session, same day: the user gave real identity/specialization

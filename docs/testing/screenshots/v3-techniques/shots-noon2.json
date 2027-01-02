@@ -1,0 +1,75 @@
+{
+  "when": "2026-12-31T10:35:02.901Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "MEDIUM",
+  "readyMs": 15081,
+  "errors": [],
+  "results": [
+    {
+      "name": "noon-clear",
+      "file": "noon-clear.jpg",
+      "fps": 16.1,
+      "p95ms": 82.9,
+      "programs": 65,
+      "textures": 108,
+      "env": {
+        "hours": 13.25,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "late-clear",
+      "file": "late-clear.jpg",
+      "fps": 14.7,
+      "p95ms": 83.5,
+      "programs": 66,
+      "textures": 108,
+      "env": {
+        "hours": 16.7,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "noon-again",
+      "file": "noon-again.jpg",
+      "fps": 13.3,
+      "p95ms": 83.6,
+      "programs": 66,
+      "textures": 108,
+      "env": {
+        "hours": 13.21,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    }
+  ]
+}

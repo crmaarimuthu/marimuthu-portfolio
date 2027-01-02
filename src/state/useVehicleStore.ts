@@ -12,6 +12,9 @@ interface VehicleStoreState {
   /** Nearest enterable vehicle within prompt range (null when driving or none near). */
   nearbyVehicleId: string | null;
   nearbyVehicleLabel: string | null;
+  /** Getting out: "braking" (E pressed while moving), "blocked" (no room beside, in front or behind), else null. */
+  exitNotice: "braking" | "blocked" | null;
+  setExitNotice: (notice: "braking" | "blocked" | null) => void;
   enterVehicle: (instanceId: string) => void;
   exitVehicle: () => void;
   setNearbyVehicle: (instanceId: string | null, label: string | null) => void;
@@ -21,9 +24,11 @@ export const useVehicleStore = create<VehicleStoreState>((set) => ({
   drivingVehicleId: null,
   nearbyVehicleId: null,
   nearbyVehicleLabel: null,
+  exitNotice: null,
+  setExitNotice: (exitNotice) => set({ exitNotice }),
   enterVehicle: (instanceId) =>
     set({ drivingVehicleId: instanceId, nearbyVehicleId: null, nearbyVehicleLabel: null }),
-  exitVehicle: () => set({ drivingVehicleId: null }),
+  exitVehicle: () => set({ drivingVehicleId: null, exitNotice: null }),
   setNearbyVehicle: (instanceId, label) =>
     set({ nearbyVehicleId: instanceId, nearbyVehicleLabel: label }),
 }));

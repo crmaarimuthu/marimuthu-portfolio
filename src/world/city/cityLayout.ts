@@ -180,6 +180,21 @@ export const CITY_STREETLIGHTS: Array<{ id: string; x: number; z: number }> = [
   ...[-30, 0, 30].map((z, i) => ({ id: `lamp-west-${i}`, x: -59.8, z })),
 ];
 
+/**
+ * Yaw of a lamp's cantilever arm so it reaches over its road; local +Z
+ * maps to world (sin θ, cos θ). Shared by the lamp meshes and the pooled
+ * light emitters so the light sits under the visible lamp head.
+ */
+export function streetlightArmYaw(id: string): number {
+  if (id.startsWith("lamp-east")) return -Math.PI / 2;
+  if (id.startsWith("lamp-west")) return Math.PI / 2;
+  if (id.startsWith("lamp-north")) return 0;
+  return Math.PI;
+}
+
+/** Horizontal reach of the lamp head from the pole (m). */
+export const STREETLIGHT_ARM_REACH = 1.05;
+
 /** Pavement details and raised pedestrian visual cues (non-colliding). */
 export interface CityCrosswalk {
   id: string;

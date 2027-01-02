@@ -1,0 +1,418 @@
+{
+  "quality": "MEDIUM",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "allOnEnd": {
+    "frameMs": 89.91,
+    "p50": 82.1,
+    "frames": 79
+  },
+  "viewport": "1600x900",
+  "renderInfo": {
+    "calls": 1,
+    "triangles": 1,
+    "geometries": 387,
+    "textures": 108,
+    "programs": 50,
+    "programsByType": {
+      "PMREM.Background": 1,
+      "SkyShader": 2,
+      "SkyDome": 2,
+      "PMREMGGXConvolution": 1,
+      "unnamed": 26,
+      "GpuParticles": 1,
+      "Glass": 1,
+      "Mechanical": 1,
+      "Interior 1": 1,
+      "Interior 3 Carmine": 1,
+      "Hardware": 1,
+      "Dashboard": 1,
+      "License": 1,
+      "Paint 2 Carmine": 1,
+      "Disc": 1,
+      "LuminanceMaterial": 1,
+      "DownsamplingMaterial": 1,
+      "UpsamplingMaterial": 1,
+      "EffectMaterial": 3,
+      "EdgeDetectionMaterial": 1,
+      "SMAAWeightsMaterial": 1
+    },
+    "pixelRatio": 1,
+    "size": {
+      "w": 1600,
+      "h": 900
+    }
+  },
+  "allOn": {
+    "frameMs": 45.94,
+    "p50": 44.3,
+    "frames": 55
+  },
+  "results": [
+    {
+      "label": "sky (Preetham)",
+      "costMsMedian": -11.53,
+      "rounds": [
+        {
+          "on": 78.53,
+          "off": 79.26,
+          "cost": -0.73
+        },
+        {
+          "on": 85.94,
+          "off": 97.47,
+          "cost": -11.53
+        },
+        {
+          "on": 109.46,
+          "off": 133.71,
+          "cost": -24.25
+        }
+      ]
+    },
+    {
+      "label": "clouds (dome)",
+      "costMsMedian": 41.53,
+      "rounds": [
+        {
+          "on": 112.44,
+          "off": 69.45,
+          "cost": 42.99
+        },
+        {
+          "on": 121.87,
+          "off": 80.34,
+          "cost": 41.53
+        },
+        {
+          "on": 196.52,
+          "off": 282.39,
+          "cost": -85.87
+        }
+      ]
+    },
+    {
+      "label": "ocean",
+      "costMsMedian": 20.8,
+      "rounds": [
+        {
+          "on": 148.91,
+          "off": 164.47,
+          "cost": -15.56
+        },
+        {
+          "on": 185.81,
+          "off": 103.77,
+          "cost": 82.04
+        },
+        {
+          "on": 125.58,
+          "off": 104.78,
+          "cost": 20.8
+        }
+      ]
+    },
+    {
+      "label": "terrain",
+      "costMsMedian": 49.56,
+      "rounds": [
+        {
+          "on": 148.31,
+          "off": 87.69,
+          "cost": 60.62
+        },
+        {
+          "on": 246.06,
+          "off": 196.5,
+          "cost": 49.56
+        },
+        {
+          "on": 139.78,
+          "off": 108.82,
+          "cost": 30.96
+        }
+      ]
+    },
+    {
+      "label": "vegetation",
+      "costMsMedian": 22.85,
+      "rounds": [
+        {
+          "on": 140.83,
+          "off": 120.17,
+          "cost": 20.66
+        },
+        {
+          "on": 144.57,
+          "off": 121.72,
+          "cost": 22.85
+        },
+        {
+          "on": 131.08,
+          "off": 97.88,
+          "cost": 33.2
+        }
+      ]
+    },
+    {
+      "label": "buildings (facade shader)",
+      "costMsMedian": -16.24,
+      "rounds": [
+        {
+          "on": 150.15,
+          "off": 135.54,
+          "cost": 14.61
+        },
+        {
+          "on": 118.08,
+          "off": 134.32,
+          "cost": -16.24
+        },
+        {
+          "on": 129.78,
+          "off": 244.03,
+          "cost": -114.25
+        }
+      ]
+    },
+    {
+      "label": "city ground (roads/kerbs/lamps)",
+      "costMsMedian": 13.19,
+      "rounds": [
+        {
+          "on": 133.99,
+          "off": 114.83,
+          "cost": 19.16
+        },
+        {
+          "on": 98.15,
+          "off": 84.96,
+          "cost": 13.19
+        },
+        {
+          "on": 118.71,
+          "off": 136.38,
+          "cost": -17.67
+        }
+      ]
+    },
+    {
+      "label": "shadow map updates",
+      "costMsMedian": 42.72,
+      "rounds": [
+        {
+          "on": 159.75,
+          "off": 63.79,
+          "cost": 95.96
+        },
+        {
+          "on": 90.53,
+          "off": 83.68,
+          "cost": 6.85
+        },
+        {
+          "on": 143.63,
+          "off": 100.9,
+          "cost": 42.72
+        }
+      ]
+    },
+    {
+      "label": "bloom",
+      "costMsMedian": 0.94,
+      "rounds": [
+        {
+          "on": 110.62,
+          "off": 98.02,
+          "cost": 12.6
+        },
+        {
+          "on": 82.95,
+          "off": 82.01,
+          "cost": 0.94
+        },
+        {
+          "on": 99.41,
+          "off": 98.93,
+          "cost": 0.47
+        }
+      ]
+    },
+    {
+      "label": "ambient occlusion",
+      "costMsMedian": 0.69,
+      "rounds": [
+        {
+          "on": 160.03,
+          "off": 252.88,
+          "cost": -92.85
+        },
+        {
+          "on": 74.78,
+          "off": 74.1,
+          "cost": 0.69
+        },
+        {
+          "on": 80.01,
+          "off": 79.13,
+          "cost": 0.88
+        }
+      ]
+    },
+    {
+      "label": "motion blur",
+      "skipped": "disabled in settings"
+    },
+    {
+      "label": "depth of field",
+      "skipped": "disabled in settings"
+    },
+    {
+      "label": "volumetric light (shafts + in-scatter)",
+      "costMsMedian": -14.33,
+      "rounds": [
+        {
+          "on": 80.85,
+          "off": 95.18,
+          "cost": -14.33
+        },
+        {
+          "on": 96.16,
+          "off": 141.81,
+          "cost": -45.66
+        },
+        {
+          "on": 86.68,
+          "off": 87.14,
+          "cost": -0.46
+        }
+      ]
+    },
+    {
+      "label": "planar water reflection",
+      "costMsMedian": 2.07,
+      "rounds": [
+        {
+          "on": 89.34,
+          "off": 86.63,
+          "cost": 2.71
+        },
+        {
+          "on": 93.41,
+          "off": 91.34,
+          "cost": 2.07
+        },
+        {
+          "on": 86.84,
+          "off": 86.77,
+          "cost": 0.07
+        }
+      ]
+    },
+    {
+      "label": "PCSS soft shadows",
+      "costMsMedian": 3.84,
+      "rounds": [
+        {
+          "on": 83.2,
+          "off": 79.36,
+          "cost": 3.84
+        },
+        {
+          "on": 91.08,
+          "off": 82.11,
+          "cost": 8.97
+        },
+        {
+          "on": 85.81,
+          "off": 85.19,
+          "cost": 0.63
+        }
+      ]
+    },
+    {
+      "label": "ray-marched clouds",
+      "costMsMedian": 6.86,
+      "rounds": [
+        {
+          "on": 83.95,
+          "off": 90.35,
+          "cost": -6.4
+        },
+        {
+          "on": 84.26,
+          "off": 77.4,
+          "cost": 6.86
+        },
+        {
+          "on": 105.22,
+          "off": 94.34,
+          "cost": 10.88
+        }
+      ]
+    },
+    {
+      "label": "GPU particles",
+      "costMsMedian": 6.33,
+      "rounds": [
+        {
+          "on": 99.44,
+          "off": 86.51,
+          "cost": 12.93
+        },
+        {
+          "on": 106.86,
+          "off": 100.53,
+          "cost": 6.33
+        },
+        {
+          "on": 96.16,
+          "off": 112.49,
+          "cost": -16.33
+        }
+      ]
+    },
+    {
+      "label": "building edge bevel",
+      "costMsMedian": 4.6,
+      "rounds": [
+        {
+          "on": 82.5,
+          "off": 75.76,
+          "cost": 6.74
+        },
+        {
+          "on": 81.25,
+          "off": 87.04,
+          "cost": -5.8
+        },
+        {
+          "on": 88.15,
+          "off": 83.55,
+          "cost": 4.6
+        }
+      ]
+    },
+    {
+      "label": "surf-zone flow map",
+      "costMsMedian": 8.05,
+      "rounds": [
+        {
+          "on": 92.39,
+          "off": 90.05,
+          "cost": 2.34
+        },
+        {
+          "on": 89.53,
+          "off": 81.48,
+          "cost": 8.05
+        },
+        {
+          "on": 95.41,
+          "off": 71.79,
+          "cost": 23.62
+        }
+      ]
+    }
+  ],
+  "note": "Costs are frame-time deltas at the spawn viewpoint; GPU-bound overlap means they do not sum exactly."
+}

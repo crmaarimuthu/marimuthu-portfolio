@@ -6,12 +6,12 @@ This file is a lookup table — find your module, jump straight to the doc + sou
 | Module | Source | Doc |
 |---|---|---|
 | Rendering bootstrap, capability detection, quality profiles | `src/engine/core/`, `src/config/quality.ts` | `docs/PERFORMANCE.md` |
-| Input (keyboard + touch, unified `InputManager`) | `src/engine/input/` | `docs/MOBILE_CONTROLS.md` |
+| Input (keyboard, touch and gamepad through the unified `InputManager`; rebindable keys) | `src/engine/input/` | `docs/architecture/PHYSICS_AND_CONTROLS.md`, `docs/MOBILE_CONTROLS.md` |
 | Interaction targeting (doors/chairs/NPCs/vehicles) | `src/engine/interaction/` | `docs/INTERACTION_SYSTEM.md` |
 | Player locomotion, collision, camera, animation state | `src/player/` | `docs/PLAYER_SYSTEM.md`, `docs/ANIMATION_SYSTEM.md` |
 | Office world (layout, doors, collision, rooms/props) | `src/world/office/` | `docs/OFFICE_WORLD.md` |
 | City world (roads, buildings, pedestrians, traffic) | `src/world/city/` | `docs/CITY_WORLD.md` |
-| Drivable vehicles (arcade physics, enter/drive/exit) | `src/vehicles/` | `docs/CITY_WORLD.md` |
+| Drivable vehicles (dynamic bicycle model, fixed 120 Hz, enter/drive/exit) | `src/vehicles/` | `docs/architecture/PHYSICS_AND_CONTROLS.md` |
 | NPCs (identity, 12-state state machine, workstation assignment) | `src/characters/npc/`, `src/world/office/npc/` | `docs/NPC_SYSTEM.md` |
 | Teams | `src/characters/teams/` | `docs/TEAM_SYSTEM.md` |
 | Navigation (zone-graph BFS pathfinding) | `src/navigation/` | `docs/NAVIGATION_SYSTEM.md` |
@@ -25,6 +25,9 @@ This file is a lookup table — find your module, jump straight to the doc + sou
 | HUD / loading screen / dialogue overlay | `src/ui/` | — |
 | State (Zustand) | `src/state/` | see below |
 | Engine choice rationale | — | `docs/ADR_001_3D_ENGINE_SELECTION.md` |
+| Open-world rendering (materials, post-processing, LightPool, warm-up, dynamic resolution) | `src/engine/{materials,postprocessing,rendering,performance}/` | `docs/architecture/RENDERING_PIPELINE.md` |
+| Terrain, ocean, vegetation, sky, weather | `src/world/{terrain,environment}/` | `docs/architecture/WORLD_ARCHITECTURE.md` |
+| Game HUD (pause/settings, map, minimap, speedometer) | `src/ui/GameHud.tsx`, `src/state/useGameStore.ts`, `src/state/useSettingsStore.ts` | `docs/architecture/WORLD_ARCHITECTURE.md` |
 
 ## State stores (Zustand)
 

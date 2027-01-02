@@ -1,0 +1,76 @@
+{
+  "when": "2027-01-02T01:39:45.060Z",
+  "errors": [],
+  "results": [
+    {
+      "name": "plateau",
+      "at": [
+        30,
+        2
+      ],
+      "groundY": 0,
+      "bodyCenterY": 0.57,
+      "bodyBottomY": -0.005,
+      "vehicleOccluder": null,
+      "onScreen": true,
+      "driverVisible": true,
+      "driverCenterY": 0.66
+    },
+    {
+      "name": "east-edge",
+      "at": [
+        156,
+        20
+      ],
+      "groundY": 0.5171792726486661,
+      "bodyCenterY": 1.07,
+      "bodyBottomY": 0.31,
+      "vehicleOccluder": null,
+      "onScreen": true,
+      "driverVisible": true,
+      "driverCenterY": 1.17
+    },
+    {
+      "name": "east-edge-across",
+      "at": [
+        156,
+        -30
+      ],
+      "groundY": 0.4639917999955193,
+      "bodyCenterY": 1.08,
+      "bodyBottomY": 0.22,
+      "vehicleOccluder": null,
+      "onScreen": true,
+      "driverVisible": true,
+      "driverCenterY": 1.24
+    },
+    {
+      "name": "beach",
+      "at": [
+        -60,
+        116
+      ],
+      "groundY": -0.36,
+      "bodyCenterY": 0.21,
+      "bodyBottomY": -0.435,
+      "vehicleOccluder": null,
+      "onScreen": true,
+      "driverVisible": true,
+      "driverCenterY": 0.3
+    },
+    {
+      "name": "beach-downhill",
+      "at": [
+        -40,
+        114
+      ],
+      "groundY": -0.24,
+      "bodyCenterY": 0.34,
+      "bodyBottomY": -0.345,
+      "vehicleOccluder": null,
+      "onScreen": true,
+      "driverVisible": true,
+      "driverCenterY": 0.37
+    }
+  ]
+}

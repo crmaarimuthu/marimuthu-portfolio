@@ -1,0 +1,119 @@
+{
+  "when": "2026-12-31T11:37:54.014Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "MEDIUM",
+  "readyMs": 21177,
+  "errors": [],
+  "results": [
+    {
+      "name": "car-hero-34",
+      "file": "car-hero-34.jpg",
+      "fps": 17,
+      "p95ms": 83.4,
+      "programs": 49,
+      "textures": 109,
+      "env": {
+        "hours": 16.62,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "car-hero-side",
+      "file": "car-hero-side.jpg",
+      "fps": 15.2,
+      "p95ms": 83.5,
+      "programs": 50,
+      "textures": 109,
+      "env": {
+        "hours": 16.64,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "car-street-pair",
+      "file": "car-street-pair.jpg",
+      "fps": 14.4,
+      "p95ms": 83.6,
+      "programs": 50,
+      "textures": 109,
+      "env": {
+        "hours": 16.65,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "person-close",
+      "file": "person-close.jpg",
+      "fps": 18.2,
+      "p95ms": 83.4,
+      "programs": 50,
+      "textures": 109,
+      "env": {
+        "hours": 16.64,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    },
+    {
+      "name": "person-walkers",
+      "file": "person-walkers.jpg",
+      "fps": 13.6,
+      "p95ms": 100.1,
+      "programs": 50,
+      "textures": 109,
+      "env": {
+        "hours": 16.64,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        }
+      }
+    }
+  ]
+}

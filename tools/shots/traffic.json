@@ -1,0 +1,53 @@
+[
+  {
+    "name": "traffic-main-road",
+    "time": 15,
+    "waitMs": 4000,
+    "camera": {
+      "position": [
+        -20,
+        3.2,
+        12.5
+      ],
+      "target": [
+        10,
+        1,
+        4
+      ]
+    }
+  },
+  {
+    "name": "traffic-crossing",
+    "time": 15,
+    "waitMs": 4000,
+    "camera": {
+      "position": [
+        -38,
+        4,
+        16
+      ],
+      "target": [
+        -44,
+        0.8,
+        4
+      ]
+    }
+  },
+  {
+    "name": "traffic-east-avenue",
+    "time": 15,
+    "waitMs": 4000,
+    "camera": {
+      "position": [
+        40,
+        18,
+        40
+      ],
+      "target": [
+        52,
+        0,
+        20
+      ]
+    }
+  }
+]

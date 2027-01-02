@@ -1,0 +1,6630 @@
+{
+  "when": "2027-01-01T22:04:00.905Z",
+  "quality": "auto",
+  "base": "http://127.0.0.1:3000",
+  "steps": [
+    {
+      "t": 3.2,
+      "phase": "portfolio",
+      "name": "portfolio has a link into the 3D city",
+      "ok": true
+    },
+    {
+      "t": 8.8,
+      "phase": "world-load",
+      "name": "world ready after clicking through from the portfolio",
+      "ok": true,
+      "readyMs": 5575
+    },
+    {
+      "t": 15.9,
+      "phase": "world-load",
+      "name": "a click on the canvas takes pointer lock",
+      "ok": true,
+      "lock": "CANVAS"
+    },
+    {
+      "t": 18.2,
+      "phase": "on-foot",
+      "name": "walk KeyW moves camera-relative",
+      "ok": true,
+      "moved": 3.05,
+      "align": 1
+    },
+    {
+      "t": 19.4,
+      "phase": "on-foot",
+      "name": "walk KeyS moves camera-relative",
+      "ok": true,
+      "moved": 3.51,
+      "align": 1
+    },
+    {
+      "t": 20.7,
+      "phase": "on-foot",
+      "name": "walk KeyA moves camera-relative",
+      "ok": true,
+      "moved": 3.43,
+      "align": 1
+    },
+    {
+      "t": 22,
+      "phase": "on-foot",
+      "name": "walk KeyD moves camera-relative",
+      "ok": true,
+      "moved": 3.45,
+      "align": 1
+    },
+    {
+      "t": 23.3,
+      "phase": "on-foot",
+      "name": "walk KeyW+KeyA moves camera-relative",
+      "ok": true,
+      "moved": 3.5,
+      "align": 0.999
+    },
+    {
+      "t": 24.6,
+      "phase": "on-foot",
+      "name": "walk KeyW+KeyD moves camera-relative",
+      "ok": true,
+      "moved": 3.5,
+      "align": 1
+    },
+    {
+      "t": 25.9,
+      "phase": "on-foot",
+      "name": "walk KeyS+KeyA moves camera-relative",
+      "ok": true,
+      "moved": 3.5,
+      "align": 1
+    },
+    {
+      "t": 27.1,
+      "phase": "on-foot",
+      "name": "walk KeyS+KeyD moves camera-relative",
+      "ok": true,
+      "moved": 3.48,
+      "align": 1
+    },
+    {
+      "t": 28.8,
+      "phase": "on-foot",
+      "name": "run reaches its gait speed",
+      "ok": true,
+      "speed": 3.9
+    },
+    {
+      "t": 34.8,
+      "phase": "on-foot",
+      "name": "sprint reaches its gait speed",
+      "ok": false,
+      "speed": 0
+    },
+    {
+      "t": 38.1,
+      "phase": "on-foot",
+      "name": "walk (Alt) reaches its gait speed",
+      "ok": true,
+      "speed": 1.6
+    },
+    {
+      "t": 39.8,
+      "phase": "on-foot",
+      "name": "Space jumps",
+      "ok": true,
+      "peakY": 0.99
+    },
+    {
+      "t": 42.7,
+      "phase": "on-foot",
+      "name": "C crouches and crouch-walks",
+      "ok": true,
+      "crouching": true,
+      "speed": 1.1
+    },
+    {
+      "t": 49.3,
+      "phase": "camera-360",
+      "name": "mouse turns the camera through 360°",
+      "ok": true,
+      "turnedDeg": 364
+    },
+    {
+      "t": 50,
+      "phase": "camera-360",
+      "name": "V switches to first person on foot",
+      "ok": true,
+      "mode": "first"
+    },
+    {
+      "t": 61.8,
+      "phase": "vehicle:my-car#0",
+      "name": "E enters my-car",
+      "ok": true,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 111.5,
+      "phase": "vehicle:my-car#0",
+      "name": "E exits my-car; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 2.17
+    },
+    {
+      "t": 127.2,
+      "phase": "vehicle:my-bike#0",
+      "name": "E enters my-bike",
+      "ok": true,
+      "drivingId": "my-bike",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 176.8,
+      "phase": "vehicle:my-bike#0",
+      "name": "E exits my-bike; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 0.92
+    },
+    {
+      "t": 192.9,
+      "phase": "vehicle:street-taxi#0",
+      "name": "E enters street-taxi",
+      "ok": true,
+      "drivingId": "street-taxi",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 267.2,
+      "phase": "vehicle:street-taxi#0",
+      "name": "E exits street-taxi; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 1.36
+    },
+    {
+      "t": 277.5,
+      "phase": "vehicle:street-suv#0",
+      "name": "E enters street-suv",
+      "ok": true,
+      "drivingId": "street-suv",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 360,
+      "phase": "vehicle:street-suv#0",
+      "name": "E exits street-suv; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 1.79
+    },
+    {
+      "t": 365.4,
+      "phase": "vehicle:street-police#0",
+      "name": "E enters street-police",
+      "ok": true,
+      "drivingId": "street-police",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 434.8,
+      "phase": "vehicle:street-police#0",
+      "name": "E exits street-police; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 1.75
+    },
+    {
+      "t": 443.4,
+      "phase": "vehicle:street-van#0",
+      "name": "E enters street-van",
+      "ok": true,
+      "drivingId": "street-van",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 537,
+      "phase": "vehicle:street-van#0",
+      "name": "E exits street-van; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 1.6
+    },
+    {
+      "t": 548.3,
+      "phase": "vehicle:street-truck#0",
+      "name": "E enters street-truck",
+      "ok": true,
+      "drivingId": "street-truck",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 601.4,
+      "phase": "vehicle:street-truck#0",
+      "name": "E exits street-truck; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 1.74
+    },
+    {
+      "t": 614.9,
+      "phase": "vehicle:street-delivery#0",
+      "name": "E enters street-delivery",
+      "ok": true,
+      "drivingId": "street-delivery",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 663,
+      "phase": "vehicle:street-delivery#0",
+      "name": "E exits street-delivery; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 2.56
+    },
+    {
+      "t": 703.8,
+      "phase": "vehicle:my-car#1",
+      "name": "E enters my-car",
+      "ok": true,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 723.9,
+      "phase": "vehicle:my-car#1",
+      "name": "E exits my-car; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 2.14
+    },
+    {
+      "t": 760.6,
+      "phase": "vehicle:my-bike#1",
+      "name": "E enters my-bike",
+      "ok": true,
+      "drivingId": "my-bike",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 776.3,
+      "phase": "vehicle:my-bike#1",
+      "name": "E exits my-bike; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 1.18
+    },
+    {
+      "t": 814,
+      "phase": "vehicle:street-taxi#1",
+      "name": "E enters street-taxi",
+      "ok": false,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 819.3,
+      "phase": "vehicle:street-suv#1",
+      "name": "E enters street-suv",
+      "ok": false,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 824.6,
+      "phase": "vehicle:street-police#1",
+      "name": "E enters street-police",
+      "ok": false,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 829.7,
+      "phase": "vehicle:street-van#1",
+      "name": "E enters street-van",
+      "ok": false,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 834.6,
+      "phase": "vehicle:street-truck#1",
+      "name": "E enters street-truck",
+      "ok": false,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 839.7,
+      "phase": "vehicle:street-delivery#1",
+      "name": "E enters street-delivery",
+      "ok": false,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 845.1,
+      "phase": "vehicle:my-car#2",
+      "name": "E enters my-car",
+      "ok": true,
+      "drivingId": "my-car",
+      "playerVisibleBefore": true
+    },
+    {
+      "t": 866.7,
+      "phase": "vehicle:my-car#2",
+      "name": "E exits my-car; player and vehicle both visible",
+      "ok": true,
+      "exited": true,
+      "playerVisible": true,
+      "playerOnScreen": true,
+      "vehicleVisible": true,
+      "vehicleOnScreen": true,
+      "gap": 2.18
+    }
+  ],
+  "findings": [
+    {
+      "t": 99.8,
+      "phase": "circuit:my-car",
+      "kind": "drive-timeout",
+      "target": [
+        22.199937414107612,
+        5
+      ],
+      "at": [
+        22.3,
+        -3.8
+      ]
+    },
+    {
+      "t": 166.2,
+      "phase": "circuit:my-bike",
+      "kind": "drive-timeout",
+      "target": [
+        39.09840810656654,
+        5
+      ],
+      "at": [
+        39.1,
+        -12.8
+      ]
+    },
+    {
+      "t": 255.6,
+      "phase": "circuit:street-taxi",
+      "kind": "drive-timeout",
+      "target": [
+        44,
+        5
+      ],
+      "at": [
+        24.6,
+        2.7
+      ]
+    },
+    {
+      "t": 348.5,
+      "phase": "circuit:street-suv",
+      "kind": "drive-timeout",
+      "target": [
+        44,
+        5
+      ],
+      "at": [
+        4,
+        3
+      ]
+    },
+    {
+      "t": 422.7,
+      "phase": "circuit:street-police",
+      "kind": "drive-timeout",
+      "target": [
+        44,
+        5
+      ],
+      "at": [
+        9.4,
+        -7.4
+      ]
+    },
+    {
+      "t": 524.9,
+      "phase": "circuit:street-van",
+      "kind": "drive-timeout",
+      "target": [
+        -44,
+        52
+      ],
+      "at": [
+        29.7,
+        54.1
+      ]
+    },
+    {
+      "t": 589.3,
+      "phase": "circuit:street-truck",
+      "kind": "drive-timeout",
+      "target": [
+        19.165520880582775,
+        5
+      ],
+      "at": [
+        8,
+        47.1
+      ]
+    },
+    {
+      "t": 651.9,
+      "phase": "circuit:street-delivery",
+      "kind": "drive-timeout",
+      "target": [
+        -6.864356333332437,
+        5
+      ],
+      "at": [
+        -5.9,
+        48.3
+      ]
+    },
+    {
+      "t": 699.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "walk-stuck",
+      "target": [
+        22.28,
+        -6.140000000000001
+      ],
+      "at": [
+        12.1,
+        13.3
+      ],
+      "label": "my-car"
+    },
+    {
+      "t": 699.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "recovery-teleport",
+      "to": [
+        22.28,
+        -6.140000000000001
+      ]
+    },
+    {
+      "t": 757.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "walk-stuck",
+      "target": [
+        39.09,
+        -15.42
+      ],
+      "at": [
+        38.2,
+        -13.2
+      ],
+      "label": "my-bike"
+    },
+    {
+      "t": 757.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "recovery-teleport",
+      "to": [
+        39.09,
+        -15.42
+      ]
+    },
+    {
+      "t": 809.4,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "walk-stuck",
+      "target": [
+        26.78,
+        0.48
+      ],
+      "at": [
+        28.2,
+        1.9
+      ],
+      "label": "street-taxi"
+    },
+    {
+      "t": 809.4,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "recovery-teleport",
+      "to": [
+        26.78,
+        0.48
+      ]
+    },
+    {
+      "t": 815.3,
+      "phase": "vehicle:street-suv#1",
+      "kind": "recovery-teleport",
+      "to": [
+        11.1,
+        8.3
+      ]
+    },
+    {
+      "t": 820.8,
+      "phase": "vehicle:street-police#1",
+      "kind": "recovery-teleport",
+      "to": [
+        9.01,
+        9.86
+      ]
+    },
+    {
+      "t": 825.5,
+      "phase": "vehicle:street-van#1",
+      "kind": "recovery-teleport",
+      "to": [
+        29.82,
+        61.800000000000004
+      ]
+    },
+    {
+      "t": 830.6,
+      "phase": "vehicle:street-truck#1",
+      "kind": "recovery-teleport",
+      "to": [
+        5.17,
+        37.629999999999995
+      ]
+    },
+    {
+      "t": 835.7,
+      "phase": "vehicle:street-delivery#1",
+      "kind": "recovery-teleport",
+      "to": [
+        0.21000000000000016,
+        41.79
+      ]
+    },
+    {
+      "t": 841.1,
+      "phase": "vehicle:my-car#2",
+      "kind": "recovery-teleport",
+      "to": [
+        26.09,
+        -1.7800000000000002
+      ]
+    }
+  ],
+  "anomalies": {
+    "circuit:my-car|vehicle-occluded-by:Mesh<layer:vegetation@3.8m": {
+      "phase": "circuit:my-car",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@3.8m",
+      "count": 1,
+      "first": 86.7,
+      "shot": "anomaly-01-circuit_my-car-vehicle-occluded-by_Mesh_layer_vegetation_3_8m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 8.5254298187061,
+        "cam": {
+          "x": 15.905618143357458,
+          "y": 2.859226085922323,
+          "z": -13.204247514200596
+        },
+        "player": {
+          "x": 8.480490383726627,
+          "z": -9.991656570504547,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.049,
+              -0.14,
+              0.9756
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0161,
+            "distance": 8.19,
+            "occluder": "Mesh<layer:vegetation@3.8m",
+            "center": [
+              20.29,
+              0.65,
+              -6.64
+            ],
+            "size": [
+              0.97,
+              1.2,
+              1.35
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.028,
+              -0.197,
+              0.9739
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1677,
+            "distance": 7.68,
+            "occluder": "Mesh<layer:vegetation@3.8m",
+            "center": [
+              20.11,
+              0.54,
+              -7.2
+            ],
+            "size": [
+              3.83,
+              1.4,
+              4.97
+            ]
+          }
+        }
+      }
+    },
+    "circuit:my-car|vehicle-occluded-by:Mesh<layer:vegetation@6.1m": {
+      "phase": "circuit:my-car",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@6.1m",
+      "count": 1,
+      "first": 97.4,
+      "shot": "anomaly-02-circuit_my-car-vehicle-occluded-by_Mesh_layer_vegetation_6_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": -1.7118497878901455,
+        "cam": {
+          "x": 21.08496731969961,
+          "y": 2.8792594485177894,
+          "z": -10.377332393109626
+        },
+        "player": {
+          "x": 8.480490383726627,
+          "z": -9.991656570504547,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.019,
+              -0.177,
+              0.9736
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0085,
+            "distance": 7.6,
+            "occluder": "Mesh<layer:vegetation@6.0m",
+            "center": [
+              22.3,
+              0.65,
+              -3.22
+            ],
+            "size": [
+              0.52,
+              1.22,
+              1.25
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.006,
+              -0.254,
+              0.9712
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1063,
+            "distance": 6.99,
+            "occluder": "Mesh<layer:vegetation@6.1m",
+            "center": [
+              22.28,
+              0.54,
+              -3.9
+            ],
+            "size": [
+              2.56,
+              1.25,
+              4.6
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-bike#0|vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m": {
+      "phase": "vehicle:my-bike#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m",
+      "count": 1,
+      "first": 175.8,
+      "shot": "anomaly-03-vehicle_my-bike_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003_wal.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 33.619123631946536,
+          "y": 2.859339369485194,
+          "z": -9.371631674023195
+        },
+        "player": {
+          "x": 4.70458444168379,
+          "z": -9.907340165714537,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.014,
+              -0.172,
+              0.9697
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0243,
+            "distance": 6.62,
+            "occluder": null,
+            "center": [
+              39.04,
+              0.96,
+              -12.67
+            ],
+            "size": [
+              0.88,
+              1.75,
+              0.86
+            ]
+          },
+          "vehicle:my-bike": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.001,
+              -0.256,
+              0.9706
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0502,
+            "distance": 6.86,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m",
+            "center": [
+              39.09,
+              0.58,
+              -12.82
+            ],
+            "size": [
+              2.1,
+              1.17,
+              1.72
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-taxi#0|player-off-screen": {
+      "phase": "vehicle:street-taxi#0",
+      "kind": "player-off-screen",
+      "count": 1,
+      "first": 191,
+      "shot": "anomaly-04-vehicle_street-taxi_0-player-off-screen.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": -30.828064933339306,
+          "y": 1.6842917524444492,
+          "z": -2.6232920400361603
+        },
+        "player": {
+          "x": -30.176476219671105,
+          "z": -3.018876089718259,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.203,
+              -1.045,
+              0.7777
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.6389,
+            "distance": 1.07,
+            "occluder": null,
+            "center": [
+              -30.18,
+              0.92,
+              -2.99
+            ],
+            "size": [
+              0.69,
+              1.86,
+              0.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-taxi#0|vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m": {
+      "phase": "vehicle:street-taxi#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m",
+      "count": 2,
+      "first": 192.3,
+      "shot": "anomaly-05-vehicle_street-taxi_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": -36.474862455977046,
+          "y": 2.858579362377965,
+          "z": -1.5000092367636908
+        },
+        "player": {
+          "x": -30.188962222215306,
+          "z": -2.8106300714111954,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.051,
+              -0.21,
+              0.9709
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0094,
+            "distance": 6.92,
+            "occluder": null,
+            "center": [
+              -29.9,
+              0.73,
+              -1.86
+            ],
+            "size": [
+              1.13,
+              1.41,
+              0.54
+            ]
+          },
+          "vehicle:street-taxi": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.075,
+              -0.204,
+              0.9702
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1618,
+            "distance": 6.76,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m",
+            "center": [
+              -30.05,
+              0.81,
+              -2.02
+            ],
+            "size": [
+              4.85,
+              1.61,
+              3.13
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-suv#0|vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m": {
+      "phase": "vehicle:street-suv#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m",
+      "count": 1,
+      "first": 277.2,
+      "shot": "anomaly-06-vehicle_street-suv_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003_.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": -24.474825422247317,
+          "y": 2.8589956264704846,
+          "z": -1.6675055582694411
+        },
+        "player": {
+          "x": -18.077692037500302,
+          "z": -2.9260459829258214,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.049,
+              -0.18,
+              0.9713
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0088,
+            "distance": 6.99,
+            "occluder": "Baked_0_0.30_1<body@4.3m",
+            "center": [
+              -17.79,
+              0.83,
+              -1.84
+            ],
+            "size": [
+              1.11,
+              1.39,
+              0.54
+            ]
+          },
+          "vehicle:street-suv": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.074,
+              -0.181,
+              0.9699
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2139,
+            "distance": 6.68,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m",
+            "center": [
+              -18.09,
+              0.92,
+              -2.01
+            ],
+            "size": [
+              5.28,
+              1.83,
+              3.36
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-police#0|vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m": {
+      "phase": "vehicle:street-police#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m",
+      "count": 1,
+      "first": 432.6,
+      "shot": "anomaly-07-vehicle_street-police_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_0.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 8.732394535256631,
+          "y": 2.859339369485195,
+          "z": 0.8956368332952538
+        },
+        "player": {
+          "x": 20.166610332597894,
+          "z": -0.16413385530771651,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.05,
+              -0.211,
+              0.9712
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0095,
+            "distance": 6.99,
+            "occluder": null,
+            "center": [
+              9.37,
+              0.71,
+              7.52
+            ],
+            "size": [
+              0.52,
+              1.32,
+              1.23
+            ]
+          },
+          "vehicle:street-police": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.063,
+              -0.189,
+              0.9702
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1985,
+            "distance": 6.74,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m",
+            "center": [
+              9.44,
+              0.87,
+              7.29
+            ],
+            "size": [
+              3.25,
+              1.82,
+              5.2
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-police#0|vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m": {
+      "phase": "vehicle:street-police#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m",
+      "count": 1,
+      "first": 433.4,
+      "shot": "anomaly-08-vehicle_street-police_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_0.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 8.732105577597832,
+          "y": 2.859339369485195,
+          "z": 0.8956493137225285
+        },
+        "player": {
+          "x": 20.166610332597894,
+          "z": -0.16413385530771651,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.107,
+              -0.204,
+              0.9705
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0174,
+            "distance": 6.84,
+            "occluder": "Paint_Night_Blue<body@5.4m",
+            "center": [
+              9.75,
+              0.79,
+              7.34
+            ],
+            "size": [
+              0.83,
+              1.65,
+              0.93
+            ]
+          },
+          "vehicle:street-police": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.076,
+              -0.189,
+              0.9702
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.209,
+            "distance": 6.75,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m",
+            "center": [
+              9.53,
+              0.87,
+              7.29
+            ],
+            "size": [
+              3.43,
+              1.82,
+              5.2
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-van#0|player-off-screen": {
+      "phase": "vehicle:street-van#0",
+      "kind": "player-off-screen",
+      "count": 5,
+      "first": 437.9,
+      "shot": "anomaly-09-vehicle_street-van_0-player-off-screen.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 24.820774517554952,
+          "y": 1.6842917524444492,
+          "z": 3.743459152317618
+        },
+        "player": {
+          "x": 25.200247888860336,
+          "z": 4.36178821539138,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.642,
+              -1.289,
+              0.7364
+            ],
+            "onScreen": false,
+            "screenCoverage": 1,
+            "distance": 1.07,
+            "occluder": null,
+            "center": [
+              25.15,
+              0.94,
+              4.43
+            ],
+            "size": [
+              1.09,
+              1.85,
+              1.04
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-van#0|vehicle-occluded-by:Mesh<layer:vegetation@0.7m": {
+      "phase": "vehicle:street-van#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.7m",
+      "count": 1,
+      "first": 455.5,
+      "shot": "anomaly-10-vehicle_street-van_0-vehicle-occluded-by_Mesh_layer_vegetation_0_7m.jpg",
+      "example": {
+        "mode": "far",
+        "speed": 0.025058203153929037,
+        "cam": {
+          "x": 38.83510424280975,
+          "y": 4.505965274138897,
+          "z": -3.402263833514796
+        },
+        "player": {
+          "x": 31.152360690133666,
+          "z": -0.05615801834015932,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.039,
+              -0.125,
+              0.9832
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0095,
+            "distance": 11.85,
+            "occluder": "Mesh<layer:vegetation@0.7m",
+            "center": [
+              29.99,
+              1.04,
+              3.68
+            ],
+            "size": [
+              1.29,
+              1.38,
+              1.13
+            ]
+          },
+          "vehicle:street-van": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.012,
+              -0.149,
+              0.9812
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1837,
+            "distance": 10.6,
+            "occluder": "Mesh<layer:vegetation@0.7m",
+            "center": [
+              30.63,
+              1.26,
+              2.47
+            ],
+            "size": [
+              6.19,
+              2.76,
+              5.39
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-van#0|vehicle-occluded-by:Mesh<layer:vegetation@0.8m": {
+      "phase": "vehicle:street-van#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.8m",
+      "count": 2,
+      "first": 456,
+      "shot": "anomaly-11-vehicle_street-van_0-vehicle-occluded-by_Mesh_layer_vegetation_0_8m.jpg",
+      "example": {
+        "mode": "far",
+        "speed": -0.013748632248986509,
+        "cam": {
+          "x": 38.905790467927474,
+          "y": 4.719609475520295,
+          "z": -3.433694564060671
+        },
+        "player": {
+          "x": 31.152360690133666,
+          "z": -0.05615801834015932,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.039,
+              -0.123,
+              0.9833
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0093,
+            "distance": 11.97,
+            "occluder": "Mesh<layer:vegetation@0.8m",
+            "center": [
+              30,
+              1.04,
+              3.67
+            ],
+            "size": [
+              1.28,
+              1.38,
+              1.12
+            ]
+          },
+          "vehicle:street-van": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.011,
+              -0.15,
+              0.9814
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1815,
+            "distance": 10.75,
+            "occluder": "Mesh<layer:vegetation@0.8m",
+            "center": [
+              30.62,
+              1.25,
+              2.47
+            ],
+            "size": [
+              6.19,
+              2.76,
+              5.38
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-van#0|camera-inside-vehicle": {
+      "phase": "vehicle:street-van#0",
+      "kind": "camera-inside-vehicle",
+      "count": 1,
+      "first": 458.7,
+      "shot": "anomaly-12-vehicle_street-van_0-camera-inside-vehicle.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 31.449365569042847,
+          "y": 1.3136611342662334,
+          "z": 2.0209464936243213
+        },
+        "player": {
+          "x": 31.152360690133666,
+          "z": -0.05615801834015932,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.203,
+              -0.12,
+              0.906
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.337,
+            "distance": 2.18,
+            "occluder": "Baked_0_0.75_1<body@1.3m",
+            "center": [
+              30,
+              1.04,
+              3.62
+            ],
+            "size": [
+              1.26,
+              1.36,
+              1.1
+            ]
+          },
+          "vehicle:street-van": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              0.129,
+              -0.045,
+              0.7882
+            ],
+            "onScreen": true,
+            "screenCoverage": 1,
+            "distance": 0.95,
+            "occluder": null,
+            "center": [
+              30.62,
+              1.23,
+              2.47
+            ],
+            "size": [
+              6.18,
+              2.75,
+              5.37
+            ]
+          }
+        }
+      }
+    },
+    "circuit:street-van|vehicle-occluded-by:Mesh<layer:city@1.1m": {
+      "phase": "circuit:street-van",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@1.1m",
+      "count": 1,
+      "first": 494.9,
+      "shot": "anomaly-13-circuit_street-van-vehicle-occluded-by_Mesh_layer_city_1_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 14.215634279599271,
+        "cam": {
+          "x": 48.736963516139525,
+          "y": 2.859339369485195,
+          "z": 45.4649725262547
+        },
+        "player": {
+          "x": 31.152360690133666,
+          "z": -0.05615801834015932,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.024,
+              -0.02,
+              0.9778
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0143,
+            "distance": 8.99,
+            "occluder": "Mesh<layer:city@1.2m",
+            "center": [
+              43.76,
+              1.04,
+              52.73
+            ],
+            "size": [
+              1.21,
+              1.36,
+              1.26
+            ]
+          },
+          "vehicle:street-van": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.016,
+              -0.014,
+              0.9742
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.3213,
+            "distance": 7.73,
+            "occluder": "Mesh<layer:city@1.1m",
+            "center": [
+              44.19,
+              1.32,
+              51.52
+            ],
+            "size": [
+              5.76,
+              2.7,
+              6.01
+            ]
+          }
+        }
+      }
+    },
+    "circuit:street-van|camera-inside-vehicle": {
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle",
+      "count": 10,
+      "first": 507.1,
+      "shot": "anomaly-14-circuit_street-van-camera-inside-vehicle.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 1.0816476703877687,
+        "cam": {
+          "x": 28.455683717753224,
+          "y": 2.262866406902272,
+          "z": 61.06427088673655
+        },
+        "player": {
+          "x": 31.152360690133666,
+          "z": -0.05615801834015932,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.043,
+              -0.118,
+              0.9588
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0552,
+            "distance": 4.85,
+            "occluder": "Paint_Obsidian<body@0.5m",
+            "center": [
+              24.46,
+              1.04,
+              58.59
+            ],
+            "size": [
+              1.2,
+              1.39,
+              1.21
+            ]
+          },
+          "vehicle:street-van": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              0.046,
+              -0.164,
+              0.9433
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.9792,
+            "distance": 3.54,
+            "occluder": null,
+            "center": [
+              25.75,
+              1.28,
+              59.01
+            ],
+            "size": [
+              5.82,
+              2.83,
+              5.94
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-truck#0|vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m": {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m",
+      "count": 1,
+      "first": 547.9,
+      "shot": "anomaly-15-vehicle_street-truck_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_00.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": -14.474861341140322,
+          "y": 2.8585764558352444,
+          "z": 46.49626743300527
+        },
+        "player": {
+          "x": -8.122901175048323,
+          "z": 45.11633307194638,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.055,
+              -0.167,
+              0.9711
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0106,
+            "distance": 6.93,
+            "occluder": "Paint_Royal_Blue<body@5.6m",
+            "center": [
+              -7.84,
+              0.89,
+              46.11
+            ],
+            "size": [
+              1.09,
+              1.44,
+              0.62
+            ]
+          },
+          "vehicle:street-truck": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.07,
+              -0.179,
+              0.9692
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2781,
+            "distance": 6.53,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m",
+            "center": [
+              -8.25,
+              0.97,
+              46.04
+            ],
+            "size": [
+              6.14,
+              1.93,
+              3.22
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-truck#0|vehicle-occluded-by:Mesh<layer:city@6.7m": {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@6.7m",
+      "count": 1,
+      "first": 550.8,
+      "shot": "anomaly-16-vehicle_street-truck_0-vehicle-occluded-by_Mesh_layer_city_6_7m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 8.350151250938785,
+        "cam": {
+          "x": -6.44463758210515,
+          "y": 2.8593393694846707,
+          "z": 46.49999607896433
+        },
+        "player": {
+          "x": -8.122901175048323,
+          "z": 45.11633307194638,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.049,
+              -0.126,
+              0.9736
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0067,
+            "distance": 7.57,
+            "occluder": "Paint_Royal_Blue<body@6.2m",
+            "center": [
+              0.85,
+              0.88,
+              46.11
+            ],
+            "size": [
+              1.19,
+              1.37,
+              0.48
+            ]
+          },
+          "vehicle:street-truck": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0,
+              -0.14,
+              0.9718
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1539,
+            "distance": 7.09,
+            "occluder": "Mesh<layer:city@6.7m",
+            "center": [
+              0.38,
+              0.95,
+              46.5
+            ],
+            "size": [
+              6.19,
+              2.08,
+              2.29
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-truck#0|vehicle-occluded-by:Mesh<layer:city@2.9m": {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@2.9m",
+      "count": 1,
+      "first": 556.6,
+      "shot": "anomaly-17-vehicle_street-truck_0-vehicle-occluded-by_Mesh_layer_city_2_9m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 1.1678934105290053,
+        "cam": {
+          "x": -2.7539530343874747,
+          "y": 2.8593393694851956,
+          "z": 46.50266530685442
+        },
+        "player": {
+          "x": -8.122901175048323,
+          "z": 45.11633307194638,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.064,
+              -0.164,
+              0.9716
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0091,
+            "distance": 7.06,
+            "occluder": "Paint_Royal_Blue<body@5.7m",
+            "center": [
+              4.01,
+              0.87,
+              46.02
+            ],
+            "size": [
+              1.24,
+              1.38,
+              0.52
+            ]
+          },
+          "vehicle:street-truck": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.001,
+              -0.176,
+              0.9695
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2083,
+            "distance": 6.57,
+            "occluder": "Mesh<layer:city@2.9m",
+            "center": [
+              3.53,
+              0.96,
+              46.47
+            ],
+            "size": [
+              6.22,
+              2.03,
+              2.41
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-truck#0|vehicle-occluded-by:Mesh<layer:city@2.0m": {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@2.0m",
+      "count": 1,
+      "first": 557,
+      "shot": "anomaly-18-vehicle_street-truck_0-vehicle-occluded-by_Mesh_layer_city_2_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 3.0962942798771715,
+        "cam": {
+          "x": -1.9287400014881557,
+          "y": 2.8593393694851956,
+          "z": 46.59988729742774
+        },
+        "player": {
+          "x": -8.122901175048323,
+          "z": 45.11633307194638,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.071,
+              -0.155,
+              0.9721
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0119,
+            "distance": 7.19,
+            "occluder": "Mesh<layer:city@1.9m",
+            "center": [
+              4.92,
+              0.87,
+              45.7
+            ],
+            "size": [
+              1.29,
+              1.38,
+              0.65
+            ]
+          },
+          "vehicle:street-truck": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.002,
+              -0.177,
+              0.9701
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2573,
+            "distance": 6.7,
+            "occluder": "Mesh<layer:city@2.0m",
+            "center": [
+              4.48,
+              0.92,
+              46.23
+            ],
+            "size": [
+              6.4,
+              2.15,
+              3
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-truck#0|camera-inside-vehicle": {
+      "phase": "vehicle:street-truck#0",
+      "kind": "camera-inside-vehicle",
+      "count": 1,
+      "first": 565.8,
+      "shot": "anomaly-19-vehicle_street-truck_0-camera-inside-vehicle.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 17.988882807468283,
+          "y": 1.3425283752011952,
+          "z": 39.9380681504831
+        },
+        "player": {
+          "x": -8.122901175048323,
+          "z": 45.11633307194638,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.273,
+              -0.467,
+              0.8574
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.4041,
+            "distance": 1.5,
+            "occluder": "Paint_Royal_Blue<body@0.1m",
+            "center": [
+              19.31,
+              0.88,
+              39.39
+            ],
+            "size": [
+              1.27,
+              1.37,
+              0.61
+            ]
+          },
+          "vehicle:street-truck": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              0.024,
+              -0.714,
+              0.7889
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.5266,
+            "distance": 1.02,
+            "occluder": null,
+            "center": [
+              18.91,
+              0.89,
+              39.85
+            ],
+            "size": [
+              6.34,
+              2.09,
+              2.93
+            ]
+          }
+        }
+      }
+    },
+    "circuit:street-truck|vehicle-occluded-by:Baked_0_0.75_1<body@1.7m": {
+      "phase": "circuit:street-truck",
+      "kind": "vehicle-occluded-by:Baked_0_0.75_1<body@1.7m",
+      "count": 1,
+      "first": 592.3,
+      "shot": "anomaly-20-circuit_street-truck-vehicle-occluded-by_Baked_0_0_75_1_body_1_7m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0.743109261440449,
+        "cam": {
+          "x": 11.537539157976504,
+          "y": 2.2869123833555607,
+          "z": 57.7912911879438
+        },
+        "player": {
+          "x": -8.122901175048323,
+          "z": 45.11633307194638,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.097,
+              -0.292,
+              0.9497
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0731,
+            "distance": 4.04,
+            "occluder": "Baked_0_0.75_1<body@1.7m",
+            "center": [
+              9.88,
+              0.87,
+              54.38
+            ],
+            "size": [
+              0.87,
+              1.37,
+              1.33
+            ]
+          },
+          "vehicle:street-truck": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.017,
+              -0.359,
+              0.9423
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.7696,
+            "distance": 3.54,
+            "occluder": "Baked_0_0.75_1<body@1.7m",
+            "center": [
+              10.48,
+              0.92,
+              54.71
+            ],
+            "size": [
+              4.09,
+              2.06,
+              6.47
+            ]
+          }
+        }
+      }
+    },
+    "circuit:street-truck|vehicle-occluded-by:Baked_0_0.75_1<body@0.6m": {
+      "phase": "circuit:street-truck",
+      "kind": "vehicle-occluded-by:Baked_0_0.75_1<body@0.6m",
+      "count": 1,
+      "first": 592.9,
+      "shot": "anomaly-21-circuit_street-truck-vehicle-occluded-by_Baked_0_0_75_1_body_0_6m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 3.426268726532091,
+        "cam": {
+          "x": 11.202830134081418,
+          "y": 2.2869123833555607,
+          "z": 56.86717015927327
+        },
+        "player": {
+          "x": -8.122901175048323,
+          "z": 45.11633307194638,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.09,
+              -0.265,
+              0.9519
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0645,
+            "distance": 4.21,
+            "occluder": "Baked_0_0.75_1<body@0.6m",
+            "center": [
+              9.5,
+              0.87,
+              53.28
+            ],
+            "size": [
+              0.87,
+              1.36,
+              1.32
+            ]
+          },
+          "vehicle:street-truck": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.016,
+              -0.293,
+              0.9449
+            ],
+            "onScreen": true,
+            "screenCoverage": 1,
+            "distance": 3.67,
+            "occluder": "Baked_0_0.75_1<body@0.6m",
+            "center": [
+              10.09,
+              0.99,
+              53.61
+            ],
+            "size": [
+              4.1,
+              2,
+              6.51
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-delivery#0|camera-inside-player": {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "camera-inside-player",
+      "count": 1,
+      "first": 604.6,
+      "shot": "anomaly-22-vehicle_street-delivery_0-camera-inside-player.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 9.524979998622621,
+          "y": 1.6842917524486922,
+          "z": 56.0351139195268
+        },
+        "player": {
+          "x": 9.286618982959096,
+          "z": 55.56939096175903,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              -0.31,
+              -1.644,
+              0.6945
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.8714,
+            "distance": 0.93,
+            "occluder": null,
+            "center": [
+              9.3,
+              0.91,
+              55.58
+            ],
+            "size": [
+              0.8,
+              1.81,
+              1.03
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-delivery#0|player-off-screen": {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen",
+      "count": 12,
+      "first": 604.9,
+      "shot": "anomaly-23-vehicle_street-delivery_0-player-off-screen.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 9.524979998622621,
+          "y": 1.6842917524486922,
+          "z": 56.0351139195268
+        },
+        "player": {
+          "x": 9.286618982959096,
+          "z": 55.56939096175903,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              -0.31,
+              -1.644,
+              0.6945
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.8714,
+            "distance": 0.93,
+            "occluder": null,
+            "center": [
+              9.3,
+              0.91,
+              55.58
+            ],
+            "size": [
+              0.8,
+              1.81,
+              1.03
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-delivery#0|player-occluded-by:Baked_0_0.75_1<body@0.5m": {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m",
+      "count": 9,
+      "first": 605.5,
+      "shot": "anomaly-24-vehicle_street-delivery_0-player-occluded-by_Baked_0_0_75_1_body_0_5m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.387850082902455,
+          "y": 1.6842917524444494,
+          "z": 56.68768799911876
+        },
+        "player": {
+          "x": 11.16482867448772,
+          "z": 55.942,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.199,
+              -1.008,
+              0.7832
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.8378,
+            "distance": 1.08,
+            "occluder": "Baked_0_0.75_1<body@0.5m",
+            "center": [
+              11.17,
+              0.92,
+              55.95
+            ],
+            "size": [
+              0.76,
+              1.86,
+              0.86
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-delivery#0|player-occluded-by:Baked_0_0.75_1<body@0.6m": {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.6m",
+      "count": 1,
+      "first": 606.6,
+      "shot": "anomaly-25-vehicle_street-delivery_0-player-occluded-by_Baked_0_0_75_1_body_0_6m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 12.195068013275778,
+          "y": 1.6842917524444492,
+          "z": 56.687687999127256
+        },
+        "player": {
+          "x": 11.828619053199956,
+          "z": 55.942,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.398,
+              -1.215,
+              0.7563
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.5089,
+            "distance": 1.06,
+            "occluder": "Baked_0_0.75_1<body@0.6m",
+            "center": [
+              11.83,
+              0.91,
+              56.06
+            ],
+            "size": [
+              0.66,
+              1.83,
+              0.96
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-delivery#0|player-occluded-by:Paint_Night_Blue<body@0.2m": {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Paint_Night_Blue<body@0.2m",
+      "count": 1,
+      "first": 609,
+      "shot": "anomaly-26-vehicle_street-delivery_0-player-occluded-by_Paint_Night_Blue_body_0_2m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 10.504280609661299,
+          "y": 1.6842917524444492,
+          "z": 56.687687999127256
+        },
+        "player": {
+          "x": 9.981364966791947,
+          "z": 55.942,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.447,
+              -0.899,
+              0.7879
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.7482,
+            "distance": 1.15,
+            "occluder": "Paint_Night_Blue<body@0.2m",
+            "center": [
+              10.04,
+              0.96,
+              55.93
+            ],
+            "size": [
+              1.18,
+              1.81,
+              0.86
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-off-screen": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen",
+      "count": 60,
+      "first": 666.6,
+      "shot": "anomaly-27-vehicle_my-car_1-player-off-screen.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 6.166574376466523,
+          "y": 1.6842917524444492,
+          "z": 21.143199363237066
+        },
+        "player": {
+          "x": 6.5688792279128725,
+          "z": 21.85,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.574,
+              -1.199,
+              0.7556
+            ],
+            "onScreen": false,
+            "screenCoverage": 1,
+            "distance": 1.11,
+            "occluder": null,
+            "center": [
+              6.55,
+              0.92,
+              21.85
+            ],
+            "size": [
+              1.01,
+              1.85,
+              1.11
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|camera-inside-player": {
+      "phase": "vehicle:my-car#1",
+      "kind": "camera-inside-player",
+      "count": 1,
+      "first": 678.3,
+      "shot": "anomaly-28-vehicle_my-car_1-camera-inside-player.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.396941396782848,
+          "y": 1.6842917524444492,
+          "z": 12.562682620396966
+        },
+        "player": {
+          "x": 11.785479462099035,
+          "z": 13.089268416110423,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              -0.656,
+              -1.593,
+              0.7002
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.8912,
+            "distance": 1.01,
+            "occluder": null,
+            "center": [
+              11.77,
+              0.92,
+              13.11
+            ],
+            "size": [
+              0.96,
+              1.84,
+              1.1
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Mesh<layer:vegetation@0.5m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.5m",
+      "count": 3,
+      "first": 680.1,
+      "shot": "anomaly-29-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_5m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.790927462370007,
+          "y": 1.6842917524444492,
+          "z": 12.426724465947597
+        },
+        "player": {
+          "x": 11.985559159798738,
+          "z": 13.228803752395448,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.015,
+              -1.269,
+              0.7487
+            ],
+            "onScreen": false,
+            "screenCoverage": 1,
+            "distance": 0.99,
+            "occluder": "Mesh<layer:vegetation@0.5m",
+            "center": [
+              11.69,
+              0.91,
+              13.03
+            ],
+            "size": [
+              0.76,
+              1.83,
+              0.73
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Mesh<layer:vegetation@0.2m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m",
+      "count": 6,
+      "first": 680.7,
+      "shot": "anomaly-30-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_2m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.854949567919448,
+          "y": 1.6842917524444492,
+          "z": 12.471373403996896
+        },
+        "player": {
+          "x": 12.048012543725656,
+          "z": 13.272358665905264,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.015,
+              -1.213,
+              0.7558
+            ],
+            "onScreen": false,
+            "screenCoverage": 1,
+            "distance": 1,
+            "occluder": "Mesh<layer:vegetation@0.2m",
+            "center": [
+              11.77,
+              0.91,
+              13.1
+            ],
+            "size": [
+              0.94,
+              1.84,
+              0.88
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Mesh<layer:vegetation@0.1m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 3,
+      "first": 681.1,
+      "shot": "anomaly-31-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_1m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.916489203851736,
+          "y": 1.6842917524444492,
+          "z": 12.514291070773652
+        },
+        "player": {
+          "x": 12.1545704441151,
+          "z": 13.346672015213615,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.321,
+              -1.141,
+              0.7655
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.5534,
+            "distance": 1.06,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              12.09,
+              0.92,
+              13.22
+            ],
+            "size": [
+              0.55,
+              1.86,
+              0.64
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Mesh<layer:vegetation@0.6m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.6m",
+      "count": 2,
+      "first": 687.7,
+      "shot": "anomaly-32-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_6m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.61655899215376,
+          "y": 1.6842917524444492,
+          "z": 12.30535367091361
+        },
+        "player": {
+          "x": 11.811937778385552,
+          "z": 13.10772041350456,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.371,
+              -1.016,
+              0.7882
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.586,
+            "distance": 1.15,
+            "occluder": "Mesh<layer:vegetation@0.6m",
+            "center": [
+              11.86,
+              0.9,
+              13.11
+            ],
+            "size": [
+              0.76,
+              1.88,
+              0.72
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Mesh<layer:vegetation@0.4m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.4m",
+      "count": 1,
+      "first": 688.5,
+      "shot": "anomaly-33-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_4m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.711710916294479,
+          "y": 1.6842917524444492,
+          "z": 12.37147894367289
+        },
+        "player": {
+          "x": 11.906971444783942,
+          "z": 13.173996776132821,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.301,
+              -0.878,
+              0.8077
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.6624,
+            "distance": 1.21,
+            "occluder": "Mesh<layer:vegetation@0.4m",
+            "center": [
+              11.9,
+              0.9,
+              13.27
+            ],
+            "size": [
+              0.84,
+              1.86,
+              0.82
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 690.2,
+      "shot": "anomaly-34-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 11.962128352526632,
+          "y": 1.6842917524444492,
+          "z": 12.54611975719876
+        },
+        "player": {
+          "x": 12.223323063336258,
+          "z": 13.394620007707582,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.407,
+              -0.99,
+              0.7913
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.7541,
+            "distance": 1.17,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              12.24,
+              0.9,
+              13.38
+            ],
+            "size": [
+              1.09,
+              1.83,
+              0.85
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Paint 1 Carmine<body@4.5m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Paint 1 Carmine<body@4.5m",
+      "count": 1,
+      "first": 701.5,
+      "shot": "anomaly-35-vehicle_my-car_1-player-occluded-by_Paint_1_Carmine_body_4_5m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 21.576776365344948,
+          "y": 2.607676894431396,
+          "z": -9.541559030568687
+        },
+        "player": {
+          "x": 22.543948130666514,
+          "z": -5.484616201946308,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.073,
+              -0.185,
+              0.9554
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0587,
+            "distance": 4.51,
+            "occluder": "Paint 1 Carmine<body@4.5m",
+            "center": [
+              22.54,
+              0.92,
+              -5.47
+            ],
+            "size": [
+              1.12,
+              1.88,
+              0.7
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|player-occluded-by:Paint 1 Carmine<body@3.9m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Paint 1 Carmine<body@3.9m",
+      "count": 1,
+      "first": 702.3,
+      "shot": "anomaly-36-vehicle_my-car_1-player-occluded-by_Paint_1_Carmine_body_3_9m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 22.125234627913077,
+          "y": 2.607676894431396,
+          "z": -7.807611460852716
+        },
+        "player": {
+          "x": 23.09017837315009,
+          "z": -3.75771250461692,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.072,
+              -0.19,
+              0.9554
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0404,
+            "distance": 4.51,
+            "occluder": "Paint 1 Carmine<body@3.9m",
+            "center": [
+              23.09,
+              0.9,
+              -3.74
+            ],
+            "size": [
+              0.64,
+              1.83,
+              0.98
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 714.9,
+      "shot": "anomaly-37-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0.027932116250401564,
+        "cam": {
+          "x": 21.42656561224739,
+          "y": 2.8593393694851956,
+          "z": -4.015355363671863
+        },
+        "player": {
+          "x": 23.2337538079067,
+          "z": -3.3037996125010527,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.003,
+              -0.177,
+              0.9737
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0221,
+            "distance": 7.63,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.53,
+              0.65,
+              1.21
+            ],
+            "size": [
+              1.24,
+              1.22,
+              1.24
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.244,
+              0.9716
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2476,
+            "distance": 7.09,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.08,
+              0.55,
+              0.81
+            ],
+            "size": [
+              4.71,
+              1.34,
+              4.72
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|vehicle-occluded-by:Mesh<layer:vegetation@0.1m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 8,
+      "first": 715.5,
+      "shot": "anomaly-38-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0.02793211070675046,
+        "cam": {
+          "x": 21.396592456147026,
+          "y": 2.8593393694851956,
+          "z": -3.984817885319067
+        },
+        "player": {
+          "x": 23.2337538079067,
+          "z": -3.3037996125010527,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.003,
+              -0.176,
+              0.9737
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0221,
+            "distance": 7.63,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.53,
+              0.65,
+              1.21
+            ],
+            "size": [
+              1.24,
+              1.22,
+              1.24
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.242,
+              0.9716
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.248,
+            "distance": 7.08,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.07,
+              0.56,
+              0.81
+            ],
+            "size": [
+              4.71,
+              1.33,
+              4.73
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|vehicle-occluded-by:Mesh<layer:vegetation@3.2m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@3.2m",
+      "count": 1,
+      "first": 716.4,
+      "shot": "anomaly-39-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_3_2m.jpg",
+      "example": {
+        "mode": "far",
+        "speed": 0,
+        "cam": {
+          "x": 19.35681727534614,
+          "y": 4.02312258777951,
+          "z": -6.06620145493686
+        },
+        "player": {
+          "x": 23.2337538079067,
+          "z": -3.3037996125010527,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.002,
+              -0.191,
+              0.9814
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0112,
+            "distance": 10.76,
+            "occluder": "Mesh<layer:vegetation@3.1m",
+            "center": [
+              26.53,
+              0.65,
+              1.21
+            ],
+            "size": [
+              1.23,
+              1.22,
+              1.24
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.002,
+              -0.242,
+              0.9804
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1052,
+            "distance": 10.24,
+            "occluder": "Mesh<layer:vegetation@3.2m",
+            "center": [
+              26.09,
+              0.53,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.24,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#1|vehicle-occluded-by:Mesh<layer:vegetation@4.0m": {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@4.0m",
+      "count": 2,
+      "first": 716.9,
+      "shot": "anomaly-40-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_4_0m.jpg",
+      "example": {
+        "mode": "far",
+        "speed": 0.025977016502944567,
+        "cam": {
+          "x": 18.80477556646932,
+          "y": 4.62898479117315,
+          "z": -6.636133351589281
+        },
+        "player": {
+          "x": 23.2337538079067,
+          "z": -3.3037996125010527,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.001,
+              -0.195,
+              0.9829
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0097,
+            "distance": 11.71,
+            "occluder": "Mesh<layer:vegetation@4.0m",
+            "center": [
+              26.53,
+              0.65,
+              1.21
+            ],
+            "size": [
+              1.23,
+              1.22,
+              1.24
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.002,
+              -0.24,
+              0.982
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0923,
+            "distance": 11.17,
+            "occluder": "Mesh<layer:vegetation@4.0m",
+            "center": [
+              26.07,
+              0.57,
+              0.81
+            ],
+            "size": [
+              4.7,
+              1.29,
+              4.73
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-bike#1|player-off-screen": {
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen",
+      "count": 47,
+      "first": 727.2,
+      "shot": "anomaly-41-vehicle_my-bike_1-player-off-screen.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 37.05451548571966,
+          "y": 1.6842917524444492,
+          "z": -13.535094014347933
+        },
+        "player": {
+          "x": 37.820431576330364,
+          "z": -13.15,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.505,
+              -1.013,
+              0.7725
+            ],
+            "onScreen": false,
+            "screenCoverage": 1,
+            "distance": 1.12,
+            "occluder": null,
+            "center": [
+              37.78,
+              0.96,
+              -13.11
+            ],
+            "size": [
+              1.1,
+              1.82,
+              1.16
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-bike#1|camera-inside-player": {
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-inside-player",
+      "count": 5,
+      "first": 746.6,
+      "shot": "anomaly-42-vehicle_my-bike_1-camera-inside-player.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 37.57051869121911,
+          "y": 1.6842917524444492,
+          "z": -13.690030388171698
+        },
+        "player": {
+          "x": 38.209159570478,
+          "z": -13.15,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              -0.37,
+              -0.991,
+              0.7861
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.9025,
+            "distance": 1.13,
+            "occluder": null,
+            "center": [
+              38.23,
+              0.92,
+              -13.17
+            ],
+            "size": [
+              1.69,
+              1.88,
+              1.09
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-bike#1|camera-too-close-to-player": {
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-too-close-to-player",
+      "count": 1,
+      "first": 749.3,
+      "shot": "anomaly-43-vehicle_my-bike_1-camera-too-close-to-player.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 37.598239212245105,
+          "y": 1.6842917524444492,
+          "z": -13.690809098656219
+        },
+        "player": {
+          "x": 38.216466261392036,
+          "z": -13.152667114837847,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": true,
+            "ndc": [
+              -0.316,
+              -1.866,
+              0.6628
+            ],
+            "onScreen": false,
+            "screenCoverage": 0.8425,
+            "distance": 0.89,
+            "occluder": null,
+            "center": [
+              37.95,
+              0.91,
+              -13.42
+            ],
+            "size": [
+              0.84,
+              1.83,
+              0.84
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-taxi#1|player-off-screen": {
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen",
+      "count": 15,
+      "first": 788.5,
+      "shot": "anomaly-44-vehicle_street-taxi_1-player-off-screen.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 28.96988520357531,
+          "y": 1.6842917524444496,
+          "z": 2.714505140426306
+        },
+        "player": {
+          "x": 29.41821793523003,
+          "z": 2.101070967042181,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.531,
+              -1.126,
+              0.7612
+            ],
+            "onScreen": false,
+            "screenCoverage": 1,
+            "distance": 1.1,
+            "occluder": null,
+            "center": [
+              29.5,
+              0.94,
+              2.1
+            ],
+            "size": [
+              1.11,
+              1.85,
+              0.85
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-taxi#1|player-occluded-by:Mesh<body@3.9m": {
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-occluded-by:Mesh<body@3.9m",
+      "count": 1,
+      "first": 811.7,
+      "shot": "anomaly-45-vehicle_street-taxi_1-player-occluded-by_Mesh_body_3_9m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 23.838379422724003,
+          "y": 2.615700398839971,
+          "z": 2.596075408455279
+        },
+        "player": {
+          "x": 27.032205356296373,
+          "z": 0.24099138312948165,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.07,
+              -0.226,
+              0.9532
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0778,
+            "distance": 4.32,
+            "occluder": "Mesh<body@3.9m",
+            "center": [
+              27.02,
+              0.9,
+              0.24
+            ],
+            "size": [
+              0.86,
+              1.83,
+              1.11
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-taxi#1|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:street-taxi#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 814.6,
+      "shot": "anomaly-46-vehicle_street-taxi_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.432436403426994,
+          "y": 2.8593382312033233,
+          "z": -4.0197689649669455
+        },
+        "player": {
+          "x": 27.002885444735387,
+          "z": 0.2702198416255437,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.001,
+              -0.175,
+              0.9738
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0208,
+            "distance": 7.63,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.5,
+              0.66,
+              1.24
+            ],
+            "size": [
+              1.18,
+              1.22,
+              1.19
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-suv#1|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 3,
+      "first": 815.3,
+      "shot": "anomaly-47-vehicle_street-suv_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.415239844395476,
+          "y": 2.8593393199674377,
+          "z": -4.003071981944606
+        },
+        "player": {
+          "x": 27.002885444735387,
+          "z": 0.2702198416255437,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.045,
+              -0.17,
+              0.9737
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0216,
+            "distance": 7.63,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.76,
+              0.68,
+              0.98
+            ],
+            "size": [
+              1.19,
+              1.26,
+              1.2
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-suv#1|vehicle-occluded-by:Mesh<layer:vegetation@0.1m": {
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 2,
+      "first": 815.8,
+      "shot": "anomaly-48-vehicle_street-suv_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.406631818040907,
+          "y": 2.8593393687574062,
+          "z": -3.9946638593306645
+        },
+        "player": {
+          "x": 11.1,
+          "z": 8.3,
+          "y": 0.12
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.269,
+              -0.144,
+              0.972
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.021,
+            "distance": 7.4,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              27.61,
+              0.92,
+              -0.46
+            ],
+            "size": [
+              0.78,
+              1.85,
+              0.78
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-police#1|vehicle-occluded-by:Mesh<layer:vegetation@0.1m": {
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 4,
+      "first": 820.8,
+      "shot": "anomaly-49-vehicle_street-police_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.404954980049617,
+          "y": 2.859339318398354,
+          "z": -3.9930218910760695
+        },
+        "player": {
+          "x": 26.97675989339861,
+          "z": 0.29663225985792196,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.047,
+              -0.17,
+              0.9738
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0225,
+            "distance": 7.66,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.8,
+              0.67,
+              0.99
+            ],
+            "size": [
+              1.22,
+              1.3,
+              1.23
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-police#1|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 823.6,
+      "shot": "anomaly-50-vehicle_street-police_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.42779926466279,
+          "y": 2.8532448607701064,
+          "z": -3.9758359353188735
+        },
+        "player": {
+          "x": 26.961335169109404,
+          "z": 0.31175303631291673,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.054,
+              -0.167,
+              0.9725
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0227,
+            "distance": 7.3,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.6,
+              0.78,
+              0.74
+            ],
+            "size": [
+              0.92,
+              1.81,
+              0.92
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.241,
+              0.9715
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2396,
+            "distance": 7.07,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-van#1|vehicle-occluded-by:Mesh<layer:vegetation@0.1m": {
+      "phase": "vehicle:street-van#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 2,
+      "first": 825.9,
+      "shot": "anomaly-51-vehicle_street-van_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.403000977214578,
+          "y": 2.8593392179516344,
+          "z": -3.9911067190286946
+        },
+        "player": {
+          "x": 29.82,
+          "z": 61.800000000000004,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.013,
+              -0.171,
+              0.9738
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0228,
+            "distance": 7.64,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.6,
+              0.67,
+              1.16
+            ],
+            "size": [
+              1.23,
+              1.29,
+              1.24
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-van#1|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:street-van#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 830.2,
+      "shot": "anomaly-52-vehicle_street-van_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.42900172532368,
+          "y": 2.859338172753849,
+          "z": -4.016441961816877
+        },
+        "player": {
+          "x": 27.002467767213957,
+          "z": 0.27143096576626446,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.175,
+              0.9737
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.021,
+            "distance": 7.63,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.49,
+              0.66,
+              1.24
+            ],
+            "size": [
+              1.18,
+              1.22,
+              1.2
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-truck#1|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:street-truck#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 830.9,
+      "shot": "anomaly-53-vehicle_street-truck_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.411784938787683,
+          "y": 2.8593393443079433,
+          "z": -3.9997010962573656
+        },
+        "player": {
+          "x": 5.17,
+          "z": 37.629999999999995,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.054,
+              -0.167,
+              0.9733
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0281,
+            "distance": 7.5,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.72,
+              0.73,
+              0.85
+            ],
+            "size": [
+              1.28,
+              1.52,
+              1.28
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-truck#1|player-occluded-by:Mirror<door-driver<body@4.2m": {
+      "phase": "vehicle:street-truck#1",
+      "kind": "player-occluded-by:Mirror<door-driver<body@4.2m",
+      "count": 1,
+      "first": 832.8,
+      "shot": "anomaly-54-vehicle_street-truck_1-player-occluded-by_Mirror_door-driver_body_4_2m.jpg",
+      "example": {
+        "mode": "third",
+        "speed": 0,
+        "cam": {
+          "x": 24.060296233520102,
+          "y": 2.6214918246920416,
+          "z": -2.498082116193035
+        },
+        "player": {
+          "x": 27.04668531017444,
+          "z": 0.22808473993049094,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.056,
+              -0.216,
+              0.9537
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0632,
+            "distance": 4.35,
+            "occluder": "Mirror<door-driver<body@4.2m",
+            "center": [
+              27.03,
+              0.92,
+              0.18
+            ],
+            "size": [
+              0.75,
+              1.84,
+              0.94
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-delivery#1|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 835.8,
+      "shot": "anomaly-55-vehicle_street-delivery_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.417016194314822,
+          "y": 2.8593393574593504,
+          "z": -4.004803537528789
+        },
+        "player": {
+          "x": 0.21000000000000016,
+          "z": 41.79,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.089,
+              -0.17,
+              0.973
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0274,
+            "distance": 7.44,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.85,
+              0.74,
+              0.61
+            ],
+            "size": [
+              1.16,
+              1.68,
+              1.16
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:street-delivery#1|vehicle-occluded-by:Mesh<layer:vegetation@0.1m": {
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 4,
+      "first": 836.3,
+      "shot": "anomaly-56-vehicle_street-delivery_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.407580172532796,
+          "y": 2.8593393692452564,
+          "z": -3.995591764907573
+        },
+        "player": {
+          "x": 0.21000000000000016,
+          "z": 41.79,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.292,
+              -0.144,
+              0.9722
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0173,
+            "distance": 7.49,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              27.77,
+              0.91,
+              -0.55
+            ],
+            "size": [
+              0.66,
+              1.83,
+              0.66
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#2|vehicle-occluded-by:Mesh<layer:vegetation@0.1m": {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 8,
+      "first": 841.1,
+      "shot": "anomaly-57-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.403049002880923,
+          "y": 2.85933933879606,
+          "z": -3.991154662279186
+        },
+        "player": {
+          "x": 26.96390595649094,
+          "z": 0.30923290690375094,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.063,
+              -0.169,
+              0.9735
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0251,
+            "distance": 7.58,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.83,
+              0.7,
+              0.85
+            ],
+            "size": [
+              1.24,
+              1.41,
+              1.25
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9717
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2369,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.1m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#2|vehicle-occluded-by:Mesh<layer:vegetation@0.0m": {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 844.6,
+      "shot": "anomaly-58-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0,
+        "cam": {
+          "x": 21.427900977686917,
+          "y": 2.8585565551701717,
+          "z": -4.00997219604187
+        },
+        "player": {
+          "x": 26.973674948537898,
+          "z": 0.29965641515173747,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.002,
+              -0.169,
+              0.9736
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0233,
+            "distance": 7.58,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.5,
+              0.69,
+              1.19
+            ],
+            "size": [
+              1.2,
+              1.37,
+              1.2
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.24,
+              0.9716
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2372,
+            "distance": 7.1,
+            "occluder": "Mesh<layer:vegetation@0.0m",
+            "center": [
+              26.09,
+              0.56,
+              0.82
+            ],
+            "size": [
+              4.68,
+              1.18,
+              4.71
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#2|vehicle-occluded-by:Mesh<layer:vegetation@0.2m": {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.2m",
+      "count": 1,
+      "first": 849.2,
+      "shot": "anomaly-59-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_2m.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": -1.4669947491311808,
+        "cam": {
+          "x": 21.284429259721342,
+          "y": 2.8593393694850784,
+          "z": -4.111566029896318
+        },
+        "player": {
+          "x": 26.973674948537898,
+          "z": 0.29965641515173747,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.003,
+              -0.184,
+              0.9734
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0226,
+            "distance": 7.53,
+            "occluder": "Mesh<layer:vegetation@0.2m",
+            "center": [
+              26.34,
+              0.65,
+              1.01
+            ],
+            "size": [
+              1.23,
+              1.21,
+              1.24
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.254,
+              0.9714
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2483,
+            "distance": 7.03,
+            "occluder": "Mesh<layer:vegetation@0.2m",
+            "center": [
+              25.91,
+              0.53,
+              0.64
+            ],
+            "size": [
+              4.7,
+              1.33,
+              4.73
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#2|vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@5.6m": {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@5.6m",
+      "count": 1,
+      "first": 856.1,
+      "shot": "anomaly-60-vehicle_my-car_2-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003_walk.jpg",
+      "example": {
+        "mode": "chase",
+        "speed": 0.2591666470607788,
+        "cam": {
+          "x": 21.0952280870003,
+          "y": 2.8593393694851956,
+          "z": -3.1546066832786948
+        },
+        "player": {
+          "x": 26.973674948537898,
+          "z": 0.29965641515173747,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.008,
+              -0.174,
+              0.9739
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0179,
+            "distance": 7.67,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@5.5m",
+            "center": [
+              27.66,
+              0.65,
+              0.13
+            ],
+            "size": [
+              1.34,
+              1.22,
+              0.97
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.242,
+              0.9718
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.2016,
+            "distance": 7.13,
+            "occluder": "rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@5.6m",
+            "center": [
+              27.09,
+              0.54,
+              -0.06
+            ],
+            "size": [
+              4.98,
+              1.31,
+              3.87
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#2|vehicle-occluded-by:Mesh<layer:vegetation@0.7m": {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.7m",
+      "count": 1,
+      "first": 858.6,
+      "shot": "anomaly-61-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_7m.jpg",
+      "example": {
+        "mode": "far",
+        "speed": 0.26505346218103,
+        "cam": {
+          "x": 20.751628297184247,
+          "y": 3.8822396378603963,
+          "z": -4.426236839695944
+        },
+        "player": {
+          "x": 26.973674948537898,
+          "z": 0.29965641515173747,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.002,
+              -0.186,
+              0.9809
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0114,
+            "distance": 10.5,
+            "occluder": "Mesh<layer:vegetation@0.7m",
+            "center": [
+              28.81,
+              0.65,
+              1.48
+            ],
+            "size": [
+              1.29,
+              1.22,
+              1.17
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.004,
+              -0.233,
+              0.9798
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.1059,
+            "distance": 9.97,
+            "occluder": "Mesh<layer:vegetation@0.7m",
+            "center": [
+              28.32,
+              0.56,
+              1.14
+            ],
+            "size": [
+              4.83,
+              1.2,
+              4.51
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#2|vehicle-occluded-by:Mesh<layer:vegetation@1.8m": {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@1.8m",
+      "count": 1,
+      "first": 859.1,
+      "shot": "anomaly-62-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_1_8m.jpg",
+      "example": {
+        "mode": "far",
+        "speed": -0.017027488064366263,
+        "cam": {
+          "x": 20.103017524973588,
+          "y": 4.607715438185467,
+          "z": -5.243999735476637
+        },
+        "player": {
+          "x": 26.973674948537898,
+          "z": 0.29965641515173747,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0,
+              -0.196,
+              0.9829
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0094,
+            "distance": 11.69,
+            "occluder": "Mesh<layer:vegetation@1.7m",
+            "center": [
+              28.81,
+              0.65,
+              1.48
+            ],
+            "size": [
+              1.28,
+              1.22,
+              1.17
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.003,
+              -0.241,
+              0.982
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0892,
+            "distance": 11.17,
+            "occluder": "Mesh<layer:vegetation@1.8m",
+            "center": [
+              28.32,
+              0.56,
+              1.14
+            ],
+            "size": [
+              4.84,
+              1.26,
+              4.52
+            ]
+          }
+        }
+      }
+    },
+    "vehicle:my-car#2|vehicle-occluded-by:Mesh<layer:vegetation@1.7m": {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@1.7m",
+      "count": 1,
+      "first": 860,
+      "shot": "anomaly-63-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_1_7m.jpg",
+      "example": {
+        "mode": "far",
+        "speed": 0,
+        "cam": {
+          "x": 20.176782516156727,
+          "y": 4.772757295384004,
+          "z": -5.336602079446428
+        },
+        "player": {
+          "x": 26.973674948537898,
+          "z": 0.29965641515173747,
+          "y": 0
+        },
+        "vis": {
+          "player": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              -0.001,
+              -0.192,
+              0.983
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0093,
+            "distance": 11.75,
+            "occluder": "Mesh<layer:vegetation@1.7m",
+            "center": [
+              28.81,
+              0.65,
+              1.49
+            ],
+            "size": [
+              1.27,
+              1.22,
+              1.16
+            ]
+          },
+          "vehicle:my-car": {
+            "visible": true,
+            "inFrustum": true,
+            "cameraInside": false,
+            "ndc": [
+              0.002,
+              -0.241,
+              0.9821
+            ],
+            "onScreen": true,
+            "screenCoverage": 0.0903,
+            "distance": 11.24,
+            "occluder": "Mesh<layer:vegetation@1.7m",
+            "center": [
+              28.32,
+              0.54,
+              1.14
+            ],
+            "size": [
+              4.84,
+              1.27,
+              4.52
+            ]
+          }
+        }
+      }
+    }
+  },
+  "anomalyLog": [
+    {
+      "t": 86.7,
+      "phase": "circuit:my-car",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@3.8m"
+    },
+    {
+      "t": 97.4,
+      "phase": "circuit:my-car",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@6.1m"
+    },
+    {
+      "t": 175.8,
+      "phase": "vehicle:my-bike#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m"
+    },
+    {
+      "t": 191,
+      "phase": "vehicle:street-taxi#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 192.3,
+      "phase": "vehicle:street-taxi#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m"
+    },
+    {
+      "t": 265.5,
+      "phase": "vehicle:street-taxi#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m"
+    },
+    {
+      "t": 277.2,
+      "phase": "vehicle:street-suv#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m"
+    },
+    {
+      "t": 432.6,
+      "phase": "vehicle:street-police#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m"
+    },
+    {
+      "t": 433.4,
+      "phase": "vehicle:street-police#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m"
+    },
+    {
+      "t": 437.9,
+      "phase": "vehicle:street-van#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 438.4,
+      "phase": "vehicle:street-van#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 438.7,
+      "phase": "vehicle:street-van#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 439,
+      "phase": "vehicle:street-van#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 441.6,
+      "phase": "vehicle:street-van#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 455.5,
+      "phase": "vehicle:street-van#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.7m"
+    },
+    {
+      "t": 456,
+      "phase": "vehicle:street-van#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.8m"
+    },
+    {
+      "t": 456.4,
+      "phase": "vehicle:street-van#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.8m"
+    },
+    {
+      "t": 458.7,
+      "phase": "vehicle:street-van#0",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 494.9,
+      "phase": "circuit:street-van",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@1.1m"
+    },
+    {
+      "t": 507.1,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 507.6,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 507.9,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 508.3,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 514.6,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 514.9,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 515.3,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 515.7,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 516.1,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 516.5,
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 547.9,
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m"
+    },
+    {
+      "t": 550.8,
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@6.7m"
+    },
+    {
+      "t": 556.6,
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@2.9m"
+    },
+    {
+      "t": 557,
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@2.0m"
+    },
+    {
+      "t": 565.8,
+      "phase": "vehicle:street-truck#0",
+      "kind": "camera-inside-vehicle"
+    },
+    {
+      "t": 592.3,
+      "phase": "circuit:street-truck",
+      "kind": "vehicle-occluded-by:Baked_0_0.75_1<body@1.7m"
+    },
+    {
+      "t": 592.9,
+      "phase": "circuit:street-truck",
+      "kind": "vehicle-occluded-by:Baked_0_0.75_1<body@0.6m"
+    },
+    {
+      "t": 604.6,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "camera-inside-player"
+    },
+    {
+      "t": 604.9,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 605.5,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 605.5,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 606,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 606,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 606.3,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 606.6,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 606.6,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.6m"
+    },
+    {
+      "t": 607.1,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 607.1,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 607.4,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 607.7,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 607.7,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 608,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 608,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 608.3,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 608.7,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 608.7,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m"
+    },
+    {
+      "t": 609,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Paint_Night_Blue<body@0.2m"
+    },
+    {
+      "t": 609.9,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 610.2,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 610.8,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 611.2,
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 666.6,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 667,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 667.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 667.6,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 669.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 669.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 670,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 670.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 670.8,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 671.1,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 671.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 671.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 672,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 672.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 672.5,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 672.8,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 673.1,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 673.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 673.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 674,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 674.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 674.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 675,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 675.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 675.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 676,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 678,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 678.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "camera-inside-player"
+    },
+    {
+      "t": 678.5,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 678.8,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 679,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 679.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 679.8,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 680.1,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 680.1,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.5m"
+    },
+    {
+      "t": 680.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 680.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m"
+    },
+    {
+      "t": 681.1,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 681.1,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 681.6,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 681.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 682.2,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 685.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 687.1,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 687.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 687.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 687.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.6m"
+    },
+    {
+      "t": 688.2,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.5m"
+    },
+    {
+      "t": 688.5,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.4m"
+    },
+    {
+      "t": 688.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m"
+    },
+    {
+      "t": 689.2,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m"
+    },
+    {
+      "t": 689.6,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m"
+    },
+    {
+      "t": 689.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 690.2,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 690.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 691,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 691.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 692.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 692.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 693,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 693.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 693.6,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 693.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 694.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 697,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 697.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 697.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 697.7,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.5m"
+    },
+    {
+      "t": 698,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 698.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 698.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.6m"
+    },
+    {
+      "t": 698.6,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 698.6,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m"
+    },
+    {
+      "t": 698.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 698.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m"
+    },
+    {
+      "t": 699.2,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 699.2,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 701.5,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Paint 1 Carmine<body@4.5m"
+    },
+    {
+      "t": 702.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Paint 1 Carmine<body@3.9m"
+    },
+    {
+      "t": 714.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 715.5,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 716,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 716.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@3.2m"
+    },
+    {
+      "t": 716.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@4.0m"
+    },
+    {
+      "t": 717.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@4.0m"
+    },
+    {
+      "t": 719.8,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 720.3,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 720.8,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 721.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 721.9,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 722.4,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 722.8,
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 727.2,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 727.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 727.9,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 728.2,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 728.5,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 728.8,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 729.1,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 729.5,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 729.8,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 730.2,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 730.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 730.9,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 731.2,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 731.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 731.9,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 732.3,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 732.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 732.9,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 733.2,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 733.5,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 733.9,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 734.2,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 734.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 737.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 737.8,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 743.1,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 743.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 746.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-inside-player"
+    },
+    {
+      "t": 747.1,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 747.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 747.7,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 748,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 748.3,
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-inside-player"
+    },
+    {
+      "t": 748.3,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 748.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-inside-player"
+    },
+    {
+      "t": 748.6,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 749,
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-inside-player"
+    },
+    {
+      "t": 749,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 749.3,
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-inside-player"
+    },
+    {
+      "t": 749.3,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 749.3,
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-too-close-to-player"
+    },
+    {
+      "t": 750.1,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 750.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 750.7,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 751,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 751.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 751.7,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 752,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 752.4,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 752.7,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 753,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 757,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 757.3,
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 788.5,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 788.9,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 789.2,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 790.2,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 790.5,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 790.8,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 797.7,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 798,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 799,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 800,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 800.3,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 807.9,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 808.2,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 808.6,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 809.3,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen"
+    },
+    {
+      "t": 811.7,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-occluded-by:Mesh<body@3.9m"
+    },
+    {
+      "t": 814.6,
+      "phase": "vehicle:street-taxi#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 815.3,
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 815.8,
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 819.1,
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 819.8,
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 820.4,
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 820.8,
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 821.3,
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 823.6,
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 824.6,
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 825.3,
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 825.9,
+      "phase": "vehicle:street-van#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 826.4,
+      "phase": "vehicle:street-van#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 830.2,
+      "phase": "vehicle:street-van#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 830.9,
+      "phase": "vehicle:street-truck#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 832.8,
+      "phase": "vehicle:street-truck#1",
+      "kind": "player-occluded-by:Mirror<door-driver<body@4.2m"
+    },
+    {
+      "t": 835.5,
+      "phase": "vehicle:street-truck#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 835.8,
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 836.3,
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 839,
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 839.6,
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 840.1,
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 840.7,
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 841.1,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 841.6,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 844.6,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 845.4,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m"
+    },
+    {
+      "t": 845.9,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 846.4,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 847,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 847.4,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 847.9,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 848.5,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m"
+    },
+    {
+      "t": 849.2,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.2m"
+    },
+    {
+      "t": 856.1,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@5.6m"
+    },
+    {
+      "t": 858.6,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.7m"
+    },
+    {
+      "t": 859.1,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@1.8m"
+    },
+    {
+      "t": 860,
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@1.7m"
+    }
+  ],
+  "samples": 2222,
+  "vehicles": {
+    "my-car": {
+      "entries": 3,
+      "exits": 3,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 7.99,
+          "forwardSpeed": 9.97,
+          "reverseSpeed": -6.8,
+          "turn_left": 0.694,
+          "turn_right": -0.472,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "0/9",
+          "circuitSec": 20.2,
+          "topSpeedKmh": 0,
+          "circuitFps": {
+            "fps": 49,
+            "p95": 33.4,
+            "low1": 29.8
+          },
+          "brakeFrom": 0,
+          "brakeTo": -2.4,
+          "afterHandbrake": 0
+        },
+        {
+          "cycle": 1,
+          "forward": 3.38,
+          "forwardSpeed": 6.47,
+          "reverseSpeed": -6.24,
+          "turn_left": 0.688,
+          "turn_right": -0.027,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ]
+        },
+        {
+          "cycle": 2,
+          "forward": 0,
+          "forwardSpeed": -0.02,
+          "reverseSpeed": -3.99,
+          "turn_left": 0.328,
+          "turn_right": -0.253,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ]
+        }
+      ],
+      "failures": []
+    },
+    "my-bike": {
+      "entries": 2,
+      "exits": 2,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 13.96,
+          "forwardSpeed": 16.26,
+          "reverseSpeed": 0.24,
+          "turn_left": 0.708,
+          "turn_right": -0.116,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "0/9",
+          "circuitSec": 20.1,
+          "topSpeedKmh": 0,
+          "circuitFps": {
+            "fps": 48.6,
+            "p95": 17.2,
+            "low1": 3.2
+          },
+          "brakeFrom": 0,
+          "brakeTo": 0,
+          "afterHandbrake": 0
+        },
+        {
+          "cycle": 1,
+          "forward": 0,
+          "forwardSpeed": 0.02,
+          "reverseSpeed": 0,
+          "turn_left": 0.014,
+          "turn_right": -0.016,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ]
+        }
+      ],
+      "failures": []
+    },
+    "street-taxi": {
+      "entries": 1,
+      "exits": 1,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 8.09,
+          "forwardSpeed": 1.28,
+          "reverseSpeed": -6.94,
+          "turn_left": 0.666,
+          "turn_right": -0.559,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "1/9",
+          "circuitSec": 44.2,
+          "topSpeedKmh": 44.2,
+          "circuitFps": {
+            "fps": 49.5,
+            "p95": 33.6,
+            "low1": 20
+          },
+          "brakeFrom": 0.6,
+          "brakeTo": -3.3,
+          "afterHandbrake": 0
+        }
+      ],
+      "failures": [
+        {
+          "cycle": 1,
+          "stage": "enter",
+          "got": "my-car"
+        }
+      ]
+    },
+    "street-suv": {
+      "entries": 1,
+      "exits": 1,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 11.13,
+          "forwardSpeed": 9.4,
+          "reverseSpeed": -6.9,
+          "turn_left": 0.474,
+          "turn_right": -0.721,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "1/9",
+          "circuitSec": 51.3,
+          "topSpeedKmh": 6.6,
+          "circuitFps": {
+            "fps": 50.9,
+            "p95": 33.4,
+            "low1": 29.9
+          },
+          "brakeFrom": 8.7,
+          "brakeTo": -5.7,
+          "afterHandbrake": 0.6
+        }
+      ],
+      "failures": [
+        {
+          "cycle": 1,
+          "stage": "enter",
+          "got": "my-car"
+        }
+      ]
+    },
+    "street-police": {
+      "entries": 1,
+      "exits": 1,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 15.45,
+          "forwardSpeed": 13.87,
+          "reverseSpeed": -7.89,
+          "turn_left": 1.123,
+          "turn_right": -0.618,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "1/9",
+          "circuitSec": 39.8,
+          "topSpeedKmh": 31,
+          "circuitFps": {
+            "fps": 49.5,
+            "p95": 33.4,
+            "low1": 20
+          },
+          "brakeFrom": 13.4,
+          "brakeTo": -4.3,
+          "afterHandbrake": 0
+        }
+      ],
+      "failures": [
+        {
+          "cycle": 1,
+          "stage": "enter",
+          "got": "my-car"
+        }
+      ]
+    },
+    "street-van": {
+      "entries": 1,
+      "exits": 1,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 6.86,
+          "forwardSpeed": 0.48,
+          "reverseSpeed": -6.93,
+          "turn_left": 0.645,
+          "turn_right": -0.121,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "4/9",
+          "circuitSec": 64.7,
+          "topSpeedKmh": 58.8,
+          "circuitFps": {
+            "fps": 42.5,
+            "p95": 33.5,
+            "low1": 20
+          },
+          "brakeFrom": -0.2,
+          "brakeTo": -3.4,
+          "afterHandbrake": 0
+        }
+      ],
+      "failures": [
+        {
+          "cycle": 1,
+          "stage": "enter",
+          "got": "my-car"
+        }
+      ]
+    },
+    "street-truck": {
+      "entries": 1,
+      "exits": 1,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 11.31,
+          "forwardSpeed": 9.53,
+          "reverseSpeed": -4.75,
+          "turn_left": 0.563,
+          "turn_right": -0.487,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "0/9",
+          "circuitSec": 22.1,
+          "topSpeedKmh": 0,
+          "circuitFps": {
+            "fps": 38.8,
+            "p95": 33.5,
+            "low1": 19.8
+          },
+          "brakeFrom": 8.6,
+          "brakeTo": 3.5,
+          "afterHandbrake": 0
+        }
+      ],
+      "failures": [
+        {
+          "cycle": 1,
+          "stage": "enter",
+          "got": "my-car"
+        }
+      ]
+    },
+    "street-delivery": {
+      "entries": 1,
+      "exits": 1,
+      "drives": [
+        {
+          "cycle": 0,
+          "forward": 13.03,
+          "forwardSpeed": 10.18,
+          "reverseSpeed": -4.76,
+          "turn_left": 0.403,
+          "turn_right": -0.085,
+          "cameraModes": [
+            "far",
+            "hood",
+            "chase"
+          ],
+          "circuitLegs": "0/9",
+          "circuitSec": 20.1,
+          "topSpeedKmh": 0,
+          "circuitFps": {
+            "fps": 55,
+            "p95": 33.3,
+            "low1": 20
+          },
+          "brakeFrom": 0.6,
+          "brakeTo": -1.6,
+          "afterHandbrake": 0
+        }
+      ],
+      "failures": [
+        {
+          "cycle": 1,
+          "stage": "enter",
+          "got": "my-car"
+        }
+      ]
+    }
+  },
+  "pointerLock": "CANVAS",
+  "readyMs": 5575,
+  "durationSec": 866.7,
+  "anomalySummary": [
+    {
+      "phase": "circuit:my-car",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@3.8m",
+      "count": 1,
+      "first": 86.7,
+      "shot": "anomaly-01-circuit_my-car-vehicle-occluded-by_Mesh_layer_vegetation_3_8m.jpg"
+    },
+    {
+      "phase": "circuit:my-car",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@6.1m",
+      "count": 1,
+      "first": 97.4,
+      "shot": "anomaly-02-circuit_my-car-vehicle-occluded-by_Mesh_layer_vegetation_6_1m.jpg"
+    },
+    {
+      "phase": "vehicle:my-bike#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m",
+      "count": 1,
+      "first": 175.8,
+      "shot": "anomaly-03-vehicle_my-bike_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003_wal.jpg"
+    },
+    {
+      "phase": "vehicle:street-taxi#0",
+      "kind": "player-off-screen",
+      "count": 1,
+      "first": 191,
+      "shot": "anomaly-04-vehicle_street-taxi_0-player-off-screen.jpg"
+    },
+    {
+      "phase": "vehicle:street-taxi#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m",
+      "count": 2,
+      "first": 192.3,
+      "shot": "anomaly-05-vehicle_street-taxi_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003.jpg"
+    },
+    {
+      "phase": "vehicle:street-suv#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m",
+      "count": 1,
+      "first": 277.2,
+      "shot": "anomaly-06-vehicle_street-suv_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003_.jpg"
+    },
+    {
+      "phase": "vehicle:street-police#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.4m",
+      "count": 1,
+      "first": 432.6,
+      "shot": "anomaly-07-vehicle_street-police_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_0.jpg"
+    },
+    {
+      "phase": "vehicle:street-police#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.6m",
+      "count": 1,
+      "first": 433.4,
+      "shot": "anomaly-08-vehicle_street-police_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_0.jpg"
+    },
+    {
+      "phase": "vehicle:street-van#0",
+      "kind": "player-off-screen",
+      "count": 5,
+      "first": 437.9,
+      "shot": "anomaly-09-vehicle_street-van_0-player-off-screen.jpg"
+    },
+    {
+      "phase": "vehicle:street-van#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.7m",
+      "count": 1,
+      "first": 455.5,
+      "shot": "anomaly-10-vehicle_street-van_0-vehicle-occluded-by_Mesh_layer_vegetation_0_7m.jpg"
+    },
+    {
+      "phase": "vehicle:street-van#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.8m",
+      "count": 2,
+      "first": 456,
+      "shot": "anomaly-11-vehicle_street-van_0-vehicle-occluded-by_Mesh_layer_vegetation_0_8m.jpg"
+    },
+    {
+      "phase": "vehicle:street-van#0",
+      "kind": "camera-inside-vehicle",
+      "count": 1,
+      "first": 458.7,
+      "shot": "anomaly-12-vehicle_street-van_0-camera-inside-vehicle.jpg"
+    },
+    {
+      "phase": "circuit:street-van",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@1.1m",
+      "count": 1,
+      "first": 494.9,
+      "shot": "anomaly-13-circuit_street-van-vehicle-occluded-by_Mesh_layer_city_1_1m.jpg"
+    },
+    {
+      "phase": "circuit:street-van",
+      "kind": "camera-inside-vehicle",
+      "count": 10,
+      "first": 507.1,
+      "shot": "anomaly-14-circuit_street-van-camera-inside-vehicle.jpg"
+    },
+    {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@6.5m",
+      "count": 1,
+      "first": 547.9,
+      "shot": "anomaly-15-vehicle_street-truck_0-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_00.jpg"
+    },
+    {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@6.7m",
+      "count": 1,
+      "first": 550.8,
+      "shot": "anomaly-16-vehicle_street-truck_0-vehicle-occluded-by_Mesh_layer_city_6_7m.jpg"
+    },
+    {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@2.9m",
+      "count": 1,
+      "first": 556.6,
+      "shot": "anomaly-17-vehicle_street-truck_0-vehicle-occluded-by_Mesh_layer_city_2_9m.jpg"
+    },
+    {
+      "phase": "vehicle:street-truck#0",
+      "kind": "vehicle-occluded-by:Mesh<layer:city@2.0m",
+      "count": 1,
+      "first": 557,
+      "shot": "anomaly-18-vehicle_street-truck_0-vehicle-occluded-by_Mesh_layer_city_2_0m.jpg"
+    },
+    {
+      "phase": "vehicle:street-truck#0",
+      "kind": "camera-inside-vehicle",
+      "count": 1,
+      "first": 565.8,
+      "shot": "anomaly-19-vehicle_street-truck_0-camera-inside-vehicle.jpg"
+    },
+    {
+      "phase": "circuit:street-truck",
+      "kind": "vehicle-occluded-by:Baked_0_0.75_1<body@1.7m",
+      "count": 1,
+      "first": 592.3,
+      "shot": "anomaly-20-circuit_street-truck-vehicle-occluded-by_Baked_0_0_75_1_body_1_7m.jpg"
+    },
+    {
+      "phase": "circuit:street-truck",
+      "kind": "vehicle-occluded-by:Baked_0_0.75_1<body@0.6m",
+      "count": 1,
+      "first": 592.9,
+      "shot": "anomaly-21-circuit_street-truck-vehicle-occluded-by_Baked_0_0_75_1_body_0_6m.jpg"
+    },
+    {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "camera-inside-player",
+      "count": 1,
+      "first": 604.6,
+      "shot": "anomaly-22-vehicle_street-delivery_0-camera-inside-player.jpg"
+    },
+    {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-off-screen",
+      "count": 12,
+      "first": 604.9,
+      "shot": "anomaly-23-vehicle_street-delivery_0-player-off-screen.jpg"
+    },
+    {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.5m",
+      "count": 9,
+      "first": 605.5,
+      "shot": "anomaly-24-vehicle_street-delivery_0-player-occluded-by_Baked_0_0_75_1_body_0_5m.jpg"
+    },
+    {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Baked_0_0.75_1<body@0.6m",
+      "count": 1,
+      "first": 606.6,
+      "shot": "anomaly-25-vehicle_street-delivery_0-player-occluded-by_Baked_0_0_75_1_body_0_6m.jpg"
+    },
+    {
+      "phase": "vehicle:street-delivery#0",
+      "kind": "player-occluded-by:Paint_Night_Blue<body@0.2m",
+      "count": 1,
+      "first": 609,
+      "shot": "anomaly-26-vehicle_street-delivery_0-player-occluded-by_Paint_Night_Blue_body_0_2m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-off-screen",
+      "count": 60,
+      "first": 666.6,
+      "shot": "anomaly-27-vehicle_my-car_1-player-off-screen.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "camera-inside-player",
+      "count": 1,
+      "first": 678.3,
+      "shot": "anomaly-28-vehicle_my-car_1-camera-inside-player.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.5m",
+      "count": 3,
+      "first": 680.1,
+      "shot": "anomaly-29-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_5m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.2m",
+      "count": 6,
+      "first": 680.7,
+      "shot": "anomaly-30-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_2m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 3,
+      "first": 681.1,
+      "shot": "anomaly-31-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_1m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.6m",
+      "count": 2,
+      "first": 687.7,
+      "shot": "anomaly-32-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_6m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.4m",
+      "count": 1,
+      "first": 688.5,
+      "shot": "anomaly-33-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_4m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 690.2,
+      "shot": "anomaly-34-vehicle_my-car_1-player-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Paint 1 Carmine<body@4.5m",
+      "count": 1,
+      "first": 701.5,
+      "shot": "anomaly-35-vehicle_my-car_1-player-occluded-by_Paint_1_Carmine_body_4_5m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "player-occluded-by:Paint 1 Carmine<body@3.9m",
+      "count": 1,
+      "first": 702.3,
+      "shot": "anomaly-36-vehicle_my-car_1-player-occluded-by_Paint_1_Carmine_body_3_9m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 714.9,
+      "shot": "anomaly-37-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 8,
+      "first": 715.5,
+      "shot": "anomaly-38-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@3.2m",
+      "count": 1,
+      "first": 716.4,
+      "shot": "anomaly-39-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_3_2m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@4.0m",
+      "count": 2,
+      "first": 716.9,
+      "shot": "anomaly-40-vehicle_my-car_1-vehicle-occluded-by_Mesh_layer_vegetation_4_0m.jpg"
+    },
+    {
+      "phase": "vehicle:my-bike#1",
+      "kind": "player-off-screen",
+      "count": 47,
+      "first": 727.2,
+      "shot": "anomaly-41-vehicle_my-bike_1-player-off-screen.jpg"
+    },
+    {
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-inside-player",
+      "count": 5,
+      "first": 746.6,
+      "shot": "anomaly-42-vehicle_my-bike_1-camera-inside-player.jpg"
+    },
+    {
+      "phase": "vehicle:my-bike#1",
+      "kind": "camera-too-close-to-player",
+      "count": 1,
+      "first": 749.3,
+      "shot": "anomaly-43-vehicle_my-bike_1-camera-too-close-to-player.jpg"
+    },
+    {
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-off-screen",
+      "count": 15,
+      "first": 788.5,
+      "shot": "anomaly-44-vehicle_street-taxi_1-player-off-screen.jpg"
+    },
+    {
+      "phase": "vehicle:street-taxi#1",
+      "kind": "player-occluded-by:Mesh<body@3.9m",
+      "count": 1,
+      "first": 811.7,
+      "shot": "anomaly-45-vehicle_street-taxi_1-player-occluded-by_Mesh_body_3_9m.jpg"
+    },
+    {
+      "phase": "vehicle:street-taxi#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 814.6,
+      "shot": "anomaly-46-vehicle_street-taxi_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 3,
+      "first": 815.3,
+      "shot": "anomaly-47-vehicle_street-suv_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:street-suv#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 2,
+      "first": 815.8,
+      "shot": "anomaly-48-vehicle_street-suv_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg"
+    },
+    {
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 4,
+      "first": 820.8,
+      "shot": "anomaly-49-vehicle_street-police_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg"
+    },
+    {
+      "phase": "vehicle:street-police#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 823.6,
+      "shot": "anomaly-50-vehicle_street-police_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:street-van#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 2,
+      "first": 825.9,
+      "shot": "anomaly-51-vehicle_street-van_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg"
+    },
+    {
+      "phase": "vehicle:street-van#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 1,
+      "first": 830.2,
+      "shot": "anomaly-52-vehicle_street-van_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:street-truck#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 830.9,
+      "shot": "anomaly-53-vehicle_street-truck_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:street-truck#1",
+      "kind": "player-occluded-by:Mirror<door-driver<body@4.2m",
+      "count": 1,
+      "first": 832.8,
+      "shot": "anomaly-54-vehicle_street-truck_1-player-occluded-by_Mirror_door-driver_body_4_2m.jpg"
+    },
+    {
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 835.8,
+      "shot": "anomaly-55-vehicle_street-delivery_1-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:street-delivery#1",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 4,
+      "first": 836.3,
+      "shot": "anomaly-56-vehicle_street-delivery_1-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.1m",
+      "count": 8,
+      "first": 841.1,
+      "shot": "anomaly-57-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_1m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.0m",
+      "count": 2,
+      "first": 844.6,
+      "shot": "anomaly-58-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_0m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.2m",
+      "count": 1,
+      "first": 849.2,
+      "shot": "anomaly-59-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_2m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:rp_nathan_animated_003_walking_geo<rp_nathan_animated_003_walking_geoGRP<rp_nathan_animated_003_walking@5.6m",
+      "count": 1,
+      "first": 856.1,
+      "shot": "anomaly-60-vehicle_my-car_2-vehicle-occluded-by_rp_nathan_animated_003_walking_geo_rp_nathan_animated_003_walk.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@0.7m",
+      "count": 1,
+      "first": 858.6,
+      "shot": "anomaly-61-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_0_7m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@1.8m",
+      "count": 1,
+      "first": 859.1,
+      "shot": "anomaly-62-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_1_8m.jpg"
+    },
+    {
+      "phase": "vehicle:my-car#2",
+      "kind": "vehicle-occluded-by:Mesh<layer:vegetation@1.7m",
+      "count": 1,
+      "first": 860,
+      "shot": "anomaly-63-vehicle_my-car_2-vehicle-occluded-by_Mesh_layer_vegetation_1_7m.jpg"
+    }
+  ]
+}

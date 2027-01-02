@@ -1,5 +1,24 @@
 # TODO
 
+## Reconstruction pass: next steps (2027-01-02)
+
+1. Re-run the 20-cycle audit (`ENTER_CYCLES=20 node tools/world-play-audit.mjs <label>`) on the build with G19, G20, G23 and T17 fixed.
+2. G22: keep the chase lens outside the driven body when a wall squeezes the boom.
+3. G21: reproduce the refused bike exit using the new exit-refusal fields in the audit report.
+4. A road-circuit bot that follows the road graph (T14), so the circuit legs measure driving.
+5. Phases 2–15 of the master prompt (8 km world, districts, buildings, streaming): not started; plan in `docs/architecture/WORLD_RECONSTRUCTION.md`.
+
+## Open-world v2 next steps (after the third pass)
+
+1. Find the LOW end-of-run slowdown (the settled check: 18.7–20.8 FPS). Log the GPU clock and render scale next to it. (Reconstruction pass: see SUSTAINED_PERFORMANCE_REPORT.)
+2. Chunked streaming of the city blocks, terrain and traffic; a traffic despawn ring; lane changes.
+3. Attribute the roughly 4 late shader programs on MEDIUM (250–430 ms hitch).
+4. A browser scenario with a traffic car queued behind the player (honking end to end).
+5. LOW cafe at night: 21.6–22.5 FPS in the final capture, against 35.3 in an earlier probe.
+6. GPU-timer per-technique costs on a desktop GPU (laptop noise is about ±40 ms).
+7. KTX2, once a Basis encoder can be added.
+8. Not implemented: FFT ocean, CSM, SSR, probes, GTAO, auto exposure, MSAA/TAA.
+
 ## Unstarted milestones (see docs/ROADMAP.md)
 
 - M2 — configurable avatar/GLB integration layer, full skinned animation clips, camera orbit/collision improvements

@@ -1,0 +1,26 @@
+{
+  "what": "Startup A/B on the production build, LOW (auto) preset, Intel UHD 620, Chrome, 1600x900, 4 runs each, same warm machine. ready = shadersReady; maxLT/sumLT = PerformanceObserver long tasks > 200 ms (ms).",
+  "before": {
+    "change": "ShaderWarmup paused the loop from a passive effect; TextureLoader (main-thread JPEG decode)",
+    "runs": [
+      { "readyMs": 15752, "maxLongTaskMs": 4967, "sumLongTasksMs": 12320, "warmupMs": 7208 },
+      { "readyMs": 12698, "maxLongTaskMs": 4841, "sumLongTasksMs": 9782, "warmupMs": 5676 },
+      { "readyMs": 12179, "maxLongTaskMs": 5035, "sumLongTasksMs": 9375, "warmupMs": 5819 },
+      { "readyMs": 12061, "maxLongTaskMs": 4943, "sumLongTasksMs": 9808, "warmupMs": 5540 }
+    ]
+  },
+  "after": {
+    "change": "layout-effect pause + store-gated Canvas frameloop + R3F pending frames cleared; ImageBitmapLoader off-thread decode; batched initTexture pre-upload",
+    "runs": [
+      { "readyMs": 16025, "maxLongTaskMs": 2043, "sumLongTasksMs": 6044, "warmupMs": 6662 },
+      { "readyMs": 12186, "maxLongTaskMs": 1737, "sumLongTasksMs": 4993, "warmupMs": 6285 },
+      { "readyMs": 13445, "maxLongTaskMs": 2020, "sumLongTasksMs": 5700, "warmupMs": 6245 },
+      { "readyMs": 12247, "maxLongTaskMs": 1914, "sumLongTasksMs": 5064, "warmupMs": 6735 }
+    ]
+  },
+  "cpuProfile": {
+    "before": { "texSubImage2D_ms": 3151, "getUniforms_ms": 2214 },
+    "after": { "texSubImage2D_ms": 291, "getUniforms_blocking_ms": 1854, "note": "remaining sync time is mostly the PMREM IBL bake (~1.9 s, its blur shaders compile synchronously)" }
+  },
+  "conclusion": "Time to playable is GPU-bound (shader translation in the GPU process) and did not change; the longest main-thread freeze fell from ~5 s to ~2 s and total blocking roughly halved."
+}

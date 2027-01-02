@@ -18,9 +18,12 @@ import type { InputManager } from "@/engine/input/InputManager";
 export function MouseLookController({
   inputManager,
   enabled,
+  onUnexpectedUnlock,
 }: {
   inputManager: InputManager;
   enabled: boolean;
+  /** Pointer lock released by the browser (Esc) rather than by us → pause. */
+  onUnexpectedUnlock?: () => void;
 }) {
   const { gl } = useThree();
 
@@ -54,14 +57,25 @@ export function MouseLookController({
       inputManager.addLookDelta(e.movementX, e.movementY);
     }
 
+    let wasLocked = document.pointerLockElement === canvas;
+    function handleLockChange() {
+      const locked = document.pointerLockElement === canvas;
+      // Chrome consumes the Esc keydown that releases pointer lock, so the
+      // release itself is the "pause" signal while the world is active.
+      if (wasLocked && !locked) onUnexpectedUnlock?.();
+      wasLocked = locked;
+    }
+
     canvas.addEventListener("click", requestLock);
     document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("pointerlockchange", handleLockChange);
 
     return () => {
       canvas.removeEventListener("click", requestLock);
       document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("pointerlockchange", handleLockChange);
     };
-  }, [gl, inputManager, enabled]);
+  }, [gl, inputManager, enabled, onUnexpectedUnlock]);
 
   return null;
 }

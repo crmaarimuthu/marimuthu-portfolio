@@ -1,8 +1,48 @@
 # Status
 
-_Last synced: 2026-07-21 (later session), from repo state at commit `4f28622` (branch `main`) + uncommitted working tree changes described below._
+_Last synced: 2027-01-02, branch `feature/aaa-open-world-portfolio-v2`
+(pushed, PR #16 open against `main`, not merged; based on `main@54d2925`)._
 
-## Quality gate
+## Quality gate (2027-01-02, reconstruction pass: master prompt Phases 0–1)
+
+- `npm run lint`, `npm run typecheck`, `npm run build`: **passing**.
+- `npm run test`: **560/560 tests, 70 files**.
+- `npm run test:world` (`CITY_URL=http://127.0.0.1:3000/city` against `next start -p 3000`):
+  **48/48, 1 skipped** (GPU particles need MEDIUM). LOW settled 35.1–40.4 FPS in the last runs.
+- Live play audits: `docs/testing/audit/{baseline,after-fix-2,after-fix-3}` (16, 147, 127 min);
+  after-fix-3 279/313 steps, 130/160 vehicle entries. Not yet re-run on the final build.
+- 60-minute fixed-view FPS runs: `docs/testing/audit/sustained-60{,b}` with machine counters.
+- Done: Phase 0 (audit) and Phase 1 (visibility, lifecycle, camera); defects G12–G24 fixed except
+  G21/G22 (open). **Phases 2–15 (8 km world, districts, buildings, streaming) not started.**
+- Evidence and status: `docs/FINAL_DELIVERY_REPORT.md` "Reconstruction pass",
+  `docs/testing/FINAL_ACCEPTANCE_REPORT.md`, `docs/audit/MASTER_PROMPT_COMPLIANCE_MATRIX.md`.
+
+## Quality gate (2027-01-01, PR head, third pass)
+
+- `npm run lint` (0 warnings), `npm run typecheck`, `npm run build`: **passing**.
+- `npm run test`: **473/473 tests passing, 60 files**.
+- `npm run test:world` (start `npx next start -p 3100` first; real Chrome
+  on the UHD 620):
+  - auto → LOW, final run: **31/33, 1 skipped**. Fails: "LOW sustains 30+
+    FPS once settled" (18.7 FPS at the end of the run, unexplained) and the
+    jump-mocap weight (0.777; passed in the 3 earlier runs).
+  - `QUALITY=MEDIUM`: **33/33** (one earlier run 32/33, KeyS, not reproduced).
+  - Coverage adds: all vehicle types realistic, six mocap checks, interior
+    shell and furniture streaming, horn and pedestrian startle, settled FPS.
+- Third pass done: vinish.dev vehicles for every type, CMU run/jump/crouch
+  mocap, PBR interiors with ceilings, lights and accessible entrances,
+  shader compile overlapped with uploads (LOW ready 8–9 s clean),
+  pedestrian threat evasion, traffic honks, working horn.
+- Not done: city chunk streaming; no new rendering technique (the matrix is
+  still 31 V, 5 P, 1 I, 1 N in `docs/architecture/RENDERING_PIPELINE.md`).
+- Evidence: `docs/testing/{TEST_REPORT,PERFORMANCE_REPORT,VISUAL_COMPARISON}.md`
+  ("Third pass" sections) and `docs/testing/screenshots/v5*/`. Per-requirement
+  status: `docs/implementation/IMPLEMENTATION_STATUS.md`. Summary:
+  `docs/FINAL_DELIVERY_REPORT.md`.
+
+## Older status (before this branch, kept for history)
+
+### Quality gate (2026-07-21)
 
 - `npm run lint` — **passing** (verified 2026-07-21, after installing Node.js
   v24.18.0/npm 11.16.0 via winget on this machine — it had none before).

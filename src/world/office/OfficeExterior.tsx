@@ -1,6 +1,7 @@
 "use client";
 
 import { workplaceConfig } from "@/config/workplace";
+import { isPlaceholder } from "@/portfolio/portfolioTypes";
 import { BUILDING_SHELL } from "./officeLayout";
 import { RoomLabel } from "./props/RoomLabel";
 import type { OfficeMaterials } from "./OfficeMaterials";
@@ -27,7 +28,9 @@ export function OfficeExterior({ materials }: { materials: OfficeMaterials }) {
         <boxGeometry args={[5.5, 0.8, 0.08]} />
       </mesh>
       <RoomLabel
-        text={workplaceConfig.buildingDisplayName}
+        // Until a real name is supplied, show a generic label rather than the
+        // raw placeholder sentinel (and never an invented company name).
+        text={isPlaceholder(workplaceConfig.buildingDisplayName) ? "ENGINEERING OFFICE" : workplaceConfig.buildingDisplayName}
         position={[centerX, 3.6, entranceZ + 0.2]}
         rotationY={0}
       />

@@ -1,0 +1,88 @@
+{
+  "MEDIUM": {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "MEDIUM",
+    "readyMs": 17677,
+    "errors": 0,
+    "shots": [
+      {
+        "name": "veh-taxi-suv",
+        "fps": 14.4,
+        "p95ms": 99.9
+      },
+      {
+        "name": "veh-police",
+        "fps": 15.8,
+        "p95ms": 100
+      },
+      {
+        "name": "veh-van",
+        "fps": 9.9,
+        "p95ms": 166.8
+      },
+      {
+        "name": "veh-bike-car",
+        "fps": 11.9,
+        "p95ms": 100.2
+      },
+      {
+        "name": "veh-truck",
+        "fps": 11.6,
+        "p95ms": 100.2
+      },
+      {
+        "name": "veh-delivery",
+        "fps": 7.4,
+        "p95ms": 533.7
+      },
+      {
+        "name": "veh-traffic",
+        "fps": 11.6,
+        "p95ms": 116.8
+      }
+    ]
+  },
+  "LOW": {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "LOW",
+    "readyMs": 13393,
+    "errors": 0,
+    "shots": [
+      {
+        "name": "veh-taxi-suv",
+        "fps": 35.7,
+        "p95ms": 33.6
+      },
+      {
+        "name": "veh-police",
+        "fps": 34.8,
+        "p95ms": 49.8
+      },
+      {
+        "name": "veh-van",
+        "fps": 29.8,
+        "p95ms": 50.1
+      },
+      {
+        "name": "veh-bike-car",
+        "fps": 41.5,
+        "p95ms": 33.5
+      },
+      {
+        "name": "veh-truck",
+        "fps": 26.1,
+        "p95ms": 50.2
+      },
+      {
+        "name": "veh-delivery",
+        "fps": 22.5,
+        "p95ms": 66.6
+      },
+      {
+        "name": "veh-traffic",
+        "fps": 34.1,
+        "p95ms": 50.1
+      }
+    ]
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "when": "2027-01-01T21:30:48.830Z",
+  "quality": "auto",
+  "errors": [],
+  "results": [
+    {
+      "id": "my-car",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            14.67,
+            0.66,
+            -9.85
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            14.06,
+            0.54,
+            -9.72
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "third",
+        "yaw": 2.54,
+        "position": {
+          "x": 19.79133465635269,
+          "y": 1.684295608292303,
+          "z": -15.767219722757048
+        },
+        "player": [
+          20.2,
+          -16.48
+        ],
+        "vehicle": [
+          20.92,
+          -14.68
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": false,
+          "cameraInside": false,
+          "distance": 1.17
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": false
+        }
+      }
+    },
+    {
+      "id": "my-bike",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            13.92,
+            0.96,
+            -9.42
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            13.97,
+            0.51,
+            -9.33
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "third",
+        "yaw": 3.03,
+        "position": {
+          "x": 28.49705167969198,
+          "y": 2.617179164553743,
+          "z": -7.60621304007714
+        },
+        "player": [
+          28.61,
+          -11.69
+        ],
+        "vehicle": [
+          29.84,
+          -11.85
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.37
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-taxi",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            -25.81,
+            0.69,
+            -2.39
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            -25.93,
+            0.77,
+            -2
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "third",
+        "yaw": 2.12,
+        "position": {
+          "x": -22.742370310983514,
+          "y": 1.684292053141937,
+          "z": -6.086805134216733
+        },
+        "player": [
+          -22.08,
+          -6.57
+        ],
+        "vehicle": [
+          -21.23,
+          -4.68
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": false,
+          "cameraInside": false,
+          "distance": 1.16
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": false
+        }
+      }
+    },
+    {
+      "id": "street-suv",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            -13.81,
+            0.81,
+            -2.44
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            -14.03,
+            0.87,
+            -1.96
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "third",
+        "yaw": 2.23,
+        "position": {
+          "x": -9.41756149184452,
+          "y": 1.684292010714439,
+          "z": -7.575209237024536
+        },
+        "player": [
+          -8.81,
+          -8.13
+        ],
+        "vehicle": [
+          -7.9,
+          -6.12
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": false,
+          "cameraInside": false,
+          "distance": 1.07
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": false
+        }
+      }
+    },
+    {
+      "id": "street-police",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            13.92,
+            0.71,
+            -0.49
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            14.07,
+            0.9,
+            -0.94
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "third",
+        "yaw": -0.8,
+        "position": {
+          "x": 11.700533051055933,
+          "y": 2.608735765161759,
+          "z": 1.3609634402045545
+        },
+        "player": [
+          9.03,
+          4.41
+        ],
+        "vehicle": [
+          7.06,
+          3.58
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 4.4
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    },
+    {
+      "id": "street-van",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            26.82,
+            1.04,
+            -0.28
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            27.88,
+            1.28,
+            -1.12
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "third",
+        "yaw": -1.02,
+        "position": {
+          "x": 23.80945547726314,
+          "y": 1.6842922314666273,
+          "z": 3.499266208475762
+        },
+        "player": [
+          23.15,
+          3.98
+        ],
+        "vehicle": [
+          23.15,
+          1.72
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": false,
+          "cameraInside": false,
+          "distance": 1.05
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": false
+        }
+      }
+    },
+    {
+      "id": "street-truck",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            -3.34,
+            0.88,
+            45.66
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            -3.74,
+            0.98,
+            46.21
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "third",
+        "yaw": 1.99,
+        "position": {
+          "x": 2.199076635726647,
+          "y": 1.684292522791137,
+          "z": 41.516056474668964
+        },
+        "player": [
+          2.92,
+          41.13
+        ],
+        "vehicle": [
+          3.58,
+          43.31
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": false,
+          "cameraInside": false,
+          "distance": 1.17
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": false
+        }
+      }
+    },
+    {
+      "id": "street-delivery",
+      "phaseWhenShot": "DRIVING",
+      "seat": 1,
+      "driving": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "center": [
+            5.06,
+            1.27,
+            58.75
+          ]
+        },
+        "vehicle": {
+          "onScreen": true,
+          "center": [
+            7.42,
+            1.68,
+            57.88
+          ],
+          "cameraInside": false
+        }
+      },
+      "exitCamera": {
+        "mode": "chase",
+        "yaw": -1.21,
+        "position": {
+          "x": 44.272565004516906,
+          "y": 2.8593393694851956,
+          "z": 43.70730027741885
+        },
+        "player": [
+          9.93,
+          59.02
+        ],
+        "vehicle": [
+          38.3,
+          45.99
+        ]
+      },
+      "exited": {
+        "player": {
+          "visible": true,
+          "onScreen": true,
+          "cameraInside": false,
+          "distance": 8.99
+        },
+        "vehicle": {
+          "visible": true,
+          "onScreen": true
+        }
+      }
+    }
+  ]
+}

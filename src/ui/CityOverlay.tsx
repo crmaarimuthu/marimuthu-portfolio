@@ -17,6 +17,8 @@ import "./cityOverlay.css";
 export function CityOverlay({ qualityLevel }: { qualityLevel: QualityLevel }) {
   const driving = useVehicleStore((s) => s.drivingVehicleId !== null);
   const setQualityLevel = useAppStore((s) => s.setQualityLevel);
+  const qualityOverridden = useAppStore((s) => s.qualityOverridden);
+  const resetQualityOverride = useAppStore((s) => s.resetQualityOverride);
   const zone = useOfficeStore((s) => s.zone);
   const chairBusy = useOfficeStore((s) => s.chair.playerState !== "NORMAL");
   const dialogueActive = useNpcStore((s) => s.dialogue !== null);
@@ -31,10 +33,15 @@ export function CityOverlay({ qualityLevel }: { qualityLevel: QualityLevel }) {
         <div className="city-brand"><span className="city-live-dot" /> MARIMUTHU <span className="city-brand-muted">/ WORLD</span></div>
         <label className="city-quality" aria-label="Graphics quality">
           GRAPHICS
-          <select value={qualityLevel}
+          <select value={qualityOverridden ? qualityLevel : "AUTO"}
             aria-label="Select graphics quality"
-            onChange={(event) => setQualityLevel(event.target.value as QualityLevel, true)}
+            onChange={(event) => {
+              const v = event.target.value;
+              if (v === "AUTO") resetQualityOverride();
+              else setQualityLevel(v as QualityLevel, true);
+            }}
             className="city-graphics-select">
+            <option value="AUTO">AUTO · {qualityLevel}</option>
             <option value="LOW">LOW</option>
             <option value="MEDIUM">MEDIUM</option>
             <option value="HIGH">HIGH</option>

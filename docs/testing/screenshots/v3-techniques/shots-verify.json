@@ -1,0 +1,350 @@
+{
+  "when": "2026-12-31T11:56:23.578Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "HIGH",
+  "readyMs": 19687,
+  "errors": [],
+  "results": [
+    {
+      "name": "ao-off",
+      "file": "ao-off.jpg",
+      "fps": 5.8,
+      "p95ms": 517.2,
+      "programs": 58,
+      "textures": 136,
+      "env": {
+        "hours": 14.21,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 135,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 515,
+            "alive": 86
+          }
+        }
+      }
+    },
+    {
+      "name": "ao-on",
+      "file": "ao-on.jpg",
+      "fps": 4.5,
+      "p95ms": 567.3,
+      "programs": 58,
+      "textures": 146,
+      "env": {
+        "hours": 14.39,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 244,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 1016,
+            "alive": 86
+          }
+        }
+      }
+    },
+    {
+      "name": "bevel-off",
+      "file": "bevel-off.jpg",
+      "fps": 4.9,
+      "p95ms": 550.5,
+      "programs": 58,
+      "textures": 146,
+      "env": {
+        "hours": 14.57,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 353,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 1447,
+            "alive": 84
+          }
+        }
+      }
+    },
+    {
+      "name": "bevel-on",
+      "file": "bevel-on.jpg",
+      "fps": 4.4,
+      "p95ms": 567.3,
+      "programs": 58,
+      "textures": 146,
+      "env": {
+        "hours": 14.74,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 457,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 1960,
+            "alive": 80
+          }
+        }
+      }
+    },
+    {
+      "name": "dof-off",
+      "file": "dof-off.jpg",
+      "fps": 5.5,
+      "p95ms": 483.8,
+      "programs": 58,
+      "textures": 147,
+      "env": {
+        "hours": 14.94,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 574,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 2422,
+            "alive": 88
+          }
+        }
+      }
+    },
+    {
+      "name": "dof-on",
+      "file": "dof-on.jpg",
+      "fps": 3.6,
+      "p95ms": 733.2,
+      "programs": 67,
+      "textures": 155,
+      "env": {
+        "hours": 15.11,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 678,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 2994,
+            "alive": 83
+          }
+        }
+      }
+    },
+    {
+      "name": "flow-off",
+      "file": "flow-off.jpg",
+      "fps": 2.3,
+      "p95ms": 1401.1,
+      "programs": 59,
+      "textures": 147,
+      "env": {
+        "hours": 15.28,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 784,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 3879,
+            "alive": 74
+          }
+        }
+      }
+    },
+    {
+      "name": "flow-on",
+      "file": "flow-on.jpg",
+      "fps": 3.1,
+      "p95ms": 867.6,
+      "programs": 59,
+      "textures": 147,
+      "env": {
+        "hours": 15.46,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 888,
+          "reflectionSkipped": 1,
+          "pcss": true,
+          "particles": {
+            "emitted": 4596,
+            "alive": 71
+          }
+        }
+      }
+    },
+    {
+      "name": "mb-off",
+      "file": "mb-off.jpg",
+      "fps": 5,
+      "p95ms": 550.6,
+      "programs": 59,
+      "textures": 147,
+      "env": {
+        "hours": 15.54,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 934,
+          "reflectionSkipped": 5,
+          "pcss": true,
+          "particles": {
+            "emitted": 4890,
+            "alive": 86
+          }
+        }
+      }
+    },
+    {
+      "name": "mb-on",
+      "file": "mb-on.jpg",
+      "fps": 5.6,
+      "p95ms": 216.9,
+      "programs": 60,
+      "textures": 147,
+      "env": {
+        "hours": 15.63,
+        "fog": 0.05,
+        "cloudCover": 0.18,
+        "rain": 0,
+        "exposure": 0.82,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 992,
+          "reflectionSkipped": 5,
+          "pcss": true,
+          "particles": {
+            "emitted": 5096,
+            "alive": 84
+          }
+        }
+      }
+    },
+    {
+      "name": "rain-puddles",
+      "file": "rain-puddles.jpg",
+      "fps": 3.1,
+      "p95ms": 717.5,
+      "programs": 60,
+      "textures": 147,
+      "env": {
+        "hours": 15.24,
+        "fog": 0.374,
+        "cloudCover": 0.894,
+        "rain": 0.975,
+        "exposure": 1.041,
+        "streaming": {
+          "active": [],
+          "loads": 0,
+          "unloads": 0,
+          "lastCompileMs": 0,
+          "halfFloat": true
+        },
+        "rendering": {
+          "reflectionFrames": 1142,
+          "reflectionSkipped": 5,
+          "pcss": true,
+          "particles": {
+            "emitted": 6418,
+            "alive": 138
+          }
+        }
+      }
+    }
+  ]
+}

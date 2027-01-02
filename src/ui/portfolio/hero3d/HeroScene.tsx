@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { Float, Line, RoundedBox, Sparkles, Trail } from "@react-three/drei";
 import * as THREE from "three";
 import { Oscilloscope } from "./Oscilloscope";
+import { advancePhase } from "./pathPhase";
 
 const BLUE = "#4c8dff";
 const ORANGE = "#ff7a29";
@@ -83,7 +84,7 @@ function CanPacket({ radius = 1.55, height = 0.05, speed = 0.09, color = ORANGE 
   );
 
   useFrame((_, delta) => {
-    t.current = (t.current + delta * speed) % 1;
+    t.current = advancePhase(t.current, delta * speed);
     const p = curve.getPointAt(t.current);
     mesh.current?.position.copy(p);
   });
