@@ -45,6 +45,40 @@ function boxOfNode(node, into = emptyBox()) {
   return into;
 }
 const center = (b) => b.min.map((v, i) => (v + b.max[i]) / 2);
+
+/** Every triangle of the model in group space (after `xf`), as flat [x,y,z]×3 arrays. */
+function trianglesOf(scenes, xf) {
+  const tris = [];
+  for (const s of scenes) for (const root of s.listChildren()) root.traverse((n) => {
+    const mesh = n.getMesh();
+    if (!mesh) return;
+    const m = n.getWorldMatrix();
+    for (const prim of mesh.listPrimitives()) {
+      const pos = prim.getAttribute("POSITION");
+      if (!pos || (prim.getMode() ?? 4) !== 4) continue;
+      const idx = prim.getIndices();
+      const count = idx ? idx.getCount() : pos.getCount();
+      const at = (k) => xf(apply(m, pos.getElement(idx ? idx.getScalar(k) : k, [])));
+      for (let k = 0; k + 2 < count; k += 3) tris.push([at(k), at(k + 1), at(k + 2)]);
+    }
+  });
+  return tris;
+}
+
+/** Height of the topmost surface straight above (x, z): a downward ray; -Infinity if it misses. */
+function topAt(tris, x, z) {
+  let top = -Infinity;
+  for (const [a, b, c] of tris) {
+    const d = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2]);
+    if (Math.abs(d) < 1e-12) continue;
+    const u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / d;
+    const v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / d;
+    if (u < 0 || v < 0 || u + v > 1) continue;
+    const y = u * a[1] + v * b[1] + (1 - u - v) * c[1];
+    if (y > top) top = y;
+  }
+  return top;
+}
 const r3 = (p) => p.map((v) => +v.toFixed(3));
 
 const out = {};
@@ -122,6 +156,24 @@ for (const [id, file] of Object.entries(FILES)) {
     entry.hip = r3(hip);
     entry.footL = r3([c[0] + 0.12, Math.max(0.15, hip[1] - 0.38), c[2] + 0.3]);
     entry.footR = r3([c[0] - 0.12, Math.max(0.15, hip[1] - 0.38), c[2] + 0.3]);
+    // Hood camera, on the centre line. Walking forward from the wheel, the
+    // body top falls down the windscreen; the bonnet starts where it is
+    // within 0.25 m of the wheel's height (measured: taxi 0.97 m at z 1.06,
+    // SUV 1.12 m at z 1.15). The lens sits 0.3 m above the bonnet there. A
+    // cab-over front (delivery truck: 2.26 m at its nose) has no bonnet, so
+    // the lens goes just outside the windscreen at eye height. The old
+    // fixed rig (1.22 m, 0.35 m ahead of the centre) was inside the SUV,
+    // police car and delivery truck bodies.
+    const body = xfBox(all);
+    const tris = trianglesOf(scenes, xf);
+    let bonnet = null;
+    for (let z = c[2]; z <= body.max[2] - 0.3 && !bonnet; z += 0.05) {
+      const top = Math.max(topAt(tris, 0, z), topAt(tris, 0.2, z), topAt(tris, -0.2, z));
+      if (top > -Infinity && top <= c[1] + 0.25) bonnet = { z, top };
+    }
+    entry.hood = bonnet
+      ? { eye: r3([0, bonnet.top + 0.3, bonnet.z + 0.1]), bonnet: r3([0, bonnet.top, bonnet.z]) }
+      : { eye: r3([0, c[1] + 0.45, body.max[2] + 0.12]), bonnet: null };
     if (door) {
       const side = Math.sign(center(door.box)[0]) || 1;
       entry.door = { name: door.name, hinge: r3([side > 0 ? door.box.max[0] : door.box.min[0], door.box.min[1], door.box.max[2]]), length: +(door.box.max[2] - door.box.min[2]).toFixed(3), side };

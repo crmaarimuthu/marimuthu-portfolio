@@ -19,6 +19,8 @@ export interface CarAnchors {
   door?: { name: string; hinge: Vec3; length: number; side: number };
   /** Where the player stands to get in (beside the driver's door). */
   mount: Vec3;
+  /** Hood camera lens (centre line, above the bonnet) and the bonnet point below it; null bonnet = cab-over. */
+  hood?: { eye: Vec3; bonnet: Vec3 | null };
 }
 export interface BikeAnchors {
   kind: "bike";
@@ -32,6 +34,20 @@ export interface BikeAnchors {
 export type VehicleAnchors = CarAnchors | BikeAnchors;
 
 export const VEHICLE_ANCHORS = anchorsJson as unknown as Record<VehicleModelId, VehicleAnchors>;
+
+/** Hood camera for vehicles without a measured one (the motorcycle): over the tank. */
+export const DEFAULT_HOOD_CAMERA = { forward: 0.35, height: 1.22 } as const;
+
+/**
+ * Hood camera lens in vehicle space: metres ahead of the vehicle centre and
+ * above the ground. Measured per model; a fixed rig put the lens inside the
+ * SUV, police car and delivery truck bodies.
+ */
+export function hoodCamera(model: string | null | undefined): { forward: number; height: number } {
+  const a = model ? VEHICLE_ANCHORS[model as VehicleModelId] : undefined;
+  if (!a || a.kind !== "car" || !a.hood) return DEFAULT_HOOD_CAMERA;
+  return { forward: a.hood.eye[2], height: a.hood.eye[1] };
+}
 
 /** Steering-wheel turns per radian of road-wheel angle (visual), and its limit. */
 export const STEERING_WHEEL_RATIO = 3.2;

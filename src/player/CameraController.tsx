@@ -17,6 +17,7 @@ import { angleDelta, forwardVector } from "./cameraBasis";
 import { applyZoom, orbitPosition, smoothDamp, speedFov } from "./cameraRig";
 import { playerRuntime } from "./PlayerCapsule";
 import { vehicleRuntime } from "@/vehicles/vehicleRuntime";
+import { hoodCamera } from "@/vehicles/seatTargets";
 import { worldEvents } from "@/engine/core/worldEvents";
 
 const LOOK_HEIGHT = 1.45;
@@ -191,14 +192,16 @@ export function CameraController({
     if (Math.abs(distanceRef.current - distance) > 6) distanceRef.current = distance;
 
     // --- Pivot follow (critically damped spring on position).
-    const pivotHeight = driving ? VEHICLE_RIGS[game.vehicleCamera].height
+    const hoodRig = hood ? hoodCamera(vehicleRuntime.model) : null;
+    const pivotHeight = hoodRig ? hoodRig.height
+      : driving ? VEHICLE_RIGS[game.vehicleCamera].height
       : firstPerson ? (crouching ? CROUCH_EYE_HEIGHT : EYE_HEIGHT)
       : crouching ? CROUCH_LOOK_HEIGHT : LOOK_HEIGHT;
-    const target = tmpTarget.current.set(t.x, pivotHeight + (driving ? 0 : playerRuntime.locomotion.y), t.z);
-    if (hood) {
+    const target = tmpTarget.current.set(t.x, pivotHeight + (driving ? vehicleRuntime.y : playerRuntime.locomotion.y), t.z);
+    if (hoodRig) {
       const f = forwardVector(t.heading);
-      target.x += f.x * 0.35;
-      target.z += f.z * 0.35;
+      target.x += f.x * hoodRig.forward;
+      target.z += f.z * hoodRig.forward;
     }
     const snap = pivotRef.current.distanceTo(target) > 10 || reducedMotion || firstPerson || hood;
     if (snap) {

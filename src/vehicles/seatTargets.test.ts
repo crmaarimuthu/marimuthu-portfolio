@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { VEHICLE_ANCHORS, seatTargets, steeringWheelRotation, type CarAnchors } from "./seatTargets";
+import { DEFAULT_HOOD_CAMERA, VEHICLE_ANCHORS, hoodCamera, seatTargets, steeringWheelRotation, type CarAnchors } from "./seatTargets";
 import { VEHICLE_MODELS, type VehicleModelId } from "./vehicleConfig";
 
 const ids = Object.keys(VEHICLE_MODELS) as VehicleModelId[];
@@ -67,5 +67,38 @@ describe("seatTargets steering", () => {
     const bike = VEHICLE_ANCHORS.motorcycle;
     expect(seatTargets(bike, 0.3).handL[2]).toBeGreaterThan(seatTargets(bike, 0).handL[2]);
     expect(seatTargets(bike, 0.3).handR[2]).toBeLessThan(seatTargets(bike, 0).handR[2]);
+  });
+});
+
+describe("hood camera", () => {
+  const cars = (Object.keys(VEHICLE_ANCHORS) as VehicleModelId[]).filter((m) => VEHICLE_ANCHORS[m].kind === "car");
+
+  it("is measured for every car model", () => {
+    for (const m of cars) expect((VEHICLE_ANCHORS[m] as CarAnchors).hood, m).toBeDefined();
+  });
+
+  it("puts the lens ahead of the steering wheel, above the bonnet, inside the body length", () => {
+    for (const m of cars) {
+      const a = VEHICLE_ANCHORS[m] as CarAnchors;
+      const cam = hoodCamera(m);
+      const halfLength = VEHICLE_MODELS[m].length / 2;
+      expect(cam.forward, m).toBeGreaterThan(a.steering[2]);
+      expect(cam.forward, m).toBeLessThan(halfLength + 0.2);
+      if (a.hood!.bonnet) expect(cam.height - a.hood!.bonnet[1], m).toBeCloseTo(0.3, 6);
+      // Eye level: above the wheel rim, below the roof.
+      expect(cam.height, m).toBeGreaterThan(a.steering[1] + a.steeringRadius);
+    }
+  });
+
+  it("is no longer the fixed rig that sat inside the SUV, police and delivery bodies", () => {
+    for (const m of ["suv", "police", "delivery"] as const) {
+      expect(hoodCamera(m)).not.toEqual(DEFAULT_HOOD_CAMERA);
+      expect(hoodCamera(m).forward).toBeGreaterThan(0.7);
+    }
+  });
+
+  it("falls back to the default rig for the motorcycle and unknown models", () => {
+    expect(hoodCamera("motorcycle")).toEqual(DEFAULT_HOOD_CAMERA);
+    expect(hoodCamera(null)).toEqual(DEFAULT_HOOD_CAMERA);
   });
 });
